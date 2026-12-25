@@ -1,0 +1,30 @@
+# Summit Trail (سامیت تریل)
+
+A Persian, right-to-left shop for hiking gear: Django 5.2 + DRF in `backend`, Nuxt 4 / Vue in `frontend`.
+`README.md` has the set-up, the folder map, the admin panel guide and what is left before real sales.
+
+## Decisions already made
+
+- Talk to the owner in Persian, in plain words.
+- **Real photos only.** No rendered or invented pictures of products or mountains. The mountains need not be Damavand.
+- The home page tells a story in 3D while you scroll, built from real photos (`frontend/app/three`, `tools/photo-to-3d`). It must feel like a 3D site, not like a video.
+- The layout follows the "کوهپیما" reference; the palette is glacier teal with a coral accent, all in `frontend/app/assets/css/tokens.css`.
+- The circles at the top of the home page are stories that open like Instagram's.
+- Copy is short and concrete, without clichés. No invented reviews, numbers or promises.
+- The payment gateway is a sandbox. Products, prices and shipping costs are samples.
+
+## How the code is arranged
+
+- Pages never call the API directly. The shop goes through `ShopGateway` (`frontend/app/services`), the panel through `PanelGateway` (`frontend/app/panel`). Each has an HTTP and a demo version: change both, and both must behave alike.
+- `NUXT_PUBLIC_DEMO=true` builds a static site without a server; its changes are lost on reload.
+- Product photos and turn-around photos are prepared in the browser before upload (`frontend/app/panel/photos.ts`).
+- `ProductGallery.vue` must keep the whole product, its buttons and the small photos on one screen. `three/fit.ts` places the camera so that a turning model never leaves the frame.
+
+## Before every push
+
+```bash
+cd backend  && pytest && ruff check . && ruff format --check . && python manage.py makemigrations --check --dry-run
+cd frontend && npm test && npm run typecheck && npm run lint
+```
+
+Look at changed pages in a browser too, at about 1366×650 and 390×700.
