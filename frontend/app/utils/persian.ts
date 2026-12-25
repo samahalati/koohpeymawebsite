@@ -20,3 +20,28 @@ const dates = new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', 
 export const formatNumber = (value: number) => numbers.format(value)
 export const formatCount = (value: number, digits = 1) => plain.format(value).padStart(digits, '۰')
 export const formatDate = (iso: string) => dates.format(new Date(iso))
+
+/** For codes and phone numbers, where every digit stays in its place. */
+export const formatDigits = (text: string) => text.replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]!)
+
+const clock = new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Tehran' })
+const shortDates = new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', timeZone: 'Asia/Tehran' })
+const weekdays = new Intl.DateTimeFormat('fa-IR', { weekday: 'long', timeZone: 'Asia/Tehran' })
+const UNITS = [[1e9, 'میلیارد'], [1e6, 'میلیون'], [1e3, 'هزار']] as const
+
+export const formatShortDate = (time: string | number) => shortDates.format(new Date(time))
+export const formatWeekday = (time: string | number) => weekdays.format(new Date(time))
+
+/** «امروز، ۱۴:۲۰» while it is recent, the date after that. */
+export function formatMoment(iso: string, now = Date.now()) {
+  const day = formatDate(iso), time = clock.format(new Date(iso))
+  if (day === formatDate(new Date(now).toISOString())) return `امروز، ${time}`
+  if (day === formatDate(new Date(now - 864e5).toISOString())) return `دیروز، ${time}`
+  return `${formatShortDate(iso)}، ${time}`
+}
+
+/** A large amount in words that can be taken in at a glance: ۷۷۸٫۷ میلیون. */
+export function formatShort(value: number) {
+  const [size, name] = UNITS.find(([least]) => Math.abs(value) >= least) ?? [1, '']
+  return `${formatNumber(value / size)} ${name}`.trim()
+}

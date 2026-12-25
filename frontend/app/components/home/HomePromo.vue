@@ -4,7 +4,7 @@ import type { ProductCard } from '~/types/shop'
 
 const { products } = defineProps<{ products: ProductCard[] }>()
 const rail = useTemplateRef<{ next: () => void, atEnd: boolean, previous: () => void }>('rail')
-const star = computed(() => products.find(product => product.slug === 'lounger') ?? products[0])
+const star = computed(() => products.find(product => product.model_url))
 const others = computed(() => products.filter(product => product !== star.value))
 /** One button serves both ways: at the end it rolls back to the start. */
 const roll = () => (rail.value?.atEnd ? rail.value.previous() : rail.value?.next())
@@ -13,12 +13,12 @@ const roll = () => (rail.value?.atEnd ? rail.value.previous() : rail.value?.next
 <template>
   <section class="page section promo">
     <div class="stand">
-      <p>بچرخان، بعد بخر</p>
-      <h2>خرید لوازم کمپ سه‌بعدی</h2>
+      <p>با انگشت یا موس</p>
+      <h2>این‌ها را بچرخان و ببین</h2>
       <ModelStage v-if="star?.model_url" class="model" :model="star.model_url" :label="`نمای سه‌بعدی ${star.kind}`">
         <template #poster><ProductPicture :image="star.images[0]" alt="" /></template>
       </ModelStage>
-      <UiButton to="/shop?has_model=true" tone="white" arrow>مشاهده بیشتر</UiButton>
+      <UiButton to="/shop?has_3d=true" tone="white" arrow>همهٔ سه‌بعدی‌ها</UiButton>
       <button type="button" class="bump" :aria-label="rail?.atEnd ? 'برگشت به اول ردیف' : 'محصولات بعدی'" @click="roll"><ChevronLeft :size="20" :class="{ back: rail?.atEnd }" /></button>
     </div>
     <div class="rail" :class="{ end: rail?.atEnd }">

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Backpack, Flame, Percent } from '@lucide/vue'
+import { Backpack, Snowflake, Percent } from '@lucide/vue'
 
 const { data, error, refresh } = useHomeData()
 const shelves = computed(() => data.value?.shelves)
@@ -12,16 +12,16 @@ const find = (slug: string) => Object.values(shelves.value ?? {}).flat().find(pr
     <template v-if="data && shelves">
       <HomeHero :products="shelves.newest" />
       <HomeJourney />
-      <HomeShelf id="shop" title="کوهنوردی" subtitle="پرفروش‌ترین محصولات" :icon="Backpack" :products="shelves.popular" more="/shop?ordering=-popular" />
+      <HomeShelf id="shop" title="پرفروش‌ها" subtitle="بیشترین فروش تا امروز" :icon="Backpack" :products="shelves.popular" more="/shop?ordering=-popular" />
       <HomeCategories />
       <HomeOffer :products="shelves.weekly" />
       <HomeShoeBanner v-if="find('shoe')" :product="find('shoe')!" />
       <HomePromo :products="shelves.models" />
       <HomeCompare />
-      <HomeShelf title="تخفیف‌دارها" subtitle="تا وقتی موجود است" :icon="Percent" :products="shelves.sale" more="/shop?on_sale=true" />
+      <HomeShelf title="تخفیف‌دارها" subtitle="تا تمام شدن موجودی" :icon="Percent" :products="shelves.sale" more="/shop?on_sale=true" />
       <HomeScenes :products="[find('tent'), find('sleep'), find('pack')]" />
       <HomeAbout />
-      <HomeShelf title="کوهنوردی" subtitle="برای مسیرهای فنی‌تر" :icon="Flame" :products="shelves.climbing" more="/shop?category=climbing" snowy />
+      <HomeShelf title="برای کوه زمستانی" subtitle="بوت، کاپشن، چادر، کلاه و طناب" :icon="Snowflake" :products="shelves.winter" more="/shop" snowy />
       <HomeCampBanner />
       <HomeBlog :articles="data.articles" />
     </template>

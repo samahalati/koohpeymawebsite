@@ -12,7 +12,7 @@ const viewer = useTemplateRef<{ open: (slug: string, circle: HTMLElement) => voi
 const stories = computed(() => categories.value.length
   ? [
       ...categories.value.map(categoryStory),
-      productStory({ slug: 'models', name: 'سه‌بعدی‌ها', cover: '/media/products/shoe-0.webp', to: '/shop?has_model=true' }, props.models),
+      productStory({ slug: 'models', name: 'سه‌بعدی‌ها', cover: props.models[0]?.images[0]?.url ?? '/scenes/pack.webp', to: '/shop?has_3d=true' }, props.models),
       productStory({ slug: 'sale', name: 'تخفیف‌دارها', cover: '/scenes/summit.webp', to: '/shop?on_sale=true' }, props.sale),
     ].filter(({ frames }) => frames.length)
   : [])

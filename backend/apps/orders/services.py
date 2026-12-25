@@ -100,6 +100,34 @@ def cancel(order):
     return order
 
 
+@transaction.atomic
+def ship(order, tracking_code=""):
+    order = _lock(order, Order.Status.PAID, "فقط سفارش پرداخت‌شده را می‌شود فرستاد.")
+    order.status, order.tracking_code = Order.Status.SHIPPED, tracking_code
+    order.save(update_fields=["status", "tracking_code", "updated_at"])
+    return order
+
+
+@transaction.atomic
+def deliver(order):
+    order = _lock(order, Order.Status.SHIPPED, "فقط سفارش ارسال‌شده تحویل می‌شود.")
+    order.status = Order.Status.DELIVERED
+    order.save(update_fields=["status", "updated_at"])
+    return order
+
+
+@transaction.atomic
+def call_off(order):
+    """Cancel a paid order before it is sent. The goods go back on the shelf; the money is returned by hand."""
+    order = _lock(order, Order.Status.PAID, "این سفارش دیگر لغو نمی‌شود.")
+    order.status = Order.Status.CANCELLED
+    order.save(update_fields=["status", "updated_at"])
+    for item in order.items.all():
+        _move_stock(item.product_id, item.quantity)
+        Product.objects.filter(pk=item.product_id).update(sold_count=F("sold_count") - item.quantity)
+    return order
+
+
 def cancel_stale():
     """Give back the stock held by orders nobody paid for."""
     limit = timezone.now() - timedelta(minutes=settings.UNPAID_ORDER_MINUTES)
@@ -109,11 +137,16 @@ def cancel_stale():
     return len(stale)
 
 
-def _lock_pending(order):
+def _lock(order, status, refusal):
+    """Take the row for this transaction, and refuse unless the order still stands where the caller thinks."""
     order = Order.objects.select_for_update().get(pk=order.pk)
-    if order.status != Order.Status.PENDING:
-        raise DomainError("این سفارش دیگر در انتظار پرداخت نیست.")
+    if order.status != status:
+        raise DomainError(refusal)
     return order
+
+
+def _lock_pending(order):
+    return _lock(order, Order.Status.PENDING, "این سفارش دیگر در انتظار پرداخت نیست.")
 
 
 def _move_stock(product_id, amount):

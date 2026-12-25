@@ -3,7 +3,7 @@ import { SlidersHorizontal, X } from '@lucide/vue'
 import type { ProductQuery } from '~/types/shop'
 
 const ORDERS = [['-newest', 'جدیدترین'], ['-popular', 'پرفروش‌ترین'], ['price', 'ارزان‌ترین'], ['-price', 'گران‌ترین']] as const
-const FLAGS = [['on_sale', 'تخفیف‌دار'], ['weekly_offer', 'پیشنهاد این هفته'], ['has_model', 'نمای سه‌بعدی دارد']] as const
+const FLAGS = [['on_sale', 'تخفیف‌دار'], ['weekly_offer', 'پیشنهاد این هفته'], ['has_3d', 'نمای سه‌بعدی دارد']] as const
 const PRICES = [2_000_000, 5_000_000, 10_000_000, 15_000_000]
 
 const { $shop } = useNuxtApp()
@@ -90,7 +90,7 @@ small { font-size: 13px; opacity: 0.8; }
 .bar { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .bar p { color: var(--muted); }
 .bar label { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; font-size: 15px; }
-select { min-height: 46px; padding-inline: 14px; border: 1.5px solid var(--line); border-radius: 99px; background: #fff; font-size: 16px; }
+select { min-height: 46px; border: 1.5px solid var(--line); border-radius: 99px; font-size: 16px; }
 .toggle { display: none; align-items: center; gap: 8px; min-height: 46px; padding-inline: 18px; border-radius: 99px; background: var(--tint); font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 16px 12px; border-radius: 99px; background: var(--tint); font-size: 14px; }

@@ -1,24 +1,22 @@
 <script setup lang="ts">
 import { Compass } from '@lucide/vue'
 
-/** One picture per category that shows the thing itself, not a scene. */
-const PICKS = { tents: 'canopy-0', packs: 'haul-0', furniture: 'chair-0', footwear: 'boot-0', water: 'flask-0' } as const
+/** The largest categories, each with a photo of one of its own products. */
+const COUNT = 5
 const { data: categories } = useCategories()
-const picks = computed(() => Object.entries(PICKS).flatMap(([slug, image]) => {
-  const category = categories.value.find(each => each.slug === slug)
-  return category ? [{ ...category, image: `/media/products/${image}.webp` }] : []
-}))
+const picks = computed(() => categories.value.filter(({ picture }) => picture)
+  .toSorted((a, b) => b.product_count - a.product_count).slice(0, COUNT))
 </script>
 
 <template>
   <section class="page section band">
     <UiStepped class="ground" :lower="66" :drop="80" :radius="22" />
-    <SectionHeading title="دسته‌بندی محصولات" subtitle="از کجا شروع می‌کنی؟" :icon="Compass" more="/shop" />
+    <SectionHeading title="دسته‌ها" subtitle="از کوله تا قمقمه" :icon="Compass" more="/shop" />
     <ul>
       <li v-for="category in picks" :key="category.slug">
         <NuxtLink :to="`/shop?category=${category.slug}`">
           <svg class="squiggle" viewBox="0 0 200 80" aria-hidden="true"><path d="M4 66c22-6 20-30 38-30s14 22 30 20 24-34 46-30 12 24 30 20 20-32 46-38" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7" /></svg>
-          <img :src="assetUrl(category.image)" alt="" loading="lazy">
+          <img :src="assetUrl(category.picture!)" alt="" loading="lazy">
           <b class="count">{{ formatNumber(category.product_count) }}<span class="visually-hidden"> کالا</span></b>
           <span class="name"><UiStar />{{ category.name }}</span>
         </NuxtLink>

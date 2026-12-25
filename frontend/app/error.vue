@@ -2,13 +2,18 @@
 import type { NuxtError } from '#app'
 
 const { error } = defineProps<{ error: NuxtError }>()
-const isMissing = computed(() => error.statusCode === 404)
-useHead({ title: () => (isMissing.value ? 'پیدا نشد' : 'مشکلی پیش آمد') })
+type Says = [title: string, text: string]
+const TEXTS: Record<number, Says> = {
+  403: ['این بخش برای مدیر فروشگاه است', 'اگر مدیری، با شمارهٔ مدیر وارد شو.'],
+  404: ['این صفحه پیدا نشد', 'شاید نشانی عوض شده یا کالا دیگر فروخته نمی‌شود.'],
+}
+const says = computed<Says>(() => TEXTS[error.statusCode ?? 500] ?? ['صفحه باز نشد', 'کمی بعد دوباره امتحان کن.'])
+useHead({ title: () => says.value[0] })
 </script>
 
 <template>
   <NuxtLayout>
-    <UiNotice :title="isMissing ? 'این صفحه پیدا نشد' : 'صفحه باز نشد'" :text="isMissing ? 'شاید نشانی عوض شده یا کالا دیگر فروخته نمی‌شود.' : 'کمی بعد دوباره امتحان کن.'">
+    <UiNotice :title="says[0]" :text="says[1]">
       <UiButton @click="clearError({ redirect: '/' })">صفحهٔ اصلی</UiButton>
       <UiButton tone="quiet" arrow @click="clearError({ redirect: '/shop' })">فروشگاه</UiButton>
     </UiNotice>

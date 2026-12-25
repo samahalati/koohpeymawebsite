@@ -1,19 +1,27 @@
 <script setup lang="ts">
 defineOptions({ inheritAttrs: false })
-defineProps<{ label: string, error?: string, hint?: string, multiline?: boolean }>()
+const { error } = defineProps<{ label: string, error?: string, hint?: string, multiline?: boolean }>()
 const model = defineModel<string>({ required: true })
 const { class: outer, ...attrs } = useAttrs(), id = useId()
+/** A refusal is about the old text, so it goes away with the first key. */
+const isEdited = ref(false), refusal = computed(() => (isEdited.value ? undefined : error))
+watch(() => error, () => { isEdited.value = false })
+
+function type(event: Event) {
+  model.value = (event.target as HTMLInputElement).value
+  isEdited.value = true
+}
 </script>
 
 <template>
-  <div class="field" :class="[outer, { invalid: error }]">
+  <div class="field" :class="[outer, { invalid: refusal }]">
     <label :for="id">{{ label }}</label>
     <component
       :is="multiline ? 'textarea' : 'input'" :id="id" v-bind="attrs" :value="model" :rows="multiline ? 4 : undefined"
-      :aria-invalid="!!error" :aria-describedby="error || hint ? `${id}-note` : undefined"
-      @input="model = ($event.target as HTMLInputElement).value"
+      :aria-invalid="!!refusal" :aria-describedby="refusal || hint ? `${id}-note` : undefined"
+      @input="type"
     />
-    <p v-if="error || hint" :id="`${id}-note`" :role="error ? 'alert' : undefined">{{ error || hint }}</p>
+    <p v-if="refusal || hint" :id="`${id}-note`" :role="refusal ? 'alert' : undefined">{{ refusal || hint }}</p>
   </div>
 </template>
 

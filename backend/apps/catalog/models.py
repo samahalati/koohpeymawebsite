@@ -48,7 +48,7 @@ class Product(TimeStamped):
     price = models.PositiveBigIntegerField("قیمت (تومان)")
     discount_percent = models.PositiveSmallIntegerField("درصد تخفیف", default=0, validators=[MaxValueValidator(90)])
     offer_ends_at = models.DateTimeField(
-        "پایان پیشنهاد شگفت‌انگیز", null=True, blank=True, help_text="خالی یعنی تخفیف زمان ندارد."
+        "پایان پیشنهاد هفته", null=True, blank=True, help_text="خالی یعنی تخفیف زمان ندارد."
     )
     stock = models.PositiveIntegerField("موجودی", default=0)
     sold_count = models.PositiveIntegerField("تعداد فروش", default=0, editable=False)
@@ -82,6 +82,22 @@ class ProductImage(models.Model):
         ordering = ["position", "id"]
         verbose_name = "عکس"
         verbose_name_plural = "عکس‌ها"
+
+    def __str__(self):
+        return self.image.name
+
+
+class SpinFrame(models.Model):
+    """One photo of a full turn around the product. Shown in order, they turn it like a 3D model."""
+
+    product = models.ForeignKey(Product, models.CASCADE, related_name="spin")
+    image = models.ImageField("عکس", upload_to="spins")
+    position = models.PositiveSmallIntegerField("ترتیب", default=0)
+
+    class Meta:
+        ordering = ["position", "id"]
+        verbose_name = "عکس چرخش"
+        verbose_name_plural = "عکس‌های چرخش"
 
     def __str__(self):
         return self.image.name

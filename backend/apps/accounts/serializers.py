@@ -9,8 +9,8 @@ from .models import User
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ["phone", "full_name"]
-        read_only_fields = ["phone"]
+        fields = ["phone", "full_name", "is_staff"]
+        read_only_fields = ["phone", "is_staff"]
 
 
 class SessionSerializer(serializers.Serializer):

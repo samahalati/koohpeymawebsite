@@ -11,6 +11,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: 0.4; }
 :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
 .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--accent); }
+/* the browser's own arrow sits on the round edge */
+select { appearance: none; padding: 6px 18px; padding-inline-end: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23456970' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat left 14px center; }
 ::selection { background: var(--accent); color: var(--ink); }
 
 .page { width: var(--page); margin-inline: auto; }

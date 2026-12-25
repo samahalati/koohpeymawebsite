@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { Layers, Mountain, PackageSearch } from '@lucide/vue'
 
-const { $shop } = useNuxtApp()
+const { $shop } = useNuxtApp(), { demo } = useRuntimeConfig().public, session = useSessionStore()
 const { data: categories } = useCategories()
 const { data: deals } = useAsyncData('footer-deals', async () => (await $shop.products({ on_sale: true, page_size: 3 })).results, { default: () => [] })
 const columns = computed(() => [
   { title: 'خدمات مشتریان', links: [['پیگیری سفارش', '/track'], ['مقایسهٔ محصولات', '/compare'], ['نشان‌شده‌ها', '/wishlist'], ['تماس با ما', '/contact']] },
   { title: 'دسته‌بندی', links: categories.value.slice(0, 4).map(({ name, slug }) => [name, `/shop?category=${slug}`]) },
-  { title: 'دسترسی سریع', links: [['خانه', '/'], ['فروشگاه', '/shop'], ['وبلاگ', '/blog'], ['درباره ما', '/about']] },
+  { title: 'دسترسی سریع', links: [['خانه', '/'], ['فروشگاه', '/shop'], ['وبلاگ', '/blog'], ['درباره ما', '/about'], ...(demo || session.user?.is_staff ? [['پنل مدیریت', '/panel']] : [])] },
 ])
 const CREDITS = [
   ['عکس‌های کوه و طبیعت: Pexels', 'https://www.pexels.com/license/'],
-  ['مدل‌ها: Amazon Berkeley Objects (CC BY 4.0، پس‌زمینه حذف و حجم کم شده)', 'https://amazon-berkeley-objects.s3.amazonaws.com/index.html'],
+  ['مدل‌ها و عکس‌های چرخان: Amazon Berkeley Objects (CC BY 4.0، پس‌زمینه حذف و حجم کم شده)', 'https://amazon-berkeley-objects.s3.amazonaws.com/index.html'],
   ['کفش: © 2021 Shopify، CC BY 4.0', 'https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe'],
 ] as const
 
@@ -47,7 +47,7 @@ async function openJourney() {
       <NewsletterForm />
       <section class="about">
         <h2>درباره فروشگاه</h2>
-        <p>سامیت تریل لوازم کوهنوردی و کمپ را کنار هم می‌گذارد؛ از بوت و کوله تا چادر و کیسه‌خواب. مشخصات هر کالا کامل نوشته شده و بعضی‌ها را می‌توانی سه‌بعدی بچرخانی و از نزدیک ببینی.</p>
+        <p>کوله، کفش، چادر، کیسه‌خواب، طناب و وسایل کمپ می‌فروشیم. مشخصات هر کالا در صفحهٔ خودش هست و چندتایشان نمای سه‌بعدی دارند.</p>
       </section>
     </div>
     <ul class="credits"><li v-for="[label, href] in CREDITS" :key="href"><a :href="href" target="_blank" rel="noopener">{{ label }}</a></li></ul>

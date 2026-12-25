@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { ArrowLeft } from '@lucide/vue'
 
-const { to, href, tone = 'ink', arrow = false } = defineProps<{
+const { to, href, tone = 'ink', arrow = false, type = 'button' } = defineProps<{
   to?: string
   href?: string
   tone?: 'ink' | 'white' | 'brand' | 'accent' | 'quiet'
   arrow?: boolean
+  type?: 'button' | 'submit'
 }>()
 const link = resolveComponent('NuxtLink')
 const tag = computed(() => (to ? link : href ? 'a' : 'button'))
-const attributes = computed(() => (to ? { to } : href ? { href } : { type: 'button' as const }))
+const attributes = computed(() => (to ? { to } : href ? { href } : { type }))
 </script>
 
 <template>

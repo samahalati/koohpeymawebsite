@@ -19,6 +19,8 @@ export function useSubmit<A extends unknown[]>(action: (...input: A) => Promise<
       if (!(error instanceof ShopError)) throw error
       message.value = error.message
       fields.value = error.fields
+      await nextTick()
+      document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
       return false
     }
     finally {

@@ -69,7 +69,7 @@ class OrderSerializer(serializers.ModelSerializer):
         model = Order
         fields = [
             "code", "status", "status_label", "created_at", "full_name", "city", "items", "subtotal",
-            "shipping_fee", "total",
+            "shipping_fee", "total", "tracking_code",
         ]  # fmt: skip
 
 

@@ -1,8 +1,8 @@
 <template>
   <section class="page section about">
     <div class="lead">
-      <h2>هر مسیر <UiStar /> یک بار چیده می‌شه؛ پیش از رفتن، سر حوصله و کامل!</h2>
-      <p>سؤالی داری؟ از صفحهٔ تماس پیام بگذار، یا با کد سفارش وضعیت بسته‌ات را ببین.</p>
+      <h2>نمی‌دانی کدام به کارت می‌آید؟ <UiStar /> از ما بپرس</h2>
+      <p>مسیر و فصل را بنویس تا راهنمایی‌ات کنیم. اگر خرید کرده‌ای، با کد سفارش ببین بسته کجاست.</p>
       <div class="row">
         <UiButton to="/contact" arrow>تماس با ما</UiButton>
         <UiButton to="/track" tone="quiet" arrow>پیگیری سفارش</UiButton>
@@ -10,15 +10,15 @@
     </div>
     <div class="collage" aria-hidden="true">
       <img class="hill" :src="assetUrl('/journey/peak/0-small.webp')" alt="" loading="lazy">
-      <img class="tool haul" :src="assetUrl('/media/products/haul-0.webp')" alt="" loading="lazy">
-      <img class="tool boot" :src="assetUrl('/media/products/boot-0.webp')" alt="" loading="lazy">
-      <img class="tool bottle" :src="assetUrl('/media/products/bottle-0.webp')" alt="" loading="lazy">
+      <img class="tool haul" :src="assetUrl('/scenes/tool-pack.webp')" alt="" loading="lazy">
+      <img class="tool boot" :src="assetUrl('/scenes/tool-boot.webp')" alt="" loading="lazy">
+      <img class="tool bottle" :src="assetUrl('/scenes/tool-bottle.webp')" alt="" loading="lazy">
       <img class="hiker" :src="assetUrl('/scenes/hiker.webp')" alt="" loading="lazy">
     </div>
     <div class="note">
       <UiStar />
-      <p>از پای کوه تا قله، هوا چند بار عوض می‌شود و کوله باید جواب همه‌اش را بدهد. برای همین هر کالا را با <b>وزن، جنس و اندازهٔ دقیق</b> معرفی می‌کنیم تا بدانی چه چیزی روی دوشت می‌رود.</p>
-      <p>اگر بین دو کالا مانده‌ای، <b>کنار هم مقایسه‌شان کن</b>. اگر نمای سه‌بعدی دارد، بچرخانش و جزئیاتش را ببین.</p>
+      <p><b>وزن، جنس و اندازه</b> در صفحهٔ هر کالا هست، تا قبل از خرید بدانی کوله‌ات چقدر سنگین می‌شود.</p>
+      <p>بین دو کالا مانده‌ای؟ <b>نشان لایه‌ها</b> را روی هر دو بزن تا مشخصاتشان در یک جدول بیاید.</p>
     </div>
   </section>
 </template>

@@ -1,0 +1,217 @@
+from django.db import transaction
+from django.utils import timezone
+from rest_framework import serializers
+
+from apps.catalog.models import Category, CategoryStory, Product, ProductFact, ProductImage, Review
+from apps.catalog.serializers import ProductFactSerializer, RelativeFileField, SpinSerializer
+from apps.common.fields import PersianCharField
+from apps.content.models import Article, ContactMessage
+from apps.orders.models import Order
+from apps.orders.serializers import OrderItemSerializer, OrderSerializer
+
+from .dashboard import PERIODS
+
+
+class ProductRowSerializer(serializers.ModelSerializer):
+    category = serializers.CharField(source="category.name")
+    image = serializers.SerializerMethodField()
+    has_3d = serializers.BooleanField()
+    final_price = serializers.IntegerField()
+    discount_percent = serializers.IntegerField(source="active_discount")
+
+    class Meta:
+        model = Product
+        fields = [
+            "id", "slug", "name", "kind", "category", "image", "price", "final_price", "discount_percent", "stock",
+            "sold_count", "is_active", "has_3d",
+        ]  # fmt: skip
+
+    def get_image(self, product) -> str | None:
+        images = product.images.all()
+        return images[0].image.url if images else None
+
+
+class PanelImageSerializer(serializers.ModelSerializer):
+    url = RelativeFileField(source="image")
+
+    class Meta:
+        model = ProductImage
+        fields = ["id", "url", "is_cutout"]
+
+
+class ProductFormSerializer(serializers.ModelSerializer):
+    category = serializers.SlugRelatedField(slug_field="slug", queryset=Category.objects.all())
+    facts = ProductFactSerializer(many=True, max_length=20)
+    images = PanelImageSerializer(many=True, read_only=True)
+    spin = SpinSerializer(many=True, read_only=True)
+    model_url = RelativeFileField(source="model_file", read_only=True)
+
+    class Meta:
+        model = Product
+        fields = [
+            "id", "slug", "name", "kind", "category", "summary", "description", "price", "discount_percent",
+            "offer_ends_at", "stock", "is_active", "sold_count", "facts", "images", "spin", "model_url",
+        ]  # fmt: skip
+        read_only_fields = ["sold_count"]
+
+    def validate(self, values):
+        ends = values.get("offer_ends_at")
+        if ends and ends <= timezone.now() and ends != getattr(self.instance, "offer_ends_at", None):
+            raise serializers.ValidationError({"offer_ends_at": "پایان پیشنهاد باید در آینده باشد."})
+        return values
+
+    @transaction.atomic
+    def create(self, values):
+        facts = values.pop("facts", [])
+        product = super().create(values)
+        return self._with_facts(product, facts)
+
+    @transaction.atomic
+    def update(self, product, values):
+        facts = values.pop("facts", None)
+        product = super().update(product, values)
+        return product if facts is None else self._with_facts(product, facts)
+
+    def _with_facts(self, product, facts):
+        product.facts.all().delete()
+        ProductFact.objects.bulk_create(
+            ProductFact(product=product, position=position, **fact) for position, fact in enumerate(facts)
+        )
+        # drop what was prefetched before the change
+        return Product.objects.get(pk=product.pk)
+
+
+class LayoutEntrySerializer(serializers.Serializer):
+    """One photo in the wanted order: a stored one by id, or an upload by its place among the files."""
+
+    id = serializers.IntegerField(required=False)
+    file = serializers.IntegerField(min_value=0, required=False)
+
+    def validate(self, entry):
+        if ("id" in entry) == ("file" in entry):
+            raise serializers.ValidationError("هر عکس یا id دارد یا file.")
+        return entry
+
+
+class ImageEntrySerializer(LayoutEntrySerializer):
+    is_cutout = serializers.BooleanField(default=False)
+
+
+class StoryEntrySerializer(LayoutEntrySerializer):
+    caption = serializers.CharField(max_length=80, allow_blank=True, default="")
+
+
+class PanelStorySerializer(serializers.ModelSerializer):
+    url = RelativeFileField(source="image")
+
+    class Meta:
+        model = CategoryStory
+        fields = ["id", "url", "caption"]
+
+
+class CategoryFormSerializer(serializers.ModelSerializer):
+    image = RelativeFileField(read_only=True)
+    stories = PanelStorySerializer(many=True, read_only=True)
+    product_count = serializers.IntegerField(read_only=True)
+
+    class Meta:
+        model = Category
+        fields = ["id", "slug", "name", "position", "image", "stories", "product_count"]
+
+
+class OrderRowSerializer(serializers.ModelSerializer):
+    status_label = serializers.CharField(source="get_status_display")
+
+    class Meta:
+        model = Order
+        fields = ["code", "status", "status_label", "full_name", "phone", "city", "total", "created_at"]
+
+
+class OrderDetailSerializer(OrderSerializer):
+    items = OrderItemSerializer(many=True)
+
+    class Meta(OrderSerializer.Meta):
+        fields = [*OrderSerializer.Meta.fields, "phone", "province", "address", "postal_code", "paid_at"]
+
+
+class MoveSerializer(serializers.Serializer):
+    """The steps staff may take. Payment itself is only ever confirmed by the bank."""
+
+    status = serializers.ChoiceField([Order.Status.SHIPPED, Order.Status.DELIVERED, Order.Status.CANCELLED])
+    tracking_code = PersianCharField(max_length=40, required=False, allow_blank=True, default="")
+
+
+class CustomerSerializer(serializers.Serializer):
+    phone = serializers.CharField()
+    full_name = serializers.CharField()
+    city = serializers.CharField()
+    orders = serializers.IntegerField()
+    spent = serializers.IntegerField()
+    last_order_at = serializers.DateTimeField()
+
+
+class ArticleFormSerializer(serializers.ModelSerializer):
+    cover = RelativeFileField(read_only=True)
+
+    class Meta:
+        model = Article
+        fields = ["id", "slug", "title", "excerpt", "body", "cover", "published_at"]
+
+
+class MessageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ContactMessage
+        fields = ["id", "name", "phone", "message", "is_answered", "created_at"]
+        read_only_fields = ["name", "phone", "message", "created_at"]
+
+
+class PanelReviewSerializer(serializers.ModelSerializer):
+    author = serializers.CharField(source="user.full_name")
+    product = serializers.CharField(source="product.name")
+    slug = serializers.CharField(source="product.slug")
+
+    class Meta:
+        model = Review
+        fields = ["id", "product", "slug", "author", "rating", "body", "created_at"]
+
+
+class DashboardQuerySerializer(serializers.Serializer):
+    days = serializers.ChoiceField(PERIODS, default=30)
+
+
+class ComparedSerializer(serializers.Serializer):
+    value = serializers.IntegerField()
+    previous = serializers.IntegerField()
+
+
+class DaySerializer(serializers.Serializer):
+    day = serializers.DateField()
+    sales = serializers.IntegerField()
+    orders = serializers.IntegerField()
+
+
+class TopProductSerializer(serializers.Serializer):
+    id = serializers.IntegerField(source="product_id")
+    name = serializers.CharField(source="product__name")
+    kind = serializers.CharField(source="product__kind")
+    quantity = serializers.IntegerField(source="pieces")
+    sales = serializers.IntegerField()
+
+
+class TodoSerializer(serializers.Serializer):
+    to_ship = serializers.IntegerField()
+    messages = serializers.IntegerField()
+    low_stock = serializers.IntegerField()
+
+
+class DashboardSerializer(serializers.Serializer):
+    days = serializers.IntegerField()
+    sales = ComparedSerializer()
+    orders = ComparedSerializer()
+    basket = ComparedSerializer()
+    customers = ComparedSerializer()
+    series = DaySerializer(many=True)
+    top_products = TopProductSerializer(many=True)
+    todo = TodoSerializer()
+    low_stock = ProductRowSerializer(many=True)
+    latest_orders = OrderRowSerializer(many=True)

@@ -30,7 +30,7 @@ async function leave() {
           <button type="submit" :disabled="isBusy || name === session.user.full_name">ذخیرهٔ نام</button>
         </form>
         <p>موبایل: <bdi>{{ session.user.phone }}</bdi></p>
-        <nav><NuxtLink to="/wishlist">نشان‌شده‌ها</NuxtLink><NuxtLink to="/compare">مقایسه</NuxtLink><button type="button" @click="leave">خروج از حساب</button></nav>
+        <nav><NuxtLink v-if="session.user.is_staff" to="/panel">پنل مدیریت</NuxtLink><NuxtLink to="/wishlist">نشان‌شده‌ها</NuxtLink><NuxtLink to="/compare">مقایسه</NuxtLink><button type="button" @click="leave">خروج از حساب</button></nav>
       </aside>
       <section>
         <h2>سفارش‌ها</h2>

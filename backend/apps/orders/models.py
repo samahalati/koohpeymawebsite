@@ -32,6 +32,7 @@ class Order(TimeStamped):
     shipping_fee = models.PositiveBigIntegerField("هزینهٔ ارسال")
     total = models.PositiveBigIntegerField("مبلغ کل")
     paid_at = models.DateTimeField("زمان پرداخت", null=True, blank=True)
+    tracking_code = models.CharField("کد رهگیری پست", max_length=40, blank=True)
 
     class Meta:
         ordering = ["-created_at"]

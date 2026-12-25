@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { DemoGateway } from '~/services/demo-gateway'
+import { DemoStore } from '~/services/demo-store'
 
 const data = readFileSync(new URL('../public/demo/data.json', import.meta.url), 'utf8')
 const CUSTOMER = { full_name: 'رها کوهی', phone: '۰۹۱۲۱۲۳۴۵۶۷', province: 'البرز', city: 'کرج', address: 'خیابان درختی', postal_code: '3134567890' }
@@ -10,7 +11,7 @@ beforeEach(() => {
   const kept = new Map<string, string>()
   vi.stubGlobal('localStorage', { getItem: (key: string) => kept.get(key) ?? null, setItem: (key: string, value: string) => kept.set(key, value) })
   vi.stubGlobal('fetch', async () => new Response(data))
-  shop = new DemoGateway('data.json')
+  shop = new DemoGateway(new DemoStore('/demo'))
 })
 
 describe('catalogue', () => {

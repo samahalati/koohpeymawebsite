@@ -1,7 +1,7 @@
 import type { ProductQuery } from '~/types/shop'
 
 export const PAGE_SIZE = 12
-const FLAGS = ['on_sale', 'weekly_offer', 'has_model'] as const
+const FLAGS = ['on_sale', 'weekly_offer', 'has_3d'] as const
 
 /** The shop's filters live in the address, so a filtered list can be bookmarked, shared and gone back to. */
 export function useShopQuery() {

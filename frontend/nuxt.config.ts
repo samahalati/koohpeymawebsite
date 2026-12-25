@@ -16,7 +16,7 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'فروشگاه لوازم کوهنوردی و کمپ، با یک روز کوهنوردی سه‌بعدی از روی عکس‌های واقعی.' },
         { name: 'theme-color', content: '#06272e' },
-        ...(demo ? [{ name: 'claude:search', content: 'نمونهٔ فروشگاه لوازم کوهنوردی سامیت تریل با صفحهٔ اصلی، فروشگاه، محصول، مقایسه، پرداخت آزمایشی و وبلاگ. بازدیدکننده با اسکرول یک روز کوهنوردی را در صحنه‌های سه‌بعدیِ ساخته‌شده از عکس واقعی می‌بیند، محصول‌ها را جستجو و نشان می‌کند، کفش و صندلی را سه‌بعدی می‌چرخاند و سبد خرید پر می‌کند. ظاهر سفید و لاجوردی با لکه‌های زعفرانی. Mountaineering gear store demo with a 3D scroll story.' }] : []),
+        ...(demo ? [{ name: 'claude:search', content: 'نمونهٔ فروشگاه لوازم کوهنوردی سامیت تریل با صفحهٔ اصلی، فروشگاه، محصول، مقایسه، پرداخت آزمایشی و وبلاگ. بازدیدکننده با اسکرول یک روز کوهنوردی را در صحنه‌های سه‌بعدیِ ساخته‌شده از عکس واقعی می‌بیند، محصول‌ها را جستجو و نشان می‌کند، کفش و صندلی را سه‌بعدی می‌چرخاند و سبد خرید پر می‌کند. پنل مدیریت آزمایشی هم دارد: داشبورد فروش، سفارش‌ها، ویرایش کالا و ساختن نمای سه‌بعدی از عکس. Mountaineering gear store demo with a 3D scroll story and an admin panel.' }] : []),
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: demo ? './icon.svg' : '/icon.svg' }],
     },
@@ -34,6 +34,8 @@ export default defineNuxtConfig({
     apiOrigin: 'http://127.0.0.1:8000',
     public: { demo },
   },
+  // the panel is for signed-in staff only, so rendering it on the server gains nothing
+  routeRules: { '/panel/**': { ssr: false } },
   experimental: { appManifest: !demo },
   compatibilityDate: '2026-12-01',
   // plain file names, because some static hosts refuse the dots in a catch-all page's name

@@ -20,11 +20,11 @@ function enterJourney() {
 <template>
   <section class="page hero">
     <div class="intro">
-      <h1>ماجراجویی <UiStar /> از همین‌جا شروع می‌شه، <mark>تجهیزاتش</mark> با ما، مسیرش با تو!</h1>
-      <p>برای هر مسیر، از یک شب کمپ تا صعود قله. لوازمت را اینجا انتخاب کن و پیش از خرید، یک روز را سه‌بعدی در کوه بگذران.</p>
+      <h1>لوازم کوه و کمپ <UiStar /> با <mark>وزن و اندازهٔ</mark> هر کدام</h1>
+      <p>از کولهٔ ۷۵ لیتری تا چراغ‌قوه. زیر هر کالا نوشته‌ایم چند کیلوست، از چه ساخته شده و چه اندازه‌ای دارد.</p>
       <div class="actions">
-        <UiButton to="/shop" arrow>بازدید از فروشگاه</UiButton>
-        <UiButton to="/about" tone="quiet" arrow>درباره فروشگاه ما</UiButton>
+        <UiButton to="/shop" arrow>دیدن کالاها</UiButton>
+        <UiButton to="/about" tone="quiet" arrow>درباره ما</UiButton>
       </div>
     </div>
     <UiStepped class="panel" lower="45%" :drop="236" :from="900" />
@@ -40,10 +40,10 @@ function enterJourney() {
     <div class="fresh">
       <header>
         <Backpack :size="30" :stroke-width="1.5" aria-hidden="true" />
-        <h2>جدیدترین محصولات هفته اخیر</h2>
+        <h2>تازه‌رسیده‌ها</h2>
         <UiArrows :at-start="rail?.atStart" :at-end="rail?.atEnd" @previous="rail?.previous()" @next="rail?.next()" />
       </header>
-      <UiCarousel ref="rail" :items="products" label="جدیدترین محصولات">
+      <UiCarousel ref="rail" :items="products" label="تازه‌رسیده‌ها">
         <template #default="{ item }"><ProductMini :product="item" /></template>
       </UiCarousel>
     </div>

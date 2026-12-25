@@ -14,6 +14,7 @@ defineProps<{ order: Order }>()
       <li v-for="item in order.items" :key="item.slug"><NuxtLink :to="`/product/${item.slug}`">{{ item.name }}</NuxtLink><span>{{ formatNumber(item.quantity) }} عدد</span><b>{{ formatNumber(item.unit_price * item.quantity) }}</b></li>
     </ul>
     <footer><span>ارسال به {{ order.city }}: {{ order.shipping_fee ? `${formatNumber(order.shipping_fee)} تومان` : 'رایگان' }}</span><b>{{ formatNumber(order.total) }} تومان</b></footer>
+    <p v-if="order.tracking_code" class="parcel">کد رهگیری پست: <bdi>{{ order.tracking_code }}</bdi></p>
     <UiButton v-if="order.status === 'pending'" :to="`/pay/${order.code}`" tone="brand" arrow>پرداخت</UiButton>
   </article>
 </template>
@@ -28,6 +29,8 @@ time, footer span { color: var(--muted); font-size: 14px; }
 .paid, .shipped, .delivered { background: var(--brand); color: #fff; }
 li { display: grid; grid-template-columns: 1fr auto 8em; gap: 14px; padding-block: 10px; border-top: 1px solid var(--line); }
 li b { text-align: end; }
+.parcel { font-size: 15px; }
+.parcel bdi { font-weight: 700; }
 .order > .button { justify-self: start; }
 @media (max-width: 480px) { li { grid-template-columns: 1fr auto; } li span { order: 3; } }
 </style>

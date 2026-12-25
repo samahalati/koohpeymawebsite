@@ -20,7 +20,8 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 python manage.py migrate
 python manage.py seed              # کالاها و نوشته‌های نمونه
-python manage.py createsuperuser   # برای پنل مدیریت؛ اختیاری
+python manage.py createsuperuser   # مدیر فروشگاه، برای ورود به پنل
+python manage.py sample_orders     # اختیاری: سفارش‌های نمونه تا داشبورد خالی نباشد
 python manage.py runserver
 ```
 
@@ -41,7 +42,8 @@ npm run dev
 حالا این‌ها باز می‌شوند:
 
 - سایت: http://localhost:3000
-- پنل مدیریت: http://localhost:8000/admin
+- پنل مدیریت: http://localhost:3000/panel (با شمارهٔ همان مدیر وارد شو)
+- پنل فنی جنگو: http://localhost:8000/admin
 - مستندات API: http://localhost:8000/api/docs
 
 ## اجرا با Docker
@@ -75,12 +77,32 @@ cd frontend && npm test && npm run typecheck && npm run lint
 | `backend/apps/orders/payments` | درگاه‌ها؛ هر درگاه یک کلاس `PaymentGateway` است |
 | `backend/apps/accounts` | ورود با موبایل |
 | `backend/apps/content` | وبلاگ، خبرنامه و تماس |
+| `backend/apps/panel` | API پنل مدیریت: آمار، سفارش، کالا، عکس و سه‌بعدی |
 | `frontend/app/services` | تنها راه حرف زدن با فروشگاه (`ShopGateway`): یکی برای جنگو و یکی برای دموی بدون سرور |
+| `frontend/app/pages/panel` و `frontend/app/panel` | صفحه‌های پنل و آماده کردن عکس‌ها در مرورگر |
 | `frontend/app/three` | صحنه‌های سه‌بعدی |
 | `frontend/app/components/home` | بخش‌های صفحهٔ اصلی |
 | `tools/photo-to-3d` | ساختن صحنهٔ سه‌بعدی از یک عکس |
 
 مرورگر فقط با Nuxt حرف می‌زند و Nuxt درخواست‌های `/api` و `/media` را به جنگو می‌رساند؛ پس CORS لازم نیست و کوکی‌ها روی همان دامنه می‌مانند.
+
+## پنل مدیریت
+
+در `/panel` داشبورد فروش، سفارش‌ها، کالاها، دسته‌ها و استوری، مشتری‌ها، پیام‌ها، نظرها و وبلاگ هست. فقط کسی که `is_staff` است وارد می‌شود. برای همکاری که مدیر کل نیست، در پنل فنی جنگو مشخص کن کدام بخش‌ها را ببیند یا عوض کند.
+
+- `python manage.py sample_orders --remove` سفارش‌ها و پیام‌های نمونه را پاک می‌کند. کد همه‌شان با `NEMUNE` شروع می‌شود.
+- `python manage.py seed` به فروشگاهی که کالا دارد دست نمی‌زند. `seed --reset` کالاهای نمونه را از نو می‌سازد.
+
+### عکس کالا
+
+هر عکسی را که انتخاب کنی، مرورگر پیش از فرستادن آماده می‌کند: زمینهٔ سفید یا یکدست روشن پاک می‌شود و کالا وسط یک مربع، هم‌اندازهٔ بقیه، می‌نشیند. اگر زمینه باید بماند، کلید «زمینهٔ عکس بعدی پاک نشود» را روشن کن.
+
+### سه‌بعدی کردن کالا
+
+در صفحهٔ ویرایش کالا، بخش «نمای سه‌بعدی»، دو راه هست:
+
+1. **با عکس:** کالا را روی صفحهٔ گردان جلوی زمینهٔ سفید بگذار، گوشی را ثابت کن و در یک دور کامل ۲۴ تا ۳۶ عکس بگیر (از ۱۲ تا ۷۲ پذیرفته می‌شود). همه را یک‌جا انتخاب کن. ترتیب از روی نام فایل‌هاست.
+2. **با مدل:** با یک برنامهٔ اسکن سه‌بعدی گوشی از کالا اسکن بگیر، خروجی GLB را (تا ۴۰ مگابایت، بدون فشرده‌سازی Draco) همان‌جا بگذار و پیش‌نمایش را ببین.
 
 ## رنگ‌ها
 
@@ -139,7 +161,7 @@ npx skills install
 ## منابع
 
 - عکس‌های کوه و طبیعت: Pexels
-- مدل‌ها و عکس بیشتر کالاها: Amazon Berkeley Objects، مجوز CC BY 4.0. پس‌زمینه حذف و حجم کم شده است.
+- مدل‌ها، عکس‌های چرخان گاری و عکس بیشتر کالاها: Amazon Berkeley Objects، مجوز CC BY 4.0. پس‌زمینه حذف و حجم کم شده است.
 - کفش: © 2021 Shopify، مجوز CC BY 4.0
 - قمقمه: Khronos، مجوز CC0
 

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
-import { assetUrl } from '~/utils/assets'
+import { assetUrl, localFile } from '~/utils/assets'
 
 interface VariantMapping { material: number, variants: number[] }
 export interface LoadedModel {
@@ -19,7 +19,9 @@ loader.register((parser) => {
 
 /** Load a GLB and give it a height of one, standing on the ground at the origin. */
 export async function loadModel(path: string): Promise<LoadedModel> {
-  const gltf = await loader.loadAsync(assetUrl(path))
+  // a file from this computer is parsed directly, because strict content security policies refuse to fetch it
+  const local = localFile(path)
+  const gltf = await (local ? loader.parseAsync(await local.arrayBuffer(), '') : loader.loadAsync(assetUrl(path)))
   const box = new THREE.Box3().setFromObject(gltf.scene), size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3())
   gltf.scene.position.sub(new THREE.Vector3(centre.x, box.min.y, centre.z))
   const inner = new THREE.Group().add(gltf.scene)

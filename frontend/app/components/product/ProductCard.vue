@@ -17,7 +17,7 @@ const picture = computed(() => product.images[shown.value] ?? product.images[0])
     </header>
     <div class="picture">
       <ProductPicture :image="picture" :alt="`${product.kind} ${product.name}`" />
-      <Rotate3d v-if="product.model_url" class="badge-3d" :size="22" aria-label="نمای سه‌بعدی دارد" />
+      <Rotate3d v-if="product.has_3d" class="badge-3d" :size="22" aria-label="نمای سه‌بعدی دارد" />
     </div>
     <ul v-if="variant === 'offer'" class="thumbs">
       <li v-for="(image, i) in product.images" :key="image.url">
@@ -52,7 +52,7 @@ const picture = computed(() => product.images[shown.value] ?? product.images[0])
 .card:hover { border-color: transparent; box-shadow: var(--lift); }
 header { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
 .discount { background: var(--accent); font-weight: 700; font-size: 14px; line-height: 1; padding: 8px 10px; border-radius: 10px; }
-.picture { position: relative; height: 168px; margin: 6px 0 14px; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.picture { position: relative; height: 190px; margin: 6px 0 14px; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .card:hover .picture { transform: translateY(-6px) scale(1.04); }
 .badge-3d { position: absolute; inset: auto 0 0 auto; color: var(--brand); }
 h3 { font: 700 16px/1.6 var(--text); }
@@ -74,7 +74,7 @@ footer { margin-top: auto; padding-top: 14px; }
 .is-buy .pill .price { background: none; }
 .is-buy .buy { width: 100%; margin-top: 12px; }
 .is-offer { padding: 14px 20px 20px; border-color: transparent; box-shadow: var(--lift); }
-.is-offer .picture { height: 190px; }
+.is-offer .picture { height: 210px; }
 .thumbs { display: flex; gap: 6px; margin-bottom: 14px; min-height: 44px; }
 .thumbs button { width: 44px; height: 44px; padding: 5px; border-radius: 10px; border: 1.5px solid var(--line); }
 .thumbs button[aria-pressed='true'] { border-color: var(--brand); }

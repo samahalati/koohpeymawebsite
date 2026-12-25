@@ -13,7 +13,7 @@ defineProps<{ title: string, subtitle?: string, icon: FunctionalComponent, more?
     </div>
     <div class="tools">
       <slot />
-      <UiButton v-if="more" :to="more" arrow>مشاهده بیشتر</UiButton>
+      <UiButton v-if="more" :to="more" arrow>دیدن همه</UiButton>
     </div>
   </header>
 </template>

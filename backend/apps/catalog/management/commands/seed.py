@@ -7,7 +7,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
-from apps.catalog.models import Category, CategoryStory, Product, ProductFact, ProductImage
+from apps.catalog.models import Category, CategoryStory, Product, ProductFact, ProductImage, SpinFrame
 from apps.content.models import Article
 
 SEED = settings.BASE_DIR / "seed"
@@ -22,10 +22,16 @@ def end_of_week():
 
 
 class Command(BaseCommand):
-    help = "Load the sample catalogue and articles. Safe to repeat: rows are matched by slug."
+    help = "Load the sample catalogue and articles into an empty shop. --reset puts the samples back over later edits."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--reset", action="store_true")
 
     @transaction.atomic
-    def handle(self, *args, **options):
+    def handle(self, *args, reset, **options):
+        if Product.objects.exists() and not reset:
+            self.stdout.write("The shop already has products, so nothing was changed.")
+            return
         shutil.copytree(SEED / "media", settings.MEDIA_ROOT, dirs_exist_ok=True)
         catalog = json.loads((SEED / "catalog.json").read_text("utf-8"))
         categories = {row["slug"]: self.category(position, row) for position, row in enumerate(catalog["categories"])}
@@ -56,7 +62,7 @@ class Command(BaseCommand):
                 "category": category,
                 "discount_percent": row["discount"],
                 "offer_ends_at": end_of_week() if row["weekly"] else None,
-                "stock": 12,
+                "stock": row.get("stock", 12),
                 "model_file": f"models/{row['model']}" if "model" in row else "",
             },
         )
@@ -64,6 +70,11 @@ class Command(BaseCommand):
         ProductImage.objects.bulk_create(
             ProductImage(product=product, image=f"products/{name}", is_cutout=row["cutout"], position=position)
             for position, name in enumerate(row["images"])
+        )
+        product.spin.all().delete()
+        SpinFrame.objects.bulk_create(
+            SpinFrame(product=product, image=f"spins/{row['slug']}-{number:02}.webp", position=number)
+            for number in range(row.get("spin", 0))
         )
         product.facts.all().delete()
         ProductFact.objects.bulk_create(

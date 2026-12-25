@@ -7,7 +7,7 @@ defineProps<{ articles: Article[] }>()
 
 <template>
   <section class="page section">
-    <SectionHeading title="از وبلاگ" subtitle="پیش از رفتن بخوان" :icon="BookOpen" more="/blog" />
+    <SectionHeading title="از وبلاگ" subtitle="چیدن کوله، جای چادر، راه رفتن روی برف" :icon="BookOpen" more="/blog" />
     <ArticleGrid :articles="articles.slice(0, 4)" />
   </section>
 </template>

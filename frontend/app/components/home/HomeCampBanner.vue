@@ -2,8 +2,8 @@
   <section class="page section">
     <NuxtLink to="/shop?category=tents" class="banner">
       <img :src="assetUrl('/scenes/lantern.webp')" alt="" loading="lazy">
-      <h2>ابزارهای حرفه‌ای کمپینگ و کوهنوردی<br>شروع ماجراجویی تازه…</h2>
-      <span>مشاهده و انتخاب</span>
+      <h2>چادر، کیسه‌خواب، فانوس<br>وسایل یک شب کمپ</h2>
+      <span>دیدن چادرها</span>
     </NuxtLink>
   </section>
 </template>

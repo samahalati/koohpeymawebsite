@@ -11,10 +11,10 @@ const endsAt = computed(() => products[0]?.offer_ends_at)
   <section v-if="endsAt" class="page section offer">
     <UiNotched class="panel" :mouth="230" :depth="62">
       <template #backdrop><UiContours /></template>
-      <template #title><h2>پیشنهاد شگفت‌انگیز</h2><p>همین هفته با قیمت کمتر</p></template>
+      <template #title><h2>تخفیف‌های این هفته</h2><p>تا صفر شدن این ساعت</p></template>
       <div class="controls">
         <UiCountdown :until="endsAt" />
-        <UiButton to="/shop?weekly_offer=true" tone="white" arrow>مشاهده بیشتر</UiButton>
+        <UiButton to="/shop?weekly_offer=true" tone="white" arrow>همهٔ تخفیف‌های هفته</UiButton>
       </div>
     </UiNotched>
     <div class="cards">

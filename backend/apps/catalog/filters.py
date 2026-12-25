@@ -10,7 +10,7 @@ class ProductFilter(filters.FilterSet):
     max_price = filters.NumberFilter(field_name="final_price", lookup_expr="lte")
     on_sale = filters.BooleanFilter(method="by_sale")
     weekly_offer = filters.BooleanFilter(method="by_offer")
-    has_model = filters.BooleanFilter(method="by_model")
+    has_3d = filters.BooleanFilter()
     slugs = filters.BaseInFilter(field_name="slug")
     ordering = filters.OrderingFilter(fields={"created_at": "newest", "sold_count": "popular", "final_price": "price"})
 
@@ -32,6 +32,3 @@ class ProductFilter(filters.FilterSet):
 
     def by_offer(self, queryset, name, value):
         return queryset.in_weekly_offer() if value else queryset
-
-    def by_model(self, queryset, name, value):
-        return queryset.exclude(model_file="") if value else queryset

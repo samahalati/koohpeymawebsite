@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "apps.catalog",
     "apps.orders",
     "apps.content",
+    "apps.panel",
 ]
 
 MIDDLEWARE = [

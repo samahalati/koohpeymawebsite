@@ -25,6 +25,11 @@ class FactInline(admin.TabularInline):
     extra = 1
 
 
+class SpinInline(admin.TabularInline):
+    model = models.SpinFrame
+    extra = 0
+
+
 @admin.register(models.Product)
 class ProductAdmin(admin.ModelAdmin):
     list_display = ["name", "kind", "category", "price", "discount_percent", "stock", "sold_count", "is_active"]
@@ -32,7 +37,7 @@ class ProductAdmin(admin.ModelAdmin):
     list_filter = ["category", "is_active"]
     search_fields = ["name", "kind", "slug"]
     readonly_fields = ["sold_count"]
-    inlines = [ImageInline, FactInline]
+    inlines = [ImageInline, SpinInline, FactInline]
 
 
 @admin.register(models.Review)

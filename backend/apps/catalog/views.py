@@ -22,7 +22,7 @@ class ProductViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.
 
     def get_queryset(self):
         products = Product.objects.for_cards()
-        return products.prefetch_related("facts") if self.action == "retrieve" else products
+        return products.prefetch_related("facts", "spin") if self.action == "retrieve" else products
 
     def get_serializer_class(self):
         return {"retrieve": ProductDetailSerializer, "reviews": ReviewSerializer}.get(

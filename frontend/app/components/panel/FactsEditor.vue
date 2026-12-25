@@ -1,0 +1,36 @@
+<script setup lang="ts">
+import { Plus, X } from '@lucide/vue'
+import type { Fact } from '~/types/panel'
+
+const facts = defineModel<Fact[]>({ required: true })
+const list = useTemplateRef<HTMLElement>('list')
+const add = async () => {
+  facts.value = [...facts.value, { label: '', value: '' }]
+  await nextTick()
+  list.value?.querySelector<HTMLInputElement>('li:last-child input')?.focus()
+}
+const drop = (gone: number) => { facts.value = facts.value.filter((_, i) => i !== gone) }
+</script>
+
+<template>
+  <div>
+    <ul ref="list">
+      <li v-for="(fact, i) in facts" :key="i">
+        <input v-model="fact.label" maxlength="40" :aria-label="`عنوان مشخصهٔ ${formatNumber(i + 1)}`" placeholder="وزن">
+        <input v-model="fact.value" maxlength="80" :aria-label="`مقدار مشخصهٔ ${formatNumber(i + 1)}`" placeholder="۱٫۳ کیلوگرم">
+        <button type="button" :aria-label="`برداشتن ${fact.label || 'این مشخصه'}`" @click="drop(i)"><X :size="18" /></button>
+      </li>
+    </ul>
+    <button v-if="facts.length < 20" type="button" class="add" @click="add"><Plus :size="18" />مشخصهٔ دیگر</button>
+  </div>
+</template>
+
+<style scoped>
+ul { display: grid; gap: 8px; }
+li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 44px; gap: 8px; }
+input { min-width: 0; min-height: 46px; padding: 6px 14px; border: 1.5px solid var(--line); border-radius: 12px; font-size: 15px; }
+input:hover { border-color: var(--muted); }
+li button { display: grid; place-items: center; border-radius: 50%; color: var(--muted); }
+li button:hover { background: var(--danger-tint); color: var(--danger); }
+.add { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; font-weight: 600; font-size: 15px; color: var(--brand); }
+</style>
