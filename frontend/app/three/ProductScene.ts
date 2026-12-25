@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { distanceToFit } from './fit'
 import { loadModel, type LoadedModel } from './models'
 import { Stage } from './Stage'
 
@@ -14,6 +15,9 @@ export interface ProductSceneOptions {
 export class ProductScene extends Stage {
   private readonly controls: OrbitControls
   private model?: LoadedModel
+  /** The distance from which the whole product is in view, however it is turned. */
+  private fullView = 0
+  private size?: THREE.Vector3
 
   constructor(canvas: HTMLCanvasElement, private readonly options: ProductSceneOptions = {}) {
     super(canvas, { alpha: true, fov: 24, maxPixelRatio: 2 })
@@ -46,13 +50,27 @@ export class ProductScene extends Stage {
     model.object.rotation.z = this.options.tilt ?? 0
     this.scene.add(model.object)
     if (this.options.shadow ?? true) this.scene.add(contactShadow(Math.max(size.x, size.z), -size.y / 2 - 0.004))
-    // whichever is tighter: the height, or the widest side it shows while turning
-    const reach = Math.max(size.y * 1.45, Math.hypot(size.x, size.z) * 1.12 / this.camera.aspect)
-    this.camera.position.set(0.55, 0.32, 0.85).normalize().multiplyScalar(reach / (2 * Math.tan(THREE.MathUtils.degToRad(12))))
-    this.controls.minDistance = this.camera.position.length() * 0.5
-    this.controls.maxDistance = this.camera.position.length() * 1.15
-    this.controls.update()
+    this.camera.position.set(0.55, 0.32, 0.85).normalize()
+    this.fullView = 1
+    this.showWhole(size)
     return model.variants
+  }
+
+  /** Keeps the zoom the visitor chose while the frame changes its shape. */
+  private showWhole(size = this.size) {
+    if (!size) return
+    this.size = size
+    const before = this.fullView
+    this.fullView = distanceToFit(size, this.camera.fov, this.camera.aspect)
+    this.controls.minDistance = this.fullView * 0.5
+    this.controls.maxDistance = this.fullView * 1.15
+    this.camera.position.multiplyScalar(this.fullView / before)
+    this.controls.update()
+  }
+
+  protected override resize() {
+    super.resize()
+    this.showWhole()
   }
 
   useVariant(index: number) {

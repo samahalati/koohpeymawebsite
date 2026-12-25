@@ -16,7 +16,7 @@ const find = (slug: string) => Object.values(shelves.value ?? {}).flat().find(pr
       <HomeCategories />
       <HomeOffer :products="shelves.weekly" />
       <HomeShoeBanner v-if="find('shoe')" :product="find('shoe')!" />
-      <HomePromo :products="shelves.models" />
+      <HomePromo :products="shelves.models.filter(({ slug }) => slug !== 'shoe')" />
       <HomeCompare />
       <HomeShelf title="تخفیف‌دارها" subtitle="تا تمام شدن موجودی" :icon="Percent" :products="shelves.sale" more="/shop?on_sale=true" />
       <HomeScenes :products="[find('tent'), find('sleep'), find('pack')]" />

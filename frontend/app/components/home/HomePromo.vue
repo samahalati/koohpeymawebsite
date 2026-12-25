@@ -15,7 +15,7 @@ const roll = () => (rail.value?.atEnd ? rail.value.previous() : rail.value?.next
     <div class="stand">
       <p>با انگشت یا موس</p>
       <h2>این‌ها را بچرخان و ببین</h2>
-      <ModelStage v-if="star?.model_url" class="model" :model="star.model_url" :label="`نمای سه‌بعدی ${star.kind}`">
+      <ModelStage v-if="star?.model_url" class="model" :model="star.model_url" :label="`نمای سه‌بعدی ${star.kind}`" :shadow="false">
         <template #poster><ProductPicture :image="star.images[0]" alt="" /></template>
       </ModelStage>
       <UiButton to="/shop?has_3d=true" tone="white" arrow>همهٔ سه‌بعدی‌ها</UiButton>

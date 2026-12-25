@@ -35,6 +35,6 @@ p { margin: 6px 0 20px; color: rgb(255 255 255 / 0.85); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .row :deep(.button) { min-width: 130px; }
 /* taller than the banner, so the shoe stands out of its edges */
-.shoe { height: 372px; margin-block: -52px -34px; }
-@media (max-width: 760px) { .banner { grid-template-columns: 1fr; padding: 0 22px 22px; } .shoe { order: -1; height: 300px; margin-block: -40px -20px; } .text { padding-block: 0 10px; } }
+.shoe { height: 480px; margin-block: -100px -80px; }
+@media (max-width: 760px) { .banner { grid-template-columns: 1fr; padding: 0 22px 22px; } .shoe { order: -1; height: 400px; margin-block: -84px -72px; } .text { padding-block: 0 10px; } }
 </style>

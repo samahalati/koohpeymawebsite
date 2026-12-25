@@ -6,7 +6,7 @@ const SHELVES = {
   popular: { ordering: '-popular', page_size: 10 },
   weekly: { weekly_offer: true, page_size: 8 },
   sale: { on_sale: true, page_size: 10 },
-  models: { has_3d: true, page_size: 8 },
+  models: { has_3d: true, ordering: '-popular', page_size: 8 },
   winter: { slugs: 'boot,shell,tent,helmet,rope,carabiner,pack', page_size: 8 },
 } satisfies Record<string, ProductQuery>
 
