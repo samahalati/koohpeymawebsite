@@ -1,0 +1,38 @@
+/* The whole palette. Change it here and every page, card and shape follows.
+   Two places cannot read it: theme-color in nuxt.config.ts and public/icon.svg. */
+:root {
+  --paper: #ffffff;
+  --surface: #eff7f7;     /* quiet panels */
+  --tint: #d6eaeb;        /* the big soft shapes */
+  --line: #d3e5e6;
+  --ink: #06272e;         /* text, dark sections, main buttons */
+  --ink-2: #0d3a43;
+  --muted: #456970;       /* secondary text */
+  --brand: #0a6b79;       /* the weekly offer, links, focus */
+  --brand-deep: #07545f;
+  --accent: #ff7f5c;      /* discounts and highlights */
+  --accent-deep: #ee5a35; /* stars */
+  --accent-tint: #ffe9e1; /* notes */
+  --accent-ink: #a8381a;  /* text in the accent's colour on white */
+  --danger: #b02323;
+  --danger-tint: #fdecec;
+
+  --display: 'Persian digits', Alexandria, 'Vazirmatn Variable', sans-serif;
+  --text: 'Vazirmatn Variable', sans-serif;
+
+  --page: min(1300px, 100% - 2 * clamp(16px, 4vw, 56px));
+  --round-l: clamp(28px, 3.6vw, 48px);
+  --round-m: 24px;
+  --round-s: 14px;
+  --gap-section: clamp(64px, 8vw, 112px);
+  --lift: 0 18px 40px -22px rgb(from var(--ink) r g b / 0.28);
+}
+
+/* Alexandria draws Persian ۴ ۵ ۶ in the Arabic way, so digits come from Vazirmatn */
+@font-face {
+  font-family: 'Persian digits';
+  src: url('@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+6F0-6F9, U+66B-66C;
+}

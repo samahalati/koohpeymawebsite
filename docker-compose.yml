@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: summit
+      POSTGRES_USER: summit
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env first}
+    volumes: [db:/var/lib/postgresql/data]
+    healthcheck:
+      test: pg_isready -U summit
+      interval: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DJANGO_DEBUG: "false"
+      DATABASE_URL: postgres://summit:${POSTGRES_PASSWORD}@db:5432/summit
+    volumes: [media:/app/media]
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: python -c "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/api/categories')"
+      interval: 5s
+      retries: 20
+
+  frontend:
+    build: ./frontend
+    environment:
+      NUXT_API_ORIGIN: http://backend:8000
+    ports: ["3000:3000"]
+    depends_on:
+      backend: { condition: service_healthy }
+
+volumes:
+  db:
+  media:

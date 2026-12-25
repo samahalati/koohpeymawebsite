@@ -1,0 +1,42 @@
+from drf_spectacular.utils import extend_schema
+from rest_framework import generics, mixins, viewsets
+from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from rest_framework.response import Response
+
+from .filters import ProductFilter
+from .models import Category, Product
+from .serializers import CategorySerializer, ProductCardSerializer, ProductDetailSerializer, ReviewSerializer
+
+
+class CategoryListView(generics.ListAPIView):
+    queryset = Category.objects.for_display()
+    serializer_class = CategorySerializer
+    pagination_class = None
+
+
+class ProductViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
+    lookup_field = "slug"
+    filterset_class = ProductFilter
+    permission_classes = [IsAuthenticatedOrReadOnly]
+
+    def get_queryset(self):
+        products = Product.objects.for_cards()
+        return products.prefetch_related("facts") if self.action == "retrieve" else products
+
+    def get_serializer_class(self):
+        return {"retrieve": ProductDetailSerializer, "reviews": ReviewSerializer}.get(
+            self.action, ProductCardSerializer
+        )
+
+    @extend_schema(responses=ReviewSerializer(many=True), filters=False)
+    @action(detail=True, methods=["get", "post"], pagination_class=None, filterset_class=None)
+    def reviews(self, request, slug=None):
+        product = self.get_object()
+        if request.method == "GET":
+            return Response(ReviewSerializer(product.reviews.select_related("user"), many=True).data)
+        serializer = ReviewSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        # a second review by the same person replaces the first
+        review, created = product.reviews.update_or_create(user=request.user, defaults=serializer.validated_data)
+        return Response(ReviewSerializer(review).data, status=201 if created else 200)

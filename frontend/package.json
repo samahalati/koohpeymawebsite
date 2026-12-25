@@ -1,0 +1,35 @@
+{
+  "name": "summit-trail",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "build:demo": "NUXT_PUBLIC_DEMO=true nuxt generate",
+    "start": "node .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "^5.3.1",
+    "@fontsource/alexandria": "^5.3.1",
+    "@lucide/vue": "^1.96.0",
+    "@pinia/nuxt": "^1.0.4",
+    "nuxt": "^4.7.1",
+    "pinia": "^4.1.1",
+    "three": "^0.188.0",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.7"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.4"
+  }
+}

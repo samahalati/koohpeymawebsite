@@ -1,0 +1,59 @@
+<script setup lang="ts">
+import { X } from '@lucide/vue'
+
+const { $shop } = useNuxtApp()
+const compare = useCompareStore(), cart = useCartStore()
+const { data: products, status } = useListedProducts('compare', () => compare.slugs, slugs => Promise.all(slugs.map(slug => $shop.product(slug))))
+
+/** Every fact any of them has, those they share first, so the useful comparisons are on top. */
+const rows = computed(() => {
+  const labels = [...new Set(products.value.flatMap(product => product.facts.map(fact => fact.label)))]
+  const cells = labels.map(label => ({ label, values: products.value.map(product => product.facts.find(fact => fact.label === label)?.value ?? '') }))
+  const filled = (row: (typeof cells)[number]) => row.values.filter(Boolean).length
+  return cells.sort((a, b) => filled(b) - filled(a))
+})
+async function buy(slug: string) {
+  await cart.add(slug)
+  cart.isOpen = true
+}
+</script>
+
+<template>
+  <div class="page">
+    <PageTitle title="مقایسه" :text="`تا ${formatNumber(compare.limit)} کالا را کنار هم ببین.`" />
+    <div v-if="products.length" class="scroll" tabindex="0" role="region" aria-label="جدول مقایسه">
+      <table>
+        <thead>
+          <tr>
+            <td />
+            <th v-for="product in products" :key="product.slug" scope="col">
+              <button type="button" class="drop" :aria-label="`برداشتن ${product.name} از مقایسه`" @click="compare.toggle(product.slug)"><X :size="18" /></button>
+              <span class="picture"><ProductPicture :image="product.images[0]" alt="" /></span>
+              <NuxtLink :to="`/product/${product.slug}`">{{ product.kind }} {{ product.name }}</NuxtLink>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">قیمت</th><td v-for="product in products" :key="product.slug"><UiPrice :price="product.price" :final-price="product.final_price" /></td></tr>
+          <tr><th scope="row">امتیاز</th><td v-for="product in products" :key="product.slug"><UiRating :rating="product.rating" /></td></tr>
+          <tr v-for="row in rows" :key="row.label"><th scope="row">{{ row.label }}</th><td v-for="(value, i) in row.values" :key="i">{{ value || 'نوشته نشده' }}</td></tr>
+          <tr><th scope="row"><span class="visually-hidden">خرید</span></th><td v-for="product in products" :key="product.slug"><UiButton tone="brand" :disabled="!product.stock" @click="buy(product.slug)">خرید</UiButton></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <UiNotice v-else-if="!compare.slugs.length" title="چیزی برای مقایسه نیست" text="روی نشان لایه‌ها، کنار قلب هر کالا، بزن تا به این جدول بیاید."><UiButton to="/shop" arrow>انتخاب کالا</UiButton></UiNotice>
+    <p v-else role="status">{{ status === 'error' ? 'جدول بارگذاری نشد. صفحه را تازه کن.' : 'در حال آوردن کالاها…' }}</p>
+  </div>
+</template>
+
+<style scoped>
+.scroll { overflow-x: auto; border-radius: var(--round-l); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { padding: 14px 18px; text-align: start; vertical-align: top; min-width: 190px; }
+tbody tr { border-top: 1px solid var(--line); }
+tbody th, thead td { position: sticky; right: 0; min-width: 104px; width: 130px; background: var(--tint); font-weight: 600; }
+thead th { position: relative; font-weight: 700; }
+.picture { display: block; height: 130px; margin-bottom: 10px; }
+.drop { position: absolute; top: 8px; left: 8px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #fff; }
+.drop:hover { background: var(--accent); }
+</style>

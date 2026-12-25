@@ -1,0 +1,80 @@
+/** Shapes of the Django API. They mirror the serializers in backend/apps. */
+export interface CategoryLink { slug: string, name: string }
+export interface Category extends CategoryLink { image: string, product_count: number, stories: { image: string, caption: string }[] }
+export interface ProductImage { url: string, is_cutout: boolean }
+
+export interface ProductCard {
+  slug: string
+  name: string
+  kind: string
+  summary: string
+  category: CategoryLink
+  images: ProductImage[]
+  model_url: string | null
+  price: number
+  final_price: number
+  discount_percent: number
+  offer_ends_at: string | null
+  stock: number
+  rating: number | null
+  review_count: number
+}
+export interface Product extends ProductCard { description: string, facts: { label: string, value: string }[] }
+
+export interface ProductQuery {
+  category?: string
+  search?: string
+  ordering?: '-newest' | '-popular' | 'price' | '-price'
+  on_sale?: boolean
+  weekly_offer?: boolean
+  has_model?: boolean
+  max_price?: number
+  slugs?: string
+  page?: number
+  page_size?: number
+}
+export interface Page<T> { count: number, page: number, pages: number, results: T[] }
+
+export interface Review { id: number, author: string, rating: number, body: string, created_at: string }
+export interface ReviewInput { rating: number, body: string }
+
+export interface Article { slug: string, title: string, excerpt: string, cover: string, published_at: string }
+export interface FullArticle extends Article { body: string }
+
+export interface Line { slug: string, quantity: number }
+export interface Quote {
+  lines: { product: ProductCard, quantity: number, total: number }[]
+  subtotal: number
+  shipping_fee: number
+  total: number
+}
+
+export interface CheckoutInput {
+  full_name: string
+  phone: string
+  province: string
+  city: string
+  address: string
+  postal_code: string
+}
+export type OrderStatus = 'pending' | 'paid' | 'shipped' | 'delivered' | 'cancelled'
+export interface Order {
+  code: string
+  status: OrderStatus
+  status_label: string
+  created_at: string
+  full_name: string
+  city: string
+  items: { slug: string, name: string, unit_price: number, quantity: number }[]
+  subtotal: number
+  shipping_fee: number
+  total: number
+}
+export interface PlacedOrder { code: string, payment_url: string }
+export type PaymentOutcome = 'success' | 'cancel'
+
+export interface User { phone: string, full_name: string }
+export interface Session { user: User | null, csrf_token: string }
+export interface Credentials { phone: string, password: string }
+export interface Registration extends Credentials { full_name: string }
+export interface ContactInput { name: string, phone: string, message: string }

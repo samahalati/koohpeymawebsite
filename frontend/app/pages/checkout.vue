@@ -1,0 +1,69 @@
+<script setup lang="ts">
+const { $shop } = useNuxtApp()
+const cart = useCartStore(), session = useSessionStore()
+const { form, clear } = useDraft('checkout', { full_name: '', phone: '', province: '', city: '', address: '', postal_code: '' })
+watch(() => session.user, (user) => {
+  if (!user) return
+  form.value.full_name ||= user.full_name
+  form.value.phone ||= user.phone
+}, { immediate: true })
+
+const FIELDS = [
+  { name: 'full_name', label: 'نام و نام خانوادگی', autocomplete: 'name' },
+  { name: 'phone', label: 'موبایل', autocomplete: 'tel', type: 'tel', inputmode: 'tel', placeholder: '۰۹۱۲۳۴۵۶۷۸۹' },
+  { name: 'province', label: 'استان', autocomplete: 'address-level1' },
+  { name: 'city', label: 'شهر', autocomplete: 'address-level2' },
+  { name: 'address', label: 'نشانی', autocomplete: 'street-address', class: 'wide' },
+  { name: 'postal_code', label: 'کد پستی', autocomplete: 'postal-code', inputmode: 'numeric', hint: '۱۰ رقم' },
+] as const
+const lines = computed(() => cart.quote?.lines ?? [])
+
+const { isBusy, refusal, fields, submit } = useSubmit(async () => {
+  const { payment_url } = await $shop.placeOrder(cart.lines, form.value)
+  clear()
+  await navigateTo(payment_url)
+})
+async function order() {
+  if (!await submit() && refusal.value) void cart.reprice()
+}
+</script>
+
+<template>
+  <div class="page">
+    <PageTitle title="ثبت سفارش" />
+    <div v-if="lines.length && cart.quote" class="layout">
+      <form novalidate @submit.prevent="order">
+        <UiField v-for="{ name, ...field } in FIELDS" :key="name" v-model="form[name]" v-bind="field" :error="fields[name]" />
+        <p v-if="refusal" class="error" role="alert">{{ refusal }}</p>
+        <button type="submit" :disabled="isBusy">{{ isBusy ? 'در حال ثبت…' : 'ثبت و رفتن به پرداخت' }}</button>
+      </form>
+      <aside aria-label="خلاصهٔ سفارش">
+        <h2>سفارش تو</h2>
+        <ul><li v-for="{ product, quantity, total } in lines" :key="product.slug"><span>{{ product.kind }} {{ product.name }}<small>{{ formatNumber(quantity) }} عدد</small></span><b>{{ formatNumber(total) }}</b></li></ul>
+        <dl>
+          <dt>ارسال</dt><dd>{{ cart.quote.shipping_fee ? formatNumber(cart.quote.shipping_fee) : 'رایگان' }}</dd>
+          <dt><b>جمع</b></dt><dd><b>{{ formatNumber(cart.quote.total) }} تومان</b></dd>
+        </dl>
+        <button type="button" class="edit" @click="cart.isOpen = true">ویرایش سبد</button>
+      </aside>
+    </div>
+    <UiNotice v-else title="سبد خالی است" text="اول کالایی به سبد اضافه کن."><UiButton to="/shop" arrow>رفتن به فروشگاه</UiButton></UiNotice>
+  </div>
+</template>
+
+<style scoped>
+.layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.wide, .error, form button { grid-column: 1 / -1; }
+form button { min-height: 56px; border-radius: 99px; background: var(--brand); color: #fff; font-weight: 700; }
+form button:hover:enabled { background: var(--ink); }
+.error { padding: 12px 18px; border-radius: var(--round-s); background: var(--danger-tint); color: var(--danger); }
+aside { padding: 26px; border-radius: var(--round-l); background: var(--tint); display: grid; gap: 14px; }
+h2 { font-size: 20px; }
+li { display: flex; justify-content: space-between; gap: 14px; padding-block: 10px; border-bottom: 1px solid rgb(from var(--ink) r g b / 0.1); }
+small { display: block; font-size: 14px; color: var(--muted); }
+dl { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+.edit { justify-self: start; min-height: 44px; text-decoration: underline; font-size: 15px; }
+@media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { form { grid-template-columns: minmax(0, 1fr); } }
+</style>

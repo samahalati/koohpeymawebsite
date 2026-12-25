@@ -1,0 +1,18 @@
+.env
+node_modules/
+.nuxt/
+.output/
+dist
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.sqlite3
+/backend/media/
+/backend/staticfiles/
+# written by `manage.py export_demo`
+/frontend/public/media/
+/demo/
+# restored from skills-lock.json by `npx skills install`
+/.claude/skills/
+/.agents/

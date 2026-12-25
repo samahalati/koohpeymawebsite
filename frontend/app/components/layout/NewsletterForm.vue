@@ -1,0 +1,32 @@
+<script setup lang="ts">
+const { $shop } = useNuxtApp()
+const toast = useToastStore(), phone = ref('')
+const { isBusy, message, submit } = useSubmit(() => $shop.subscribe(phone.value))
+
+async function subscribe() {
+  if (!await submit()) return
+  phone.value = ''
+  toast.show('شماره‌ات ثبت شد')
+}
+</script>
+
+<template>
+  <form novalidate @submit.prevent="subscribe">
+    <label for="newsletter">خبرنامهٔ پیامکی</label>
+    <div class="field">
+      <input id="newsletter" v-model="phone" type="tel" inputmode="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" autocomplete="tel" :aria-invalid="!!message" aria-describedby="newsletter-error">
+      <button type="submit" :disabled="isBusy">ثبت</button>
+    </div>
+    <p id="newsletter-error" role="alert">{{ message }}</p>
+  </form>
+</template>
+
+<style scoped>
+label { font-size: 15px; }
+.field { display: flex; margin-top: 8px; padding: 5px; border-radius: 99px; background: rgb(255 255 255 / 0.08); }
+input { flex: 1; min-width: 0; border: 0; background: none; padding-inline: 18px; color: #fff; text-align: start; }
+input::placeholder { color: rgb(255 255 255 / 0.6); }
+button { min-width: 88px; min-height: 44px; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 600; }
+button:hover:enabled { background: var(--accent); }
+p { color: var(--accent); font-size: 14px; }
+</style>
