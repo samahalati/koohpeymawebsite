@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Heart, Layers } from '@lucide/vue'
 import type { ProductCard } from '~/types/shop'
 
 const { product } = defineProps<{ product: ProductCard }>()
@@ -8,18 +7,14 @@ const { isSaved, isCompared, toggleSaved, toggleCompare } = useProductActions(()
 
 <template>
   <div class="marks">
-    <button type="button" :aria-pressed="isSaved" :aria-label="`نشان کردن ${product.name}`" @click="toggleSaved">
-      <Heart :size="20" :fill="isSaved ? 'currentColor' : 'none'" />
-    </button>
-    <button type="button" :aria-pressed="isCompared" :aria-label="`مقایسهٔ ${product.name}`" @click="toggleCompare">
-      <Layers :size="20" />
-    </button>
+    <button type="button" :aria-pressed="isSaved" :aria-label="`نشان کردن ${product.name}`" title="نشان کردن" @click="toggleSaved"><UiIcon name="heart" :size="21" :filled="isSaved" /></button>
+    <button type="button" :aria-pressed="isCompared" :aria-label="`مقایسهٔ ${product.name}`" title="مقایسه" @click="toggleCompare"><UiIcon name="compare" :size="21" :filled="isCompared" /></button>
   </div>
 </template>
 
 <style scoped>
-.marks { display: flex; margin-inline-start: -10px; }
-button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); transition: color 0.2s, background 0.2s; }
-button:hover { background: var(--surface); color: var(--ink); }
+.marks { display: grid; }
+button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
+button:hover { background: #fff; }
 button[aria-pressed='true'] { color: var(--brand); }
 </style>

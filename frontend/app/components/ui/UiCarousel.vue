@@ -1,28 +1,42 @@
 <script setup lang="ts" generic="T extends { slug: string }">
-defineProps<{ items: T[], label: string }>()
+defineProps<{ items: readonly T[], label: string }>()
 defineSlots<{ default(props: { item: T }): unknown }>()
 
-const track = useTemplateRef<HTMLElement>('track')
-const atStart = ref(true), atEnd = ref(false)
+/** A finger, the wheel, the keyboard and the bar underneath scroll it by themselves; this lets a mouse pull it too. */
+const track = useTemplateRef<HTMLElement>('track'), isPulled = ref(false)
+let from = 0, start = 0, isDown = false
 
-/** The page is right-to-left, so scrollLeft counts down from zero. Its size is all that matters. */
-function measure() {
-  const el = track.value
-  if (!el) return
-  const travelled = Math.abs(el.scrollLeft)
-  atStart.value = travelled < 4
-  atEnd.value = travelled + el.clientWidth > el.scrollWidth - 4
+function press(event: PointerEvent) {
+  if (event.pointerType !== 'mouse' || event.button) return
+  isDown = true
+  from = event.clientX
+  start = track.value!.scrollLeft
 }
-function move(pages: number) {
-  const el = track.value!
-  el.scrollBy({ left: -pages * el.clientWidth * 0.8, behavior: 'smooth' })
+function pull(event: PointerEvent) {
+  if (!isDown) return
+  const by = event.clientX - from
+  // a few pixels are still a click
+  if (!isPulled.value && Math.abs(by) < 6) return
+  isPulled.value = true
+  track.value!.scrollLeft = start - by
 }
-useResizeObserver(track, measure)
-defineExpose({ atStart, atEnd, next: () => move(1), previous: () => move(-1) })
+function release() {
+  isDown = false
+  // the click that ends a pull comes after this, and must not open a product
+  setTimeout(() => { isPulled.value = false })
+}
+const swallow = (event: MouseEvent) => {
+  if (!isPulled.value) return
+  event.preventDefault()
+  event.stopPropagation()
+}
 </script>
 
 <template>
-  <ul ref="track" class="track" :aria-label="label" tabindex="0" @scroll.passive="measure">
+  <ul
+    ref="track" class="carousel" :class="{ pulled: isPulled }" :aria-label="label" tabindex="0"
+    @pointerdown="press" @pointermove="pull" @pointerup="release" @pointerleave="release" @click.capture="swallow" @dragstart.prevent
+  >
     <li v-for="item in items" :key="item.slug">
       <slot :item="item" />
     </li>
@@ -30,12 +44,11 @@ defineExpose({ atStart, atEnd, next: () => move(1), previous: () => move(-1) })
 </template>
 
 <style scoped>
-.track {
+.carousel {
   display: grid; grid-auto-flow: column; grid-auto-columns: var(--item, max(214px, (100% - 80px) / 5)); gap: var(--item-gap, 20px);
-  overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
-  padding-block: 10px 34px; margin-block: -10px -34px;
-  scroll-padding-inline: 2px;
+  overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 18px; scroll-padding-inline: 2px;
+  scrollbar-width: thin; scrollbar-color: var(--bar, var(--ink)) transparent;
 }
-.track::-webkit-scrollbar { display: none; }
+.pulled { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 li { scroll-snap-align: start; min-width: 0; display: grid; }
 </style>

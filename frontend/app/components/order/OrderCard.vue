@@ -7,30 +7,35 @@ defineProps<{ order: Order }>()
 <template>
   <article class="order">
     <header>
-      <div><h3>سفارش <bdi>{{ order.code }}</bdi></h3><time :datetime="order.created_at">{{ formatDate(order.created_at) }}</time></div>
-      <span class="status" :class="order.status">{{ order.status_label }}</span>
+      <div><h3><bdi>{{ order.code }}</bdi></h3><time :datetime="order.created_at">{{ formatDate(order.created_at) }}</time></div>
+      <OrderStatusBadge :status="order.status" :label="order.status_label" />
     </header>
     <ul>
-      <li v-for="item in order.items" :key="item.slug"><NuxtLink :to="`/product/${item.slug}`">{{ item.name }}</NuxtLink><span>{{ formatNumber(item.quantity) }} عدد</span><b>{{ formatNumber(item.unit_price * item.quantity) }}</b></li>
+      <li v-for="item in order.items" :key="[item.slug, item.color, item.size].join()">
+        <ProductThumb :image="item.image" :size="64" />
+        <NuxtLink :to="`/product/${item.slug}`">{{ item.name }}<small>{{ [describeChoice(item), `${formatNumber(item.quantity)} عدد`].filter(Boolean).join('، ') }}</small></NuxtLink>
+        <b>{{ formatNumber(item.unit_price * item.quantity) }}</b>
+      </li>
     </ul>
-    <footer><span>ارسال به {{ order.city }}: {{ order.shipping_fee ? `${formatNumber(order.shipping_fee)} تومان` : 'رایگان' }}</span><b>{{ formatNumber(order.total) }} تومان</b></footer>
-    <p v-if="order.tracking_code" class="parcel">کد رهگیری پست: <bdi>{{ order.tracking_code }}</bdi></p>
-    <UiButton v-if="order.status === 'pending'" :to="`/pay/${order.code}`" tone="brand" arrow>پرداخت</UiButton>
+    <p v-if="order.tracking_code" class="parcel">کد رهگیری پست: <bdi>{{ formatDigits(order.tracking_code) }}</bdi></p>
+    <footer><span>{{ order.shipping_fee ? `با ${formatNumber(order.shipping_fee)} تومان ارسال به ${order.city}` : `ارسال رایگان به ${order.city}` }}</span><b>{{ formatNumber(order.total) }}<small> تومان</small></b></footer>
+    <UiButton v-if="order.status === 'pending'" :to="`/pay/${order.code}`" tone="brand">پرداخت</UiButton>
   </article>
 </template>
 
 <style scoped>
-.order { display: grid; gap: 14px; padding: 24px; border-radius: var(--round-m); background: var(--surface); }
-header, footer { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
-h3 { font-size: 18px; }
-time, footer span { color: var(--muted); font-size: 14px; }
-.status { padding: 4px 16px; border-radius: 99px; background: var(--tint); font-weight: 600; font-size: 14px; }
-.pending { background: var(--accent); }
-.paid, .shipped, .delivered { background: var(--brand); color: #fff; }
-li { display: grid; grid-template-columns: 1fr auto 8em; gap: 14px; padding-block: 10px; border-top: 1px solid var(--line); }
-li b { text-align: end; }
-.parcel { font-size: 15px; }
+.order { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: var(--round-m); background: var(--surface); }
+header, footer { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+h3 { font: 700 17px/1.6 var(--text); }
+time, footer span, small { color: var(--muted); font-size: 14px; }
+ul { flex: 1; display: grid; align-content: start; gap: 8px; }
+li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+li a { line-height: 1.6; font-weight: 600; }
+li a:hover { color: var(--brand); }
+li small { display: block; font-weight: 400; }
+li b { font-size: 14px; }
+.parcel { padding: 10px 14px; border-radius: 10px; background: #fff; font-size: 15px; }
 .parcel bdi { font-weight: 700; }
-.order > .button { justify-self: start; }
-@media (max-width: 480px) { li { grid-template-columns: 1fr auto; } li span { order: 3; } }
+footer { align-items: baseline; }
+footer b { font-size: 19px; white-space: nowrap; }
 </style>

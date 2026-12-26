@@ -2,22 +2,20 @@ from django.db import transaction
 from django.utils import timezone
 from rest_framework import serializers
 
-from apps.catalog.models import Category, CategoryStory, Product, ProductFact, ProductImage, Review
-from apps.catalog.serializers import ProductFactSerializer, RelativeFileField, SpinSerializer
+from apps.catalog.models import Category, CategoryStory, Product, ProductFact, ProductImage, ProductOption, Review
+from apps.catalog.serializers import (
+    FirstImageField,
+    ProductFactSerializer,
+    ProductOptionSerializer,
+    RelativeFileField,
+    SpinSerializer,
+)
 from apps.common.fields import PersianCharField
 from apps.content.models import Article, ContactMessage
 from apps.orders.models import Order, OrderItem
 from apps.orders.serializers import OrderItemSerializer, OrderSerializer
 
 from .dashboard import PERIODS
-
-
-class FirstImageField(serializers.ReadOnlyField):
-    """The photo that stands for a product in a list. Expects the images to be prefetched."""
-
-    def to_representation(self, product) -> str | None:
-        images = product.images.all()
-        return images[0].image.url if images else None
 
 
 class ProductRowSerializer(serializers.ModelSerializer):
@@ -44,8 +42,11 @@ class PanelImageSerializer(serializers.ModelSerializer):
 
 
 class ProductFormSerializer(serializers.ModelSerializer):
+    LISTS = {"facts": ProductFact, "options": ProductOption}
+
     category = serializers.SlugRelatedField(slug_field="slug", queryset=Category.objects.all())
     facts = ProductFactSerializer(many=True, max_length=20)
+    options = ProductOptionSerializer(many=True, max_length=40, required=False)
     images = PanelImageSerializer(many=True, read_only=True)
     spin = SpinSerializer(many=True, read_only=True)
     model_url = RelativeFileField(source="model_file", read_only=True)
@@ -54,7 +55,7 @@ class ProductFormSerializer(serializers.ModelSerializer):
         model = Product
         fields = [
             "id", "slug", "name", "kind", "category", "summary", "description", "price", "discount_percent",
-            "offer_ends_at", "stock", "is_active", "sold_count", "facts", "images", "spin", "model_url",
+            "offer_ends_at", "stock", "is_active", "sold_count", "facts", "options", "images", "spin", "model_url",
         ]  # fmt: skip
         read_only_fields = ["sold_count"]
 
@@ -64,23 +65,30 @@ class ProductFormSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError({"offer_ends_at": "پایان پیشنهاد باید در آینده باشد."})
         return values
 
+    def validate_options(self, options):
+        labels = [(option["kind"], option["label"]) for option in options]
+        if len(set(labels)) < len(labels):
+            raise serializers.ValidationError("یک رنگ یا سایز دو بار نوشته شده است.")
+        return options
+
     @transaction.atomic
     def create(self, values):
-        facts = values.pop("facts", [])
-        product = super().create(values)
-        return self._with_facts(product, facts)
+        lists = self._take_lists(values)
+        return self._with_lists(super().create(values), lists)
 
     @transaction.atomic
     def update(self, product, values):
-        facts = values.pop("facts", None)
-        product = super().update(product, values)
-        return product if facts is None else self._with_facts(product, facts)
+        lists = self._take_lists(values)
+        return self._with_lists(super().update(product, values), lists)
 
-    def _with_facts(self, product, facts):
-        product.facts.all().delete()
-        ProductFact.objects.bulk_create(
-            ProductFact(product=product, position=position, **fact) for position, fact in enumerate(facts)
-        )
+    def _take_lists(self, values):
+        return {model: values.pop(name) for name, model in self.LISTS.items() if name in values}
+
+    def _with_lists(self, product, lists):
+        """A list that was sent replaces the stored one; its order is the order in the shop."""
+        for model, rows in lists.items():
+            model.objects.filter(product=product).delete()
+            model.objects.bulk_create(model(product=product, position=n, **row) for n, row in enumerate(rows))
         # drop what was prefetched before the change
         return Product.objects.get(pk=product.pk)
 
@@ -123,12 +131,23 @@ class CategoryFormSerializer(serializers.ModelSerializer):
         fields = ["id", "slug", "name", "position", "image", "stories", "product_count"]
 
 
+class PackedItemSerializer(serializers.ModelSerializer):
+    """One thing in a parcel: enough to recognise it and pick the right one."""
+
+    image = FirstImageField(source="product")
+
+    class Meta:
+        model = OrderItem
+        fields = ["name", "quantity", "color", "size", "image"]
+
+
 class OrderRowSerializer(serializers.ModelSerializer):
+    items = PackedItemSerializer(many=True)
     status_label = serializers.CharField(source="get_status_display")
 
     class Meta:
         model = Order
-        fields = ["code", "status", "status_label", "full_name", "phone", "city", "total", "created_at"]
+        fields = ["code", "status", "status_label", "full_name", "phone", "city", "total", "created_at", "items"]
 
 
 class OrderDetailSerializer(OrderSerializer):
@@ -204,16 +223,8 @@ class TopProductSerializer(serializers.Serializer):
     sales = serializers.IntegerField()
 
 
-class WaitingItemSerializer(serializers.ModelSerializer):
-    image = FirstImageField(source="product")
-
-    class Meta:
-        model = OrderItem
-        fields = ["name", "quantity", "image"]
-
-
 class WaitingOrderSerializer(serializers.ModelSerializer):
-    items = WaitingItemSerializer(many=True)
+    items = PackedItemSerializer(many=True)
 
     class Meta:
         model = Order
@@ -236,5 +247,6 @@ class DashboardSerializer(serializers.Serializer):
     top_products = TopProductSerializer(many=True)
     todo = TodoSerializer()
     waiting = WaitingOrderSerializer(many=True)
+    messages = MessageSerializer(many=True)
     low_stock = ProductRowSerializer(many=True)
     latest_orders = OrderRowSerializer(many=True)

@@ -44,13 +44,15 @@ class Order(TimeStamped):
 
 
 class OrderItem(models.Model):
-    """Name and price are copied, so later catalogue edits never rewrite an old order."""
+    """Name, price and what was chosen are copied, so later catalogue edits never rewrite an old order."""
 
     order = models.ForeignKey(Order, models.CASCADE, related_name="items")
     product = models.ForeignKey("catalog.Product", models.PROTECT, related_name="+", verbose_name="محصول")
     name = models.CharField("نام", max_length=170)
     unit_price = models.PositiveBigIntegerField("قیمت واحد")
     quantity = models.PositiveSmallIntegerField("تعداد")
+    color = models.CharField("رنگ", max_length=20, blank=True)
+    size = models.CharField("سایز", max_length=20, blank=True)
 
     class Meta:
         verbose_name = "قلم"

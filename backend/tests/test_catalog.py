@@ -43,7 +43,7 @@ def test_hidden_products_stay_hidden(api, make_product):
 def test_list_does_not_query_per_product(api, make_product, django_assert_max_num_queries):
     for index in range(6):
         make_product(f"p{index}")
-    with django_assert_max_num_queries(3):
+    with django_assert_max_num_queries(4):
         assert len(slugs(api.get("/api/products"))) == 6
 
 

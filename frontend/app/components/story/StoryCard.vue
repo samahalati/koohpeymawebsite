@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Heart } from '@lucide/vue'
 import type { Story } from '~/types/story'
 
 const props = defineProps<{ story: Story, frame: number, active: boolean, paused: boolean }>()
@@ -29,8 +28,8 @@ const product = computed(() => shown.value.product)
         <b>{{ formatNumber(product.final_price) }}</b> تومان
       </p>
       <div class="actions">
-        <UiButton :to="product ? `/product/${product.slug}` : story.to" tone="white" arrow>{{ product ? 'دیدن محصول' : `دیدن ${story.name}` }}</UiButton>
-        <button v-if="product" type="button" class="heart" :aria-pressed="saved.has(product.slug)" :aria-label="`نشان کردن ${product.name}`" @click="saved.toggle(product.slug)"><Heart :size="26" /></button>
+        <UiButton :to="product ? `/product/${product.slug}` : story.to" tone="white">{{ product ? 'دیدن محصول' : `دیدن ${story.name}` }}</UiButton>
+        <button v-if="product" type="button" class="heart" :aria-pressed="saved.has(product.slug)" :aria-label="`نشان کردن ${product.name}`" @click="saved.toggle(product.slug)"><UiIcon name="heart" :size="26" /></button>
       </div>
     </div>
   </article>
@@ -42,10 +41,8 @@ article { position: absolute; inset: 0; overflow: hidden; background: var(--ink-
 .product { background: var(--tint); }
 .product .photo { inset: 17% 8% auto; width: 84%; height: 46%; object-fit: contain; }
 .top, .bottom { position: absolute; inset-inline: 0; transition: opacity 0.2s; }
-.top { top: 0; padding: 12px 12px 40px; background: linear-gradient(rgb(from var(--ink) r g b / 0.6), transparent); }
-.bottom { bottom: 0; display: grid; gap: 12px; padding: 90px 20px max(24px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgb(from var(--ink) r g b / 0.82) 62%); }
-.product .top { background: linear-gradient(rgb(from var(--ink) r g b / 0.72), transparent); }
-.product .bottom { padding-top: 26px; background: var(--ink); }
+.top { top: 0; padding: 12px; background: var(--ink); }
+.bottom { bottom: 0; display: grid; gap: 12px; padding: 20px 20px max(22px, env(safe-area-inset-bottom)); background: var(--ink); }
 .bars { display: flex; gap: 4px; margin-bottom: 12px; }
 .bars li { flex: 1; height: 3px; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / 0.38); }
 .bars .past { background: #fff; }

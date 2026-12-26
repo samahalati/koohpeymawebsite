@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import type { OrderStatus } from '~/types/shop'
 
-/** The word says it; colour only marks what is waiting for the shop and what went wrong. */
 defineProps<{ status: OrderStatus, label: string }>()
 </script>
 
 <template>
-  <span :class="status">{{ label }}</span>
+  <span class="status" :class="status">{{ label }}</span>
 </template>
 
 <style scoped>
-span { color: var(--muted); white-space: nowrap; }
-.paid { color: var(--accent-ink); font-weight: 700; }
-.shipped { color: var(--ink); }
-.cancelled { color: var(--danger); text-decoration: line-through; }
+.status { padding: 3px 10px; border-radius: 7px; background: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--ink); }
+.paid { background: var(--accent); }
+.shipped { background: var(--brand); color: #fff; }
+.delivered { background: var(--tint); }
+.cancelled { background: var(--danger-tint); color: var(--danger); }
 </style>

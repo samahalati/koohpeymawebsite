@@ -12,6 +12,12 @@ export interface DemoData {
 }
 export interface DemoSamples { orders: Panel.OrderDetail[], messages: Panel.Message[] }
 
+/** The preview can be entered as either. The customer is the one with the most sample orders. */
+export const DEMO_ACCOUNTS = {
+  customer: { phone: '09000000075', full_name: 'مشتری نمونه ۷۵', is_staff: false },
+  staff: { phone: '09000000001', full_name: 'مدیر نمونه', is_staff: true },
+} satisfies Record<string, Shop.User>
+
 export const STATUS_LABELS: Record<Shop.OrderStatus, string> = {
   pending: 'در انتظار پرداخت', paid: 'پرداخت‌شده', shipped: 'ارسال‌شده', delivered: 'تحویل‌شده', cancelled: 'لغوشده',
 }

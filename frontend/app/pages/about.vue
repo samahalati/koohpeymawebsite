@@ -11,7 +11,7 @@ const POINTS = [
     <PageTitle title="درباره ما" text="کوله، کفش، چادر، کیسه‌خواب، طناب و وسایل کمپ می‌فروشیم." />
     <img :src="assetUrl('/scenes/snow_camp.webp')" alt="چادر نارنجی میان سنگ‌ها و کوه‌های برفی">
     <ul>
-      <li v-for="point in POINTS" :key="point.title"><h2>{{ point.title }}</h2><p>{{ point.text }}</p><UiButton v-if="point.to" :to="point.to" tone="quiet" arrow>{{ point.link }}</UiButton></li>
+      <li v-for="point in POINTS" :key="point.title"><h2>{{ point.title }}</h2><p>{{ point.text }}</p><UiButton v-if="point.to" :to="point.to" tone="quiet">{{ point.link }}</UiButton></li>
     </ul>
   </div>
 </template>

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { Upload } from '@lucide/vue'
-
 /** A button that opens the file picker and also takes files that are dropped on it. */
 const { accept, multiple = false } = defineProps<{ title: string, hint?: string, accept: string, multiple?: boolean, disabled?: boolean }>()
 const emit = defineEmits<{ files: [files: File[]] }>()
@@ -17,7 +15,7 @@ function take(files: FileList | null | undefined) {
 
 <template>
   <button type="button" class="drop" :class="{ over: isOver }" :disabled="disabled" @click="input?.click()" @dragover.prevent="isOver = true" @dragleave="isOver = false" @drop.prevent="take($event.dataTransfer?.files)">
-    <Upload :size="24" :stroke-width="1.6" aria-hidden="true" />
+    <UiIcon name="upload" :size="24" />
     <b>{{ title }}</b>
     <small v-if="hint">{{ hint }}</small>
     <input ref="input" type="file" :accept="accept" :multiple="multiple" tabindex="-1" aria-hidden="true" @click.stop @change="take(($event.target as HTMLInputElement).files)">

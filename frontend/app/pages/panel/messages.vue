@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Check, Phone, Trash2, Undo2 } from '@lucide/vue'
 import type { Message } from '~/types/panel'
 
 definePageMeta({ layout: 'panel', middleware: 'staff' })
@@ -24,15 +23,15 @@ async function remove({ id, name }: Message) {
   <div>
     <PanelHeading title="پیام‌ها" text="پیام‌های صفحهٔ «تماس با ما»."><PanelSegments v-model="state" :options="STATES" label="وضعیت پیام" /></PanelHeading>
     <UiNotice v-if="error" title="پیام‌ها باز نشد" :text="error.message"><UiButton @click="refresh()">دوباره</UiButton></UiNotice>
-    <PanelCard v-else-if="data && !data.count"><UiNotice :title="state === 'open' ? 'پیام بی‌جوابی نیست' : 'پیامی نیست'" /></PanelCard>
+    <UiNotice v-else-if="data && !data.count" icon="message" :title="state === 'open' ? 'پیام بی‌جوابی نیست' : 'پیامی نیست'" />
     <ul v-else-if="data">
       <li v-for="message in data.results" :key="message.id" :class="{ answered: message.is_answered }">
         <header><b>{{ message.name }}</b><time :datetime="message.created_at">{{ formatMoment(message.created_at) }}</time></header>
         <p>{{ message.message }}</p>
         <div class="tools">
-          <a :href="`tel:${message.phone}`"><Phone :size="17" /><bdi>{{ formatDigits(message.phone) }}</bdi></a>
-          <button type="button" :disabled="isSaving" @click="mark(message)"><component :is="message.is_answered ? Undo2 : Check" :size="17" />{{ message.is_answered ? 'هنوز بی‌جواب است' : 'جواب دادم' }}</button>
-          <button type="button" class="gone" :disabled="isSaving" :aria-label="`پاک کردن پیام ${message.name}`" @click="remove(message)"><Trash2 :size="17" /></button>
+          <a :href="`tel:${message.phone}`"><UiIcon name="phone" :size="17" /><bdi>{{ formatDigits(message.phone) }}</bdi></a>
+          <button type="button" :disabled="isSaving" @click="mark(message)"><UiIcon :name="message.is_answered ? 'undo' : 'check'" :size="17" />{{ message.is_answered ? 'هنوز بی‌جواب است' : 'جواب دادم' }}</button>
+          <button type="button" class="gone" :disabled="isSaving" :aria-label="`پاک کردن پیام ${message.name}`" @click="remove(message)"><UiIcon name="trash" :size="17" /></button>
         </div>
       </li>
     </ul>
@@ -41,15 +40,16 @@ async function remove({ id, name }: Message) {
 </template>
 
 <style scoped>
-ul { border-top: 1px solid var(--ink); }
-li { padding-block: 16px 10px; border-bottom: 1px solid var(--line); }
-.answered b, .answered p { color: var(--muted); }
+ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 14px; }
+li { display: flex; flex-direction: column; padding: 18px 20px 10px; border-radius: var(--round-m); background: var(--accent-tint); }
+.answered { background: var(--surface); }
 li header { display: flex; justify-content: space-between; gap: 16px; }
+li header b { font-size: 17px; }
 time { font-size: 14px; color: var(--muted); }
-li p { margin-block: 6px 10px; max-width: 80ch; white-space: pre-line; overflow-wrap: anywhere; }
+li p { flex: 1; margin-block: 8px 12px; font-size: 16px; white-space: pre-line; overflow-wrap: anywhere; }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.tools > * { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding-inline-end: 18px; color: var(--brand); font-weight: 600; }
-.tools > :hover { text-decoration: underline; }
-.gone { margin-inline-start: auto; padding: 0; color: var(--danger); }
-@media (max-width: 480px) { .tools > * { padding-inline-end: 6px; } }
+.tools > * { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding-inline: clamp(8px, 3vw, 14px); border-radius: var(--round-control); background: #fff; font-weight: 700; font-size: 14px; }
+.tools > :hover { background: var(--ink); color: #fff; }
+.tools .gone { margin-inline-start: auto; padding: 0; background: none; }
+.tools .gone:hover { background: var(--danger-tint); color: var(--danger); }
 </style>

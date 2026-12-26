@@ -1,0 +1,40 @@
+<script setup lang="ts">
+import type { Compared, Dashboard, Period } from '~/types/panel'
+
+/** What the shop sold in the period: the sum, its days, and the three numbers it is made of. */
+const { data } = defineProps<{ data: Dashboard }>()
+const days = defineModel<Period>({ required: true })
+const PERIODS = [{ value: 7, label: '۷ روز' }, { value: 30, label: '۳۰ روز' }, { value: 90, label: '۹۰ روز' }] as const
+const figures = computed(() => [
+  { label: 'سفارش', ...data.orders }, { label: 'تومان، میانگین هر سفارش', ...data.basket }, { label: 'مشتری تازه', ...data.customers },
+])
+function change({ value, previous }: Compared) {
+  if (!previous) return value ? 'دورهٔ قبل صفر بود' : 'مثل دورهٔ قبل'
+  const percent = Math.round((value / previous - 1) * 100)
+  return percent ? `${formatNumber(Math.abs(percent))}٪ ${percent < 0 ? 'کمتر' : 'بیشتر'} از دورهٔ قبل` : 'مثل دورهٔ قبل'
+}
+</script>
+
+<template>
+  <PanelCard tone="ink">
+    <div class="top">
+      <div><h2>فروش {{ formatNumber(data.days) }} روز گذشته</h2><p class="sum">{{ formatNumber(data.sales.value) }}<span> تومان</span></p><p>{{ change(data.sales) }}</p></div>
+      <PanelSegments v-model="days" :options="PERIODS" label="بازهٔ زمانی" />
+    </div>
+    <SalesChart :series="data.series" />
+    <dl><div v-for="figure in figures" :key="figure.label"><dd>{{ formatNumber(figure.value) }}</dd><dt>{{ figure.label }}<small>{{ change(figure) }}</small></dt></div></dl>
+  </PanelCard>
+</template>
+
+<style scoped>
+.top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.sum { font: 700 clamp(30px, 3.6vw, 48px)/1.4 var(--display); }
+.sum span { font-size: 18px; font-weight: 400; }
+p, dt { color: #c9dcde; font-size: 14px; }
+.sum { color: #fff; }
+dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+dl div { padding: 12px 16px; border-radius: 12px; background: var(--ink-2); }
+dd { font: 700 22px/1.5 var(--display); }
+small { display: block; font-size: 13px; }
+@media (max-width: 560px) { dl { grid-template-columns: 1fr 1fr; } dl div:nth-child(2) { grid-column: 1 / -1; order: 3; } }
+</style>

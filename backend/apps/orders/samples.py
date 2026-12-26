@@ -30,7 +30,7 @@ MESSAGES = [
 def create(seed=7):
     remove()
     dice, now = Random(seed), timezone.now()
-    products = list(Product.objects.active().with_prices().order_by("pk"))
+    products = list(Product.objects.active().with_prices().prefetch_related("options").order_by("pk"))
     if not products:
         return 0
     # a few products sell far better than the rest, as in any shop
@@ -57,6 +57,8 @@ def create(seed=7):
             name=f"{line.product.kind} {line.product.name}",
             unit_price=line.product.final_price,
             quantity=line.quantity,
+            color=line.color,
+            size=line.size,
         )
         for order, lines in zip(orders, items, strict=True)
         for line in lines
@@ -86,7 +88,12 @@ def _name(number):
 def _order(dice, number, age, moment, products, popularity):
     chosen = dict.fromkeys(dice.choices(products, popularity, k=dice.choice([1, 1, 1, 2, 2, 3])))
     quote = Quote(
-        [PricedLine(product, 1 if product.final_price > 4_000_000 else dice.choice([1, 1, 2])) for product in chosen]
+        [
+            PricedLine(
+                product, 1 if product.final_price > 4_000_000 else dice.choice([1, 1, 2]), **_choice(number, product)
+            )
+            for product in chosen
+        ]
     )
     person, (province, city) = dice.randrange(1, 260), dice.choice(CITIES)
     status = _status(dice, age)
@@ -105,6 +112,15 @@ def _order(dice, number, age, moment, products, popularity):
         paid_at=moment if status not in (Order.Status.PENDING, Order.Status.CANCELLED) else None,
     )
     return order, quote.lines
+
+
+def _choice(number, product):
+    chosen = {}
+    for kind in ("color", "size"):
+        labels = [option.label for option in product.options.all() if option.kind == kind and option.in_stock]
+        if labels:
+            chosen[kind] = labels[number % len(labels)]
+    return chosen
 
 
 def _status(dice, age):

@@ -5,31 +5,30 @@ definePageMeta({ layout: 'panel', middleware: 'staff' })
 
 const { $panel } = useNuxtApp()
 const { query, data, isBusy, error, refresh, change } = usePanelList<Customer>('customers', [], asked => $panel.customers(asked))
-const COLUMNS = [
-  { name: 'who', label: 'مشتری' }, { name: 'phone', label: 'موبایل' }, { name: 'city', label: 'شهر' }, { name: 'last', label: 'آخرین سفارش' },
-  { name: 'orders', label: 'خرید', figure: true }, { name: 'spent', label: 'جمع خرید (تومان)', figure: true },
-]
 </script>
 
 <template>
   <div>
-    <PanelHeading title="مشتری‌ها" text="هر کس که سفارش داده، با عضویت یا بی‌عضویت." />
-    <div class="filters"><PanelSearch :value="query.search as string" label="نام یا موبایل" @search="change({ search: $event })" /></div>
-    <PanelTable :columns="COLUMNS" :row-key="row => row.phone" caption="مشتری‌ها" :page="data" :is-busy="isBusy" :error="error" :to="row => `/panel/orders?search=${row.phone}`" @turn="change({ page: $event })" @retry="refresh()">
-      <template #who="{ row }"><NuxtLink :to="`/panel/orders?search=${row.phone}`">{{ row.full_name }}</NuxtLink></template>
-      <template #phone="{ row }"><bdi>{{ formatDigits(row.phone) }}</bdi></template>
-      <template #city="{ row }">{{ row.city }}</template>
-      <template #last="{ row }">{{ formatMoment(row.last_order_at) }}</template>
-      <template #orders="{ row }">{{ formatNumber(row.orders) }}</template>
-      <template #spent="{ row }">{{ formatNumber(row.spent) }}</template>
-      <template #empty><UiNotice :title="query.search ? 'کسی با این مشخصات نیست' : 'هنوز کسی خرید نکرده'"><UiButton v-if="query.search" to="/panel/customers">دیدن همه</UiButton></UiNotice></template>
-    </PanelTable>
+    <PanelHeading title="مشتری‌ها" text="هر کس که سفارش داده، با عضویت یا بی‌عضویت. پرخریدترین‌ها اول."><PanelSearch :value="query.search as string" label="نام یا موبایل" @search="change({ search: $event })" /></PanelHeading>
+    <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.phone" label="مشتری‌ها" :size="270" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
+      <article :class="{ regular: row.orders > 2 }">
+        <h2><NuxtLink :to="`/panel/orders?search=${row.phone}`">{{ row.full_name }}</NuxtLink></h2>
+        <p>{{ row.city }}، <bdi>{{ formatDigits(row.phone) }}</bdi></p>
+        <b>{{ formatNumber(row.spent) }}</b>
+        <footer><span>تومان در {{ formatNumber(row.orders) }} خرید</span><span>آخرین: {{ formatMoment(row.last_order_at) }}</span></footer>
+      </article>
+    </PanelTiles>
+    <UiNotice v-if="data && !data.count" icon="people" :title="query.search ? 'کسی با این مشخصات نیست' : 'هنوز کسی خرید نکرده'"><UiButton v-if="query.search" to="/panel/customers">دیدن همه</UiButton></UiNotice>
   </div>
 </template>
 
 <style scoped>
-.filters { margin-bottom: 16px; }
-a { font-weight: 600; }
-a:hover { color: var(--brand); }
-bdi { color: var(--muted); }
+article { position: relative; padding: 18px 20px; border-radius: var(--round-m); background: var(--surface); }
+/* who came back more than twice */
+.regular { background: var(--tint); }
+article:hover { outline: 2px solid var(--ink); }
+h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round-m); }
+p, footer { font-size: 14px; color: var(--muted); }
+b { display: block; margin-top: 14px; font: 700 23px/1.4 var(--display); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
 </style>

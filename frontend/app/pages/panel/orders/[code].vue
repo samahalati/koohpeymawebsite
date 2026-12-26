@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Copy, Printer } from '@lucide/vue'
 import type { OrderMove } from '~/types/panel'
 
 definePageMeta({ layout: 'panel', middleware: 'staff' })
@@ -38,7 +37,7 @@ const print = () => window.print()
     </PanelHeading>
     <div class="layout">
       <div class="main">
-        <PanelCard class="steps-card">
+        <PanelCard tone="ink" class="steps-card">
           <ol class="steps" :class="{ dead: order.status === 'cancelled' }">
             <li v-for="([status, label], i) in PATH" :key="status" :class="{ done: i <= reached }" :aria-current="i === reached ? 'step' : undefined">{{ label }}</li>
           </ol>
@@ -57,7 +56,7 @@ const print = () => window.print()
 
         <PanelCard title="کالاها">
           <ul class="items">
-            <li v-for="item in order.items" :key="item.slug"><span>{{ item.name }}</span><span class="quantity">{{ formatNumber(item.quantity) }} × {{ formatNumber(item.unit_price) }}</span><b>{{ formatNumber(item.quantity * item.unit_price) }}</b></li>
+            <li v-for="item in order.items" :key="[item.slug, item.color, item.size].join()"><ProductThumb :image="item.image" :size="76" /><span><b>{{ item.name }}</b><small v-if="describeChoice(item)">{{ describeChoice(item) }}</small></span><span class="quantity">{{ formatNumber(item.quantity) }} × {{ formatNumber(item.unit_price) }}</span><b>{{ formatNumber(item.quantity * item.unit_price) }}</b></li>
           </ul>
           <dl>
             <div><dt>جمع کالاها</dt><dd>{{ formatNumber(order.subtotal) }}</dd></div>
@@ -68,7 +67,7 @@ const print = () => window.print()
       </div>
 
       <aside>
-        <PanelCard title="گیرنده" class="label">
+        <PanelCard title="گیرنده" tone="tint" class="label">
           <address>
             <b>{{ order.full_name }}</b>
             <a :href="`tel:${order.phone}`"><bdi>{{ formatDigits(order.phone) }}</bdi></a>
@@ -76,8 +75,8 @@ const print = () => window.print()
             <span>کد پستی: <bdi>{{ formatDigits(order.postal_code) }}</bdi></span>
           </address>
           <div class="tools">
-            <button type="button" @click="copy"><Copy :size="17" />کپی نشانی</button>
-            <button type="button" @click="print"><Printer :size="17" />چاپ برچسب</button>
+            <button type="button" @click="copy"><UiIcon name="copy" :size="17" />کپی نشانی</button>
+            <button type="button" @click="print"><UiIcon name="printer" :size="17" />چاپ برچسب</button>
           </div>
         </PanelCard>
         <p class="times">ثبت: {{ formatMoment(order.created_at) }}<br><template v-if="order.paid_at">پرداخت: {{ formatMoment(order.paid_at) }}</template></p>
@@ -88,39 +87,43 @@ const print = () => window.print()
 </template>
 
 <style scoped>
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 36px clamp(28px, 4vw, 56px); align-items: start; }
-.main, aside { display: grid; gap: 34px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; align-items: start; }
+.main, aside { display: grid; gap: 14px; }
 .code { font-weight: 600; color: var(--muted); }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.steps li { padding-top: 8px; border-top: 4px solid var(--line); color: var(--muted); }
-.steps .done { border-color: var(--brand); color: var(--ink); }
+.steps li { padding-top: 8px; border-top: 8px solid var(--ink-2); color: #b5cdd0; }
+.steps .done { border-color: var(--accent); color: #fff; }
 .steps [aria-current] { font-weight: 700; }
 .dead { opacity: 0.45; }
 .next { display: flex; align-items: flex-start; gap: 16px; margin-top: 22px; }
 .next .field { flex: 1; max-width: 380px; }
-.next button { flex: none; min-height: var(--control); padding: 8px 30px; border-radius: var(--round-control); background: var(--brand); color: #fff; font-weight: 700; }
+.next button { flex: none; min-height: var(--control); padding: 8px 30px; border-radius: var(--round-control); background: var(--accent); color: var(--ink); font-weight: 700; }
+.next :deep(p) { color: #b5cdd0; }
+.next :deep(input) { color: var(--ink); }
 form.next button { margin-top: 32px; }
-.next button:hover:enabled { background: var(--ink); }
-.note { margin-top: 22px; color: var(--muted); }
-.items li { display: grid; grid-template-columns: minmax(0, 1fr) auto 8em; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
-.items li:first-child { border-color: var(--ink); }
-.items b, dd { text-align: end; }
+.next button:hover:enabled { background: #fff; }
+.note { margin-top: 22px; color: #dbe8e9; }
+.items { display: grid; gap: 10px; }
+.items li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 7em; align-items: center; gap: 16px; padding: 10px 18px 10px 10px; padding-inline: 10px 18px; border-radius: 14px; background: #fff; }
+.items small { display: block; font-size: 14px; font-weight: 700; color: var(--accent-ink); }
+.items :deep(img) { background: var(--surface); }
+.items li > b, dd { text-align: end; }
 .quantity { color: var(--muted); font-size: 14px; }
-dl { display: grid; gap: 6px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+dl { display: grid; gap: 6px; margin-top: 16px; padding-inline: 10px 18px; }
 dl div { display: flex; justify-content: space-between; }
 dt { color: var(--muted); }
 .total { font-size: 18px; font-weight: 700; }
 .total dt { color: inherit; }
-address { display: grid; padding-top: 10px; border-top: 1px solid var(--ink); gap: 4px; font-style: normal; }
+address { display: grid; gap: 4px; font-style: normal; }
 address a { width: max-content; color: var(--brand); }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: var(--surface); font-size: 14px; font-weight: 600; }
-.tools button:hover { background: var(--tint); }
+.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: #fff; font-size: 14px; font-weight: 600; }
+.tools button:hover { background: var(--ink); color: #fff; }
 .times { font-size: 14px; color: var(--muted); }
 .cancel { justify-self: start; min-height: 44px; color: var(--danger); font-weight: 600; }
 .cancel:hover { text-decoration: underline; }
 @media (max-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 560px) { .next { flex-direction: column; align-items: stretch; } form.next button { margin-top: 0; } .items li { grid-template-columns: minmax(0, 1fr) auto; } .quantity { order: 3; } }
+@media (max-width: 560px) { .next { flex-direction: column; align-items: stretch; } form.next button { margin-top: 0; } .items li { grid-template-columns: auto minmax(0, 1fr); } .quantity { grid-column: 2; } .items li > b { grid-column: 2; text-align: start; } }
 /* only the parcel's label goes on paper */
 @media print { .main, .times, .cancel, .tools, :deep(header) { display: none !important; } .layout { display: block; } address { font-size: 20px; } }
 </style>

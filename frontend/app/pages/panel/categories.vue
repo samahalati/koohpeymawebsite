@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Pencil, Plus } from '@lucide/vue'
 import type { PanelCategory } from '~/types/panel'
 
 definePageMeta({ layout: 'panel', middleware: 'staff' })
@@ -19,7 +18,7 @@ async function saved(category?: PanelCategory) {
 <template>
   <div>
     <PanelHeading title="دسته‌ها و استوری" text="دایره‌های بالای صفحهٔ اصلی همین دسته‌ها هستند. عکس‌های استوری با لمس دایره باز می‌شوند.">
-      <UiButton v-if="open !== 'new'" tone="brand" @click="open = 'new'"><Plus :size="18" />دستهٔ تازه</UiButton>
+      <UiButton v-if="open !== 'new'" tone="accent" @click="open = 'new'"><UiIcon name="plus" :size="18" />دستهٔ تازه</UiButton>
     </PanelHeading>
     <div class="list">
       <CategoryForm v-if="open === 'new'" :position="categories.length" @saved="saved" @close="open = null" />
@@ -28,7 +27,7 @@ async function saved(category?: PanelCategory) {
         <article v-else>
           <img :src="assetUrl(category.image)" alt="">
           <div><h2>{{ category.name }}</h2><p>{{ formatNumber(category.product_count) }} کالا، {{ category.stories.length ? `${formatNumber(category.stories.length)} عکس استوری` : 'بدون استوری' }}</p></div>
-          <button type="button" :aria-label="`ویرایش ${category.name}`" @click="open = category.id"><Pencil :size="17" />ویرایش</button>
+          <button type="button" :aria-label="`ویرایش ${category.name}`" @click="open = category.id"><UiIcon name="pencil" :size="17" />ویرایش</button>
         </article>
       </template>
     </div>
@@ -36,12 +35,11 @@ async function saved(category?: PanelCategory) {
 </template>
 
 <style scoped>
-.list { border-top: 1px solid var(--ink); }
-.list > * { border-bottom: 1px solid var(--line); }
-.list > .card { padding-block: 22px; }
-article { display: flex; align-items: center; gap: 16px; padding-block: 10px; }
-img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 14px; }
+.list > .card { grid-column: 1 / -1; }
+article { display: grid; justify-items: center; padding: 22px 16px 12px; border-radius: var(--round-m); background: var(--surface); text-align: center; }
+img { width: 104px; height: 104px; margin-bottom: 12px; border-radius: 50%; object-fit: cover; }
 p { font-size: 14px; color: var(--muted); }
-button:not(.button) { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--brand); font-weight: 600; }
-button:not(.button):hover { text-decoration: underline; }
+button:not(.button) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; padding-inline: 18px; border-radius: var(--round-control); background: #fff; font-weight: 700; }
+button:not(.button):hover { background: var(--ink); color: #fff; }
 </style>

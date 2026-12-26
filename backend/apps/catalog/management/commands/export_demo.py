@@ -32,7 +32,7 @@ class Command(BaseCommand):
         (target / "demo").mkdir(parents=True, exist_ok=True)
         (target / "demo" / "data.json").write_text(json.dumps(data, ensure_ascii=False), "utf-8")
         # these files are public: only the samples may go in, never a real customer
-        orders = Order.objects.filter(code__startswith=samples.CODE).prefetch_related("items__product")
+        orders = Order.objects.filter(code__startswith=samples.CODE).prefetch_related("items__product__images")
         messages = ContactMessage.objects.filter(name__startswith=samples.PERSON)
         panel = {
             "orders": OrderDetailSerializer(orders, many=True).data,

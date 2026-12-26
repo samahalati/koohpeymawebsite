@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { EyeOff, Plus, Rotate3d } from '@lucide/vue'
 import type { ProductListQuery, ProductRow, ProductState } from '~/types/panel'
 
 definePageMeta({ layout: 'panel', middleware: 'staff' })
@@ -11,16 +10,13 @@ const STATES = [
   { value: undefined, label: 'همه' }, { value: 'active', label: 'در فروشگاه' }, { value: 'low', label: 'رو به اتمام' },
   { value: 'on_sale', label: 'تخفیف‌دار' }, { value: 'hidden', label: 'پنهان' },
 ] as const
-const COLUMNS = [
-  { name: 'product', label: 'کالا' }, { name: 'category', label: 'دسته' }, { name: 'stock', label: 'موجودی', figure: true },
-  { name: 'sold', label: 'فروخته', figure: true }, { name: 'price', label: 'قیمت (تومان)', figure: true },
-]
 const state = computed({ get: () => query.value.state as ProductState | undefined, set: value => void change({ state: value }) })
+const stockOf = ({ stock }: ProductRow) => (stock ? `${formatNumber(stock)} در انبار` : 'تمام شد')
 </script>
 
 <template>
   <div>
-    <PanelHeading title="کالاها"><UiButton to="/panel/products/new" tone="brand"><Plus :size="18" />کالای تازه</UiButton></PanelHeading>
+    <PanelHeading title="کالاها"><UiButton to="/panel/products/new" tone="accent"><UiIcon name="plus" :size="18" />کالای تازه</UiButton></PanelHeading>
     <div class="filters">
       <PanelSegments v-model="state" :options="STATES" label="وضعیت کالا" />
       <select :value="query.category ?? ''" aria-label="دسته" @change="change({ category: ($event.target as HTMLSelectElement).value })">
@@ -29,38 +25,45 @@ const state = computed({ get: () => query.value.state as ProductState | undefine
       </select>
       <PanelSearch :value="query.search as string" label="نام یا نوع کالا" @search="change({ search: $event })" />
     </div>
-    <PanelTable :columns="COLUMNS" :row-key="row => row.id" caption="کالاها" :page="data" :is-busy="isBusy" :error="error" :to="row => `/panel/products/${row.id}`" @turn="change({ page: $event })" @retry="refresh()">
-      <template #product="{ row }">
-        <NuxtLink :to="`/panel/products/${row.id}`" class="product" :class="{ hidden: !row.is_active }">
-          <ProductThumb :image="row.image" />
-          <span class="name"><b>{{ row.name }}</b> {{ row.kind }}</span>
-          <Rotate3d v-if="row.has_3d" :size="19" class="turns" role="img" aria-label="نمای سه‌بعدی دارد" />
-          <span v-if="!row.is_active" class="off"><EyeOff :size="15" aria-hidden="true" />پنهان</span>
-        </NuxtLink>
-      </template>
-      <template #category="{ row }">{{ row.category }}</template>
-      <template #stock="{ row }"><span :class="{ few: row.stock <= 5 }">{{ row.stock ? formatNumber(row.stock) : 'تمام شد' }}</span></template>
-      <template #sold="{ row }">{{ formatNumber(row.sold_count) }}</template>
-      <template #price="{ row }"><span v-if="row.discount_percent" class="discount">٪{{ formatCount(row.discount_percent) }} تخفیف</span> {{ formatNumber(row.final_price) }}</template>
-      <template #empty>
-        <UiNotice v-if="query.search || query.state || query.category" title="کالایی با این مشخصات نیست"><UiButton to="/panel/products">دیدن همهٔ کالاها</UiButton></UiNotice>
-        <UiNotice v-else title="هنوز کالایی نداری"><UiButton to="/panel/products/new">افزودن اولین کالا</UiButton></UiNotice>
-      </template>
-    </PanelTable>
+    <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.id" label="کالاها" :size="210" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
+      <article :class="{ hidden: !row.is_active }">
+        <div class="stand">
+          <img v-if="row.image" :src="assetUrl(row.image)" alt="" loading="lazy">
+          <span v-if="row.discount_percent" class="discount">٪{{ formatCount(row.discount_percent) }}</span>
+          <UiIcon v-if="row.has_3d" name="turn" :size="22" class="turns" role="img" aria-label="نمای سه‌بعدی دارد" />
+          <span v-if="!row.is_active" class="off"><UiIcon name="hidden" :size="18" />پنهان</span>
+        </div>
+        <h2><NuxtLink :to="`/panel/products/${row.id}`">{{ row.name }}</NuxtLink></h2>
+        <p>{{ row.kind }}</p>
+        <b class="price">{{ formatNumber(row.final_price) }}</b>
+        <footer><span class="stock" :class="{ few: row.stock <= 5 }">{{ stockOf(row) }}</span><span>{{ formatNumber(row.sold_count) }} فروخته</span></footer>
+      </article>
+    </PanelTiles>
+    <template v-if="data && !data.count">
+      <UiNotice v-if="query.search || query.state || query.category" title="کالایی با این مشخصات نیست"><UiButton to="/panel/products">دیدن همهٔ کالاها</UiButton></UiNotice>
+      <UiNotice v-else title="هنوز کالایی نداری"><UiButton to="/panel/products/new">افزودن اولین کالا</UiButton></UiNotice>
+    </template>
   </div>
 </template>
 
 <style scoped>
-.filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
 .filters .search { margin-inline-start: auto; }
-select { min-height: 44px; border: 1px solid #8aa3a8; border-radius: var(--round-control); font-size: 15px; }
-.product { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.name { color: var(--muted); }
-.name b { color: var(--ink); font-weight: 600; }
-.product:hover b { color: var(--brand); }
-.hidden img, .hidden .name { opacity: 0.5; }
-.turns { color: var(--brand); }
-.off { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+select { min-height: 44px; border: 0; border-radius: var(--round-control); background-color: var(--surface); font-size: 15px; }
+article { position: relative; min-width: 0; padding: 10px 10px 14px; border-radius: var(--round-m); background: var(--surface); }
+article:hover { outline: 2px solid var(--ink); }
+.stand { position: relative; height: 172px; padding: 16px; border-radius: 12px; background: #fff; }
+.stand img { width: 100%; height: 100%; object-fit: contain; }
+.hidden .stand img { opacity: 0.35; }
+.discount { position: absolute; top: 0; right: 12px; padding: 4px 8px 6px; background: var(--accent); font-weight: 700; font-size: 13px; }
+.turns { position: absolute; top: 10px; left: 10px; }
+.off { position: absolute; inset: auto 10px 10px auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+h2, p, .price, footer { padding-inline: 6px; }
+h2 { margin-top: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round-m); }
+p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; color: var(--muted); }
+.price { display: block; margin-block: 6px; font-size: 17px; }
+footer { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
 .few { font-weight: 700; color: var(--accent-ink); }
-.discount { margin-inline-end: 10px; font-size: 13px; color: var(--accent-ink); }
+@media (max-width: 760px) { .filters .search { flex-basis: 100%; max-width: none; } }
 </style>

@@ -1,10 +1,11 @@
-import type { Order, OrderStatus } from './shop'
+import type { Choice, Order, OrderStatus, ProductOption } from './shop'
 
 /** Shapes of /api/panel. They mirror backend/apps/panel/serializers.py. */
 export interface Compared { value: number, previous: number }
 /** `before` is what the same day of the period before sold. */
 export interface Day { day: string, sales: number, orders: number, before: number }
 export interface TopProduct { id: number, name: string, kind: string, image: string | null, quantity: number, sales: number }
+export interface PackedItem extends Choice { name: string, quantity: number, image: string | null }
 /** A paid order that has not been sent yet. */
 export interface WaitingOrder {
   code: string
@@ -12,7 +13,7 @@ export interface WaitingOrder {
   city: string
   total: number
   paid_at: string
-  items: { name: string, quantity: number, image: string | null }[]
+  items: PackedItem[]
 }
 export interface Todo { to_ship: number, messages: number, low_stock: number }
 export type Period = 7 | 30 | 90
@@ -26,6 +27,8 @@ export interface Dashboard {
   top_products: TopProduct[]
   todo: Todo
   waiting: WaitingOrder[]
+  /** The oldest ones without an answer. */
+  messages: Message[]
   low_stock: ProductRow[]
   latest_orders: OrderRow[]
 }
@@ -39,6 +42,7 @@ export interface OrderRow {
   city: string
   total: number
   created_at: string
+  items: PackedItem[]
 }
 export interface OrderDetail extends Order { phone: string, province: string, address: string, postal_code: string, paid_at: string | null }
 export type OrderStep = 'shipped' | 'delivered' | 'cancelled'
@@ -74,6 +78,8 @@ export interface ProductFields {
   stock: number
   is_active: boolean
   facts: Fact[]
+  /** For a model with colours, in the order the file holds them. */
+  options: ProductOption[]
 }
 export interface PanelProduct extends ProductFields {
   id: number

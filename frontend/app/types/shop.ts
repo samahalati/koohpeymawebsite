@@ -19,6 +19,7 @@ export interface ProductCard {
   stock: number
   rating: number | null
   review_count: number
+  options: ProductOption[]
 }
 export interface Product extends ProductCard { description: string, facts: { label: string, value: string }[], spin: string[] }
 
@@ -42,9 +43,14 @@ export interface ReviewInput { rating: number, body: string }
 export interface Article { slug: string, title: string, excerpt: string, cover: string, published_at: string }
 export interface FullArticle extends Article { body: string }
 
-export interface Line { slug: string, quantity: number }
+/** A colour or a size the buyer has to choose. */
+export interface ProductOption { kind: 'color' | 'size', label: string, swatch: string, in_stock: boolean }
+/** What was chosen; empty where the product has nothing to choose. */
+export interface Choice { color: string, size: string }
+
+export interface Line extends Choice { slug: string, quantity: number }
 export interface Quote {
-  lines: { product: ProductCard, quantity: number, total: number }[]
+  lines: (Choice & { product: ProductCard, quantity: number, total: number })[]
   subtotal: number
   shipping_fee: number
   total: number
@@ -66,7 +72,7 @@ export interface Order {
   created_at: string
   full_name: string
   city: string
-  items: { slug: string, name: string, unit_price: number, quantity: number }[]
+  items: (Choice & { slug: string, name: string, unit_price: number, quantity: number, image: string | null })[]
   subtotal: number
   shipping_fee: number
   total: number

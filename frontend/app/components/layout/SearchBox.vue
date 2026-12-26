@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Search } from '@lucide/vue'
 import type { ProductCard } from '~/types/shop'
 
 const { $shop } = useNuxtApp()
@@ -31,7 +30,7 @@ function submit() {
 <template>
   <form ref="host" class="search" role="search" @submit.prevent="submit">
     <input v-model="text" type="search" placeholder="جستجوی محصولات" aria-label="جستجوی محصولات" autocomplete="off" enterkeyhint="search">
-    <button type="submit" aria-label="جستجو"><Search :size="20" /></button>
+    <button type="submit" aria-label="جستجو"><UiIcon name="search" :size="24" /></button>
     <div v-if="isOpen" class="results" aria-live="polite">
       <ul v-if="found.length">
         <li v-for="product in found" :key="product.slug"><ProductMini :product="product" /></li>
@@ -42,15 +41,16 @@ function submit() {
 </template>
 
 <style scoped>
-.search { position: relative; display: flex; align-items: center; height: 48px; padding: 4px; border-radius: 99px; background: var(--tint); }
-input { flex: 1; min-width: 0; height: 40px; padding: 0 18px; border: 0; border-radius: 99px; background: #fff; font-size: 15px; }
+.search { position: relative; display: flex; align-items: center; height: 48px; border-radius: var(--round-control); background: var(--surface); }
+input { flex: 1; min-width: 0; height: 100%; padding: 0 4px; border: 0; background: none; font-size: 15px; outline: 0; }
+.search:focus-within { outline: 3px solid var(--brand); }
 input::placeholder { color: var(--muted); }
 input::-webkit-search-cancel-button { display: none; }
-button { width: 46px; height: 44px; display: grid; place-items: center; border-radius: 99px; }
+button { order: -1; width: 50px; height: 48px; display: grid; place-items: center; }
 button:hover { color: var(--brand); }
-.results { position: absolute; z-index: 5; inset: calc(100% + 10px) 0 auto; min-width: 280px; padding: 10px; background: #fff; border-radius: var(--round-m); box-shadow: 0 24px 60px -20px rgb(from var(--ink) r g b / 0.4); }
+.results { position: absolute; z-index: 5; inset: calc(100% + 10px) 0 auto; min-width: 280px; padding: 10px; background: #fff; border-radius: var(--round-m); border: 1px solid var(--line); box-shadow: var(--lift); }
 .results :deep(.mini) { padding: 6px 10px; border-radius: var(--round-s); }
-.results :deep(.mini:hover) { background: var(--surface); box-shadow: none; transform: none; }
+.results :deep(.mini:hover) { background: var(--surface); }
 .results :deep(.picture) { flex-basis: 56px; height: 60px; }
 p { padding: 12px; font-size: 15px; color: var(--muted); }
 </style>

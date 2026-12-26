@@ -1,5 +1,6 @@
 """Everything that changes an order or the stock goes through here, inside a transaction."""
 
+from collections import Counter
 from dataclasses import dataclass
 from datetime import timedelta
 
@@ -18,6 +19,8 @@ from .models import Order, OrderItem
 class PricedLine:
     product: Product
     quantity: int
+    color: str = ""
+    size: str = ""
 
     @property
     def total(self):
@@ -42,25 +45,42 @@ class Quote:
 
 
 def build_quote(lines, products=None):
-    """Price the basket from the database. Quantities are cut to what is in stock."""
-    wanted = {}
+    """Price the basket from the database. Quantities are cut to what is in stock, over all colours and sizes."""
+    wanted = Counter()
     for line in lines:
-        wanted[line["slug"]] = wanted.get(line["slug"], 0) + line["quantity"]
+        wanted[line["slug"], line.get("color", ""), line.get("size", "")] += line["quantity"]
     products = Product.objects.for_cards() if products is None else products
-    found = {product.slug: product for product in products.filter(slug__in=wanted)}
-    priced = (PricedLine(found[slug], min(wanted[slug], found[slug].stock)) for slug in wanted if slug in found)
-    return Quote([line for line in priced if line.quantity > 0])
+    found = {product.slug: product for product in products.filter(slug__in={slug for slug, *_ in wanted})}
+    left = {slug: product.stock for slug, product in found.items()}
+    priced = []
+    for (slug, color, size), asked in wanted.items():
+        if slug not in found or not _is_offered(found[slug], color=color, size=size):
+            continue
+        quantity = min(asked, left[slug])
+        left[slug] -= quantity
+        if quantity:
+            priced.append(PricedLine(found[slug], quantity, color, size))
+    return Quote(priced)
+
+
+def _is_offered(product, **chosen):
+    """One colour if the product comes in colours, one size if it comes in sizes, and nothing it does not have."""
+    for kind, label in chosen.items():
+        options = [option for option in product.options.all() if option.kind == kind]
+        if (label or options) and not any(option.label == label and option.in_stock for option in options):
+            return False
+    return True
 
 
 @transaction.atomic
 def place_order(*, lines, customer, user=None):
-    locked = Product.objects.active().with_prices().select_for_update().order_by("pk")
+    locked = Product.objects.active().with_prices().select_for_update().prefetch_related("options").order_by("pk")
     quote = build_quote(lines, locked)
     if not quote.lines:
         raise DomainError("سبد خالی است یا کالاهایش تمام شده‌اند.")
     asked = sum(line["quantity"] for line in lines)
     if sum(line.quantity for line in quote.lines) < asked:
-        raise DomainError("موجودی بعضی کالاها کم شده است. سبد را دوباره ببین.")
+        raise DomainError("بعضی کالاها، رنگ‌ها یا سایزها دیگر به این تعداد موجود نیستند. سبد را دوباره ببین.")
 
     order = Order.objects.create(
         user=user, subtotal=quote.subtotal, shipping_fee=quote.shipping_fee, total=quote.total, **customer
@@ -72,6 +92,8 @@ def place_order(*, lines, customer, user=None):
             name=f"{line.product.kind} {line.product.name}",
             unit_price=line.product.final_price,
             quantity=line.quantity,
+            color=line.color,
+            size=line.size,
         )
         for line in quote.lines
     )

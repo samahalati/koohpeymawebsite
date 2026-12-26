@@ -1,13 +1,11 @@
 <script setup lang="ts">
-import { Star } from '@lucide/vue'
-
 /** Real reviews only. A product nobody has reviewed says so instead of showing stars. */
 defineProps<{ rating: number | null }>()
 </script>
 
 <template>
   <span class="rating" :class="{ empty: !rating }">
-    <template v-if="rating"><Star :size="15" fill="currentColor" aria-hidden="true" /><span class="visually-hidden">امتیاز</span><b>{{ formatNumber(rating) }}</b></template>
+    <template v-if="rating"><UiIcon name="star" :size="15" filled /><span class="visually-hidden">امتیاز</span><b>{{ formatNumber(rating) }}</b></template>
     <template v-else>بدون نظر</template>
   </span>
 </template>

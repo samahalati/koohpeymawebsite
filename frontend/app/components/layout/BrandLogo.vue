@@ -1,15 +1,15 @@
 <template>
   <NuxtLink to="/" class="brand">
-    <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">
-      <circle cx="24" cy="24" r="22.500" fill="none" stroke="currentColor" stroke-width="2" />
-      <path d="M7 34 20 13l6 9.600L29.500 18 41 34h-8.200l-3.300-5.400L26.200 34z" fill="currentColor" />
-      <path d="m20 13 4 6.400-2.800 2.200-2.500-1.900-2.700 2.100z" fill="var(--accent)" />
+    <b>سامیت تریل</b>
+    <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+      <path d="M14 2h20l12 12v20L34 46H14L2 34V14z" fill="currentColor" />
+      <path d="M7 36 20 13l6 9.600L29.500 18 41 36z" fill="var(--logo-peak, #fff)" />
+      <path d="m20 13 5 8-3.500 3-3-2.500-3.600 2.600z" fill="var(--accent)" />
     </svg>
-    <span><b>سامیت تریل</b>لوازم کوه و کمپ</span>
   </NuxtLink>
 </template>
 
 <style scoped>
-.brand { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; line-height: 1.5; white-space: nowrap; }
-b { display: block; font: 700 18px/1.5 var(--display); }
+.brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+b { font: 700 19px/1.5 var(--display); }
 </style>

@@ -1,4 +1,4 @@
-from django.core.validators import FileExtensionValidator, MaxValueValidator, MinValueValidator
+from django.core.validators import FileExtensionValidator, MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models
 
 from apps.common.models import TimeStamped
@@ -116,6 +116,32 @@ class ProductFact(models.Model):
 
     def __str__(self):
         return f"{self.label}: {self.value}"
+
+
+class ProductOption(models.Model):
+    """A colour or a size the buyer has to choose. A product without any is sold as it is."""
+
+    class Kind(models.TextChoices):
+        COLOR = "color", "رنگ"
+        SIZE = "size", "سایز"
+
+    product = models.ForeignKey(Product, models.CASCADE, related_name="options")
+    kind = models.CharField("نوع", max_length=5, choices=Kind)
+    label = models.CharField("نام", max_length=20)
+    swatch = models.CharField(
+        "رنگ نمونه", max_length=7, blank=True, validators=[RegexValidator(r"^#[0-9a-fA-F]{6}$", "مثل #1c82b3 بنویس.")]
+    )
+    in_stock = models.BooleanField("موجود", default=True)
+    position = models.PositiveSmallIntegerField("ترتیب", default=0)
+
+    class Meta:
+        ordering = ["position", "id"]
+        verbose_name = "رنگ یا سایز"
+        verbose_name_plural = "رنگ‌ها و سایزها"
+        constraints = [models.UniqueConstraint(fields=["product", "kind", "label"], name="one_option_per_label")]
+
+    def __str__(self):
+        return f"{self.get_kind_display()} {self.label}"
 
 
 class Review(TimeStamped):

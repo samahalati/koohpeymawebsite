@@ -7,6 +7,7 @@ const { data: articles, error } = await useAsyncData('articles', () => $shop.art
   <div class="page">
     <PageTitle title="وبلاگ" text="چند نکته برای پیش از رفتن." />
     <p v-if="error" role="alert">نوشته‌ها بارگذاری نشد. صفحه را تازه کن.</p>
-    <ArticleGrid v-else :articles="articles" />
+    <h2 class="visually-hidden">نوشته‌ها</h2>
+    <ArticleGrid v-if="!error" :articles="articles" />
   </div>
 </template>

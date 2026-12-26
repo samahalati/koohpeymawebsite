@@ -19,8 +19,7 @@ beforeEach(() => {
 })
 
 async function buy() {
-  const { results } = await shop.products({ page_size: 1 })
-  const { code } = await shop.placeOrder([{ slug: results[0]!.slug, quantity: 1 }], CUSTOMER)
+  const { code } = await shop.placeOrder([{ slug: 'pack', color: '', size: '', quantity: 1 }], CUSTOMER)
   await shop.finishPayment(code, 'success')
   return code
 }
@@ -40,6 +39,11 @@ describe('dashboard', () => {
     expect(after.orders.value).toBe(before.orders.value + 1)
     expect(after.todo.to_ship).toBe(before.todo.to_ship + 1)
     expect(after.latest_orders[0]!.code).toBe(code)
+  })
+  it('shows the oldest messages without an answer', async () => {
+    const { messages, todo } = await panel.dashboard(7)
+    expect(messages).toHaveLength(Math.min(2, todo.messages))
+    expect(messages.every(({ is_answered }) => !is_answered)).toBe(true)
   })
   it('lists what has to be sent, the longest wait first and with photos', async () => {
     const { waiting, todo } = await panel.dashboard(7), times = waiting.map(({ paid_at }) => paid_at)
@@ -82,4 +86,10 @@ describe('products', () => {
     const sold = (await panel.products({ page_size: 50 })).results.find(row => row.sold_count)!
     await expect(panel.deleteProduct(sold.id)).rejects.toThrow('سفارش')
   })
+})
+
+it('keeps the colours and sizes of a product, but never the same one twice', async () => {
+  const id = (await panel.products({ search: 'شب‌مانی' })).results[0]!.id, green = { kind: 'color' as const, label: 'سبز', swatch: '#2e7d32', in_stock: true }
+  expect((await panel.saveProduct({ options: [green] }, id)).options).toEqual([green])
+  await expect(panel.saveProduct({ options: [green, green] }, id)).rejects.toMatchObject({ fields: { options: expect.any(String) } })
 })

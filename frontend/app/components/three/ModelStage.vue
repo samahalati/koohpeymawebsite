@@ -13,12 +13,19 @@ const { status, stage, key } = useStage(canvas, async (element) => {
   }
   return scene
 })
+/** Without a mouse or a finger, the arrow keys turn it. */
+function onKey(event: KeyboardEvent) {
+  const by = { ArrowLeft: 0.35, ArrowRight: -0.35 }[event.key]
+  if (!by || !stage.value) return
+  event.preventDefault()
+  stage.value.turn(by)
+}
 defineExpose({ stage, variants })
 </script>
 
 <template>
   <div class="stage" :class="status">
-    <canvas :key="key" ref="canvas" role="img" :aria-label="label" />
+    <canvas :key="key" ref="canvas" role="img" tabindex="0" :aria-label="`${label}؛ با کلیدهای چپ و راست می‌چرخد`" @keydown="onKey" />
     <div v-if="status !== 'ready'" class="poster"><slot name="poster" /></div>
   </div>
 </template>

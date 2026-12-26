@@ -1,12 +1,10 @@
 <script setup lang="ts">
-import { ArrowRight } from '@lucide/vue'
-
 defineProps<{ title: string, text?: string, back?: { to: string, label: string } }>()
 </script>
 
 <template>
   <header>
-    <NuxtLink v-if="back" :to="back.to" class="back"><ArrowRight :size="16" aria-hidden="true" />{{ back.label }}</NuxtLink>
+    <NuxtLink v-if="back" :to="back.to" class="back"><UiIcon name="back" :size="16" />{{ back.label }}</NuxtLink>
     <div class="row">
       <h1>{{ title }}</h1>
       <div class="tools"><slot /></div>

@@ -264,6 +264,37 @@
      "بند",
      "حلقه و قلاب"
     ]
+   ],
+   "options": [
+    {
+     "kind": "size",
+     "label": "۴۰",
+     "in_stock": false
+    },
+    {
+     "kind": "size",
+     "label": "۴۱"
+    },
+    {
+     "kind": "size",
+     "label": "۴۲"
+    },
+    {
+     "kind": "size",
+     "label": "۴۳"
+    },
+    {
+     "kind": "size",
+     "label": "۴۴"
+    },
+    {
+     "kind": "size",
+     "label": "۴۵"
+    },
+    {
+     "kind": "size",
+     "label": "۴۶"
+    }
    ]
   },
   {
@@ -299,6 +330,28 @@
      "کلاه",
      "ثابت، قابل تنظیم"
     ]
+   ],
+   "options": [
+    {
+     "kind": "size",
+     "label": "S"
+    },
+    {
+     "kind": "size",
+     "label": "M"
+    },
+    {
+     "kind": "size",
+     "label": "L"
+    },
+    {
+     "kind": "size",
+     "label": "XL"
+    },
+    {
+     "kind": "size",
+     "label": "XXL"
+    }
    ]
   },
   {
@@ -668,13 +721,59 @@
      "فوم نرم"
     ],
     [
-     "رنگ",
-     "آبی، صورتی، مشکی"
-    ],
-    [
      "بند",
      "گرد، کشسان"
     ]
+   ],
+   "options": [
+    {
+     "kind": "color",
+     "label": "آبی",
+     "swatch": "#1c82b3"
+    },
+    {
+     "kind": "color",
+     "label": "صورتی",
+     "swatch": "#dba09a"
+    },
+    {
+     "kind": "color",
+     "label": "مشکی",
+     "swatch": "#1d1f26"
+    },
+    {
+     "kind": "size",
+     "label": "۳۸"
+    },
+    {
+     "kind": "size",
+     "label": "۳۹"
+    },
+    {
+     "kind": "size",
+     "label": "۴۰"
+    },
+    {
+     "kind": "size",
+     "label": "۴۱"
+    },
+    {
+     "kind": "size",
+     "label": "۴۲"
+    },
+    {
+     "kind": "size",
+     "label": "۴۳"
+    },
+    {
+     "kind": "size",
+     "label": "۴۴"
+    },
+    {
+     "kind": "size",
+     "label": "۴۵",
+     "in_stock": false
+    }
    ]
   },
   {

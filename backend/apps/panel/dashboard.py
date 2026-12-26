@@ -15,6 +15,7 @@ PERIODS = (7, 30, 90)
 LOW_STOCK = 5
 # how many of the oldest unsent orders the first page lists
 WAITING = 6
+MESSAGES = 2
 
 
 def _midnight(day):
@@ -59,11 +60,12 @@ def summary(days):
         "waiting": Order.objects.filter(status=Order.Status.PAID)
         .prefetch_related("items__product__images")
         .order_by("paid_at", "id")[:WAITING],
+        "messages": ContactMessage.objects.filter(is_answered=False).order_by("created_at", "id")[:MESSAGES],
         "low_stock": Product.objects.active()
         .filter(stock__lte=LOW_STOCK)
         .with_everything()
         .order_by("stock", "id")[:6],
-        "latest_orders": Order.objects.order_by("-created_at")[:6],
+        "latest_orders": Order.objects.prefetch_related("items__product__images").order_by("-created_at", "-id")[:6],
     }
 
 

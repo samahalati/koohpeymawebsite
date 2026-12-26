@@ -2,7 +2,7 @@ import re
 
 from rest_framework import serializers
 
-from apps.catalog.serializers import ProductCardSerializer
+from apps.catalog.serializers import FirstImageField, ProductCardSerializer
 from apps.common.fields import MobileField, PersianCharField
 
 from .models import Order, OrderItem
@@ -11,6 +11,8 @@ from .models import Order, OrderItem
 class LineSerializer(serializers.Serializer):
     slug = serializers.SlugField()
     quantity = serializers.IntegerField(min_value=1, max_value=20)
+    color = serializers.CharField(max_length=20, allow_blank=True, default="")
+    size = serializers.CharField(max_length=20, allow_blank=True, default="")
 
 
 class QuoteRequestSerializer(serializers.Serializer):
@@ -20,6 +22,8 @@ class QuoteRequestSerializer(serializers.Serializer):
 class PricedLineSerializer(serializers.Serializer):
     product = ProductCardSerializer()
     quantity = serializers.IntegerField()
+    color = serializers.CharField()
+    size = serializers.CharField()
     total = serializers.IntegerField()
 
 
@@ -55,10 +59,11 @@ class PlacedOrderSerializer(serializers.Serializer):
 
 class OrderItemSerializer(serializers.ModelSerializer):
     slug = serializers.CharField(source="product.slug")
+    image = FirstImageField(source="product")
 
     class Meta:
         model = OrderItem
-        fields = ["slug", "name", "unit_price", "quantity"]
+        fields = ["slug", "name", "unit_price", "quantity", "color", "size", "image"]
 
 
 class OrderSerializer(serializers.ModelSerializer):

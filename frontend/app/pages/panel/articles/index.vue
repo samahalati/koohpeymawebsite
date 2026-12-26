@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { Plus } from '@lucide/vue'
-
 definePageMeta({ layout: 'panel', middleware: 'staff' })
 
 const { $panel } = useNuxtApp()
@@ -10,7 +8,7 @@ const isWaiting = (iso: string) => Date.parse(iso) > Date.now()
 
 <template>
   <div>
-    <PanelHeading title="وبلاگ"><UiButton to="/panel/articles/new" tone="brand"><Plus :size="18" />نوشتهٔ تازه</UiButton></PanelHeading>
+    <PanelHeading title="وبلاگ"><UiButton to="/panel/articles/new" tone="accent"><UiIcon name="plus" :size="18" />نوشتهٔ تازه</UiButton></PanelHeading>
     <ul v-if="articles.length">
       <li v-for="article in articles" :key="article.id">
         <NuxtLink :to="`/panel/articles/${article.id}`">
@@ -20,18 +18,17 @@ const isWaiting = (iso: string) => Date.parse(iso) > Date.now()
         </NuxtLink>
       </li>
     </ul>
-    <PanelCard v-else><UiNotice title="هنوز نوشته‌ای نداری"><UiButton to="/panel/articles/new">نوشتن اولین مطلب</UiButton></UiNotice></PanelCard>
+    <UiNotice v-else icon="book" title="هنوز نوشته‌ای نداری"><UiButton to="/panel/articles/new">نوشتن اولین مطلب</UiButton></UiNotice>
   </div>
 </template>
 
 <style scoped>
-ul { border-top: 1px solid var(--ink); }
-li { border-bottom: 1px solid var(--line); }
-a { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding-block: 10px; }
-a:hover b { color: var(--brand); }
-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--round-s); }
-b { display: block; }
-small { display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; color: var(--muted); }
-time { font-size: 14px; color: var(--muted); }
-@media (max-width: 700px) { a { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; } time { grid-column: 2; } }
+ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 14px; }
+a { display: flex; flex-direction: column; height: 100%; border-radius: var(--round-m); overflow: hidden; background: var(--surface); }
+a:hover { outline: 2px solid var(--ink); }
+img { width: 100%; height: 170px; object-fit: cover; }
+span { flex: 1; padding: 14px 18px 4px; }
+b { display: block; font-size: 17px; line-height: 1.7; }
+small { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 4px; font-size: 14px; color: var(--muted); }
+time { padding: 4px 18px 16px; font-size: 14px; color: var(--muted); }
 </style>

@@ -19,8 +19,7 @@ export class DemoPanel implements PanelGateway {
 
   async dashboard(days: Panel.Period) {
     const [orders, products, messages] = await Promise.all([this.allOrders(), this.allProducts(), this.allMessages()])
-    const summary = summarize(days, orders, products.map(product => this.row(product, orders)))
-    return { ...summary, todo: { ...summary.todo, messages: messages.filter(({ is_answered }) => !is_answered).length } }
+    return summarize(days, orders, products.map(product => this.row(product, orders)), messages)
   }
 
   async orders({ search = '', status, ...page }: Panel.OrderQuery) {
@@ -53,7 +52,7 @@ export class DemoPanel implements PanelGateway {
     const product = await this.stored(id), { category, images, facts, ...rest } = product
     return {
       ...rest, category: category.slug, sold_count: this.row(product, await this.allOrders()).sold_count,
-      images: images.map((image, i) => ({ ...image, id: i + 1 })), facts: facts.map(fact => ({ ...fact })),
+      images: images.map((image, i) => ({ ...image, id: i + 1 })), facts: facts.map(fact => ({ ...fact })), options: product.options.map(option => ({ ...option })),
     }
   }
 
@@ -61,9 +60,11 @@ export class DemoPanel implements PanelGateway {
     const { products, categories } = await this.store.catalogue(), { category, ...values } = fields
     required({ name: values.name, kind: values.kind, slug: values.slug, summary: values.summary, description: values.description })
     if (values.slug && products.some(each => each.slug === values.slug && each.id !== id)) refuse('slug', 'کالای دیگری همین نشانی را دارد.')
+    const labels = values.options?.map(({ kind, label }) => `${kind}/${label.trim()}`) ?? []
+    if (new Set(labels).size < labels.length) refuse('options', 'یک رنگ یا سایز دو بار نوشته شده است.')
     const product: DemoProduct = id
       ? await this.stored(id)
-      : Object.assign({} as DemoProduct, { id: Math.max(0, ...products.map(each => each.id)) + 1, images: [], spin: [], model_url: null, has_3d: false, rating: null, review_count: 0, is_active: true })
+      : Object.assign({} as DemoProduct, { id: Math.max(0, ...products.map(each => each.id)) + 1, images: [], options: [], spin: [], model_url: null, has_3d: false, rating: null, review_count: 0, is_active: true })
     Object.assign(product, values, category && { category: found(categories.find(({ slug }) => slug === category)) })
     if (product.offer_ends_at && Date.parse(product.offer_ends_at) < Date.now()) product.discount_percent = 0
     product.final_price = Math.floor(product.price * (100 - product.discount_percent) / 100)

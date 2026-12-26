@@ -16,8 +16,8 @@ defineProps<{ product: ProductCard }>()
 </template>
 
 <style scoped>
-.mini { display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: #fff; border-radius: var(--round-m); min-width: 0; transition: box-shadow 0.25s, transform 0.25s; }
-.mini:hover { box-shadow: var(--lift); transform: translateY(-3px); }
+.mini { display: flex; align-items: center; gap: 14px; padding: 12px 14px; background: #fff; border-radius: var(--round-m); min-width: 0; }
+.mini:hover b { color: var(--brand); }
 .picture { flex: 0 0 76px; height: 84px; }
 .text { display: grid; min-width: 0; line-height: 1.6; }
 .kind { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ExternalLink, Trash2 } from '@lucide/vue'
 import type { Turn } from '~/components/panel/TurnEditor.vue'
 import { preparePhoto } from '~/panel/photos'
 import type { PanelProduct, PhotoDraft, ProductFields } from '~/types/panel'
@@ -14,7 +13,7 @@ const { data: stored } = await usePageData<PanelProduct | null>(`panel-product-$
 
 const EMPTY: ProductFields = {
   name: '', kind: '', slug: '', category: categories.value[0]?.slug ?? '', summary: '', description: '',
-  price: 0, discount_percent: 0, offer_ends_at: null, stock: 0, is_active: true, facts: [{ label: '', value: '' }],
+  price: 0, discount_percent: 0, offer_ends_at: null, stock: 0, is_active: true, facts: [{ label: '', value: '' }], options: [],
 }
 const fields = ref(fieldsOf(stored.value ?? EMPTY)), photos = ref<PhotoDraft[]>([]), turn = ref<Turn>({ spin: [], frames: null, modelUrl: null, model: null })
 const isBackgroundKept = ref(false)
@@ -36,7 +35,8 @@ function show(product: PanelProduct) {
 const { isBusy, message, refusal, fields: refusals, submit } = useSubmit(async () => {
   const { images = [], model_url: oldModel = null } = stored.value ?? {}
   const facts = fields.value.facts.filter(({ label, value }) => label.trim() && value.trim())
-  let product = await $panel.saveProduct({ ...fields.value, slug: fields.value.slug.trim(), facts }, id.value)
+  const options = fields.value.options.filter(({ label }) => label.trim())
+  let product = await $panel.saveProduct({ ...fields.value, slug: fields.value.slug.trim(), facts, options }, id.value)
   // from here on the product exists, so another try after a failed upload changes it instead of adding a second one
   id.value = product.id
   if (JSON.stringify(photos.value.map(photo => photo.id)) !== JSON.stringify(images.map(image => image.id))) product = await $panel.savePhotos(product.id, photos.value)
@@ -85,7 +85,7 @@ const prepare = async (file: File) => {
 <template>
   <div>
     <PanelHeading :title="id ? `${fields.kind} ${fields.name}` : 'کالای تازه'" :back="{ to: '/panel/products', label: 'کالاها' }">
-      <UiButton v-if="id && stored?.is_active" :to="`/product/${stored.slug}`" tone="quiet"><ExternalLink :size="18" />دیدن در فروشگاه</UiButton>
+      <UiButton v-if="id && stored?.is_active" :to="`/product/${stored.slug}`" tone="quiet"><UiIcon name="shop" :size="18" />دیدن در فروشگاه</UiButton>
     </PanelHeading>
     <form novalidate @submit.prevent="save">
       <div class="main">
@@ -105,13 +105,15 @@ const prepare = async (file: File) => {
           <UiField v-model="fields.description" label="توضیح" multiline :error="refusals.description" hint="دو یا سه جمله: از چه ساخته شده و به چه کاری می‌آید." />
         </PanelCard>
 
+        <PanelCard title="رنگ و سایز" hint="اختیاری. مشتری زیر قیمت انتخاب می‌کند و روی سفارش نوشته می‌شود."><OptionsEditor v-model="fields.options" :error="refusals.options" :has-model="!!turn.modelUrl" /></PanelCard>
+
         <PanelCard title="نمای سه‌بعدی" hint="اختیاری. مشتری کالا را در صفحه‌اش می‌چرخاند."><TurnEditor v-model="turn" /></PanelCard>
 
         <PanelCard title="جدول مشخصات" hint="همین‌ها در صفحهٔ مقایسه کنار هم می‌آیند؛ برای کالاهای مشابه عنوان یکسان بنویس."><FactsEditor v-model="fields.facts" /></PanelCard>
       </div>
 
       <aside>
-        <PanelCard title="قیمت و موجودی">
+        <PanelCard title="قیمت و موجودی" tone="tint">
           <PanelNumber v-model="fields.price" label="قیمت" unit="تومان" :error="refusals.price" />
           <PanelNumber v-model="fields.discount_percent" label="تخفیف" unit="درصد" :max="90" :error="refusals.discount_percent" :hint="fields.discount_percent ? `مشتری ${formatNumber(finalPrice)} تومان می‌پردازد.` : undefined" />
           <PanelSwitch v-if="fields.discount_percent" v-model="offer" label="تخفیف زمان دارد" hint="در بخش «تخفیف‌های این هفته» با شمارش معکوس می‌آید." />
@@ -123,32 +125,31 @@ const prepare = async (file: File) => {
           <h2>کارت کالا در فروشگاه</h2>
           <div inert><ProductCard :product="card" /></div>
         </div>
-        <button v-if="id" type="button" class="remove" @click="remove"><Trash2 :size="17" />پاک کردن کالا</button>
+        <button v-if="id" type="button" class="remove" @click="remove"><UiIcon name="trash" :size="17" />پاک کردن کالا</button>
       </aside>
 
       <div class="save">
         <p role="status" :class="{ error: message }">{{ notice }}</p>
-        <UiButton type="submit" tone="brand" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : id ? 'ذخیره' : 'ساختن کالا' }}</UiButton>
+        <UiButton type="submit" tone="accent" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : id ? 'ذخیره' : 'ساختن کالا' }}</UiButton>
       </div>
     </form>
   </div>
 </template>
 
 <style scoped>
-form { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 36px clamp(28px, 4vw, 56px); align-items: start; }
-.main, aside { display: grid; gap: 30px; min-width: 0; }
+form { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; align-items: start; }
+.main, aside { display: grid; gap: 14px; min-width: 0; }
 .main > .card, aside > .card { display: grid; gap: 18px; }
-.card { padding-top: 14px; border-top: 1px solid var(--ink); }
 .card :deep(header) { margin-bottom: 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .select { display: grid; gap: 6px; align-content: start; font-weight: 600; font-size: 15px; }
 .select select { min-height: var(--control); border: 1.5px solid var(--line); border-radius: var(--round-s); font-weight: 400; font-size: 16px; }
 /* the card keeps the shapes it has in the shop */
-.preview { --round-control: 99px; --round-s: 14px; --round-m: 24px; display: grid; gap: 10px; }
+.preview { display: grid; gap: 10px; padding: 18px; border: 2px solid var(--line); border-radius: var(--round-m); }
 .preview h2 { font: 600 14px var(--text); color: var(--muted); }
 .remove { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--danger); font-weight: 600; }
 .remove:hover { text-decoration: underline; }
-.save { position: sticky; z-index: 5; bottom: 16px; grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px; padding-inline-end: 10px; border-radius: var(--round-control); background: var(--ink); color: #fff; }
+.save { position: sticky; z-index: 5; bottom: 16px; grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px; padding-inline-end: 10px; border-radius: var(--round-m); background: var(--ink); color: #fff; --control: 44px; }
 .save p { font-size: 15px; }
 .save .error { color: #ffc9b8; }
 .save .button:hover:enabled { background: #fff; color: var(--ink); }

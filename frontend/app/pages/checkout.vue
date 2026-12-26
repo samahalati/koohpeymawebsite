@@ -39,7 +39,7 @@ async function order() {
       </form>
       <aside aria-label="خلاصهٔ سفارش">
         <h2>سفارش تو</h2>
-        <ul><li v-for="{ product, quantity, total } in lines" :key="product.slug"><span>{{ product.kind }} {{ product.name }}<small>{{ formatNumber(quantity) }} عدد</small></span><b>{{ formatNumber(total) }}</b></li></ul>
+        <ul><li v-for="{ product, quantity, total, color, size } in lines" :key="[product.slug, color, size].join()"><span>{{ product.kind }} {{ product.name }}<small>{{ [describeChoice({ color, size }), `${formatNumber(quantity)} عدد`].filter(Boolean).join('، ') }}</small></span><b>{{ formatNumber(total) }}</b></li></ul>
         <dl>
           <dt>ارسال</dt><dd>{{ cart.quote.shipping_fee ? formatNumber(cart.quote.shipping_fee) : 'رایگان' }}</dd>
           <dt><b>جمع</b></dt><dd><b>{{ formatNumber(cart.quote.total) }} تومان</b></dd>
@@ -47,7 +47,7 @@ async function order() {
         <button type="button" class="edit" @click="cart.isOpen = true">ویرایش سبد</button>
       </aside>
     </div>
-    <UiNotice v-else title="سبد خالی است" text="اول کالایی به سبد اضافه کن."><UiButton to="/shop" arrow>رفتن به فروشگاه</UiButton></UiNotice>
+    <UiNotice v-else title="سبد خالی است" text="اول کالایی به سبد اضافه کن."><UiButton to="/shop">رفتن به فروشگاه</UiButton></UiNotice>
   </div>
 </template>
 
@@ -55,7 +55,7 @@ async function order() {
 .layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .wide, .error, form button { grid-column: 1 / -1; }
-form button { min-height: 56px; border-radius: 99px; background: var(--brand); color: #fff; font-weight: 700; }
+form button { min-height: 56px; border-radius: var(--round-control); background: var(--brand); color: #fff; font-weight: 700; }
 form button:hover:enabled { background: var(--ink); }
 .error { padding: 12px 18px; border-radius: var(--round-s); background: var(--danger-tint); color: var(--danger); }
 aside { padding: 26px; border-radius: var(--round-l); background: var(--tint); display: grid; gap: 14px; }

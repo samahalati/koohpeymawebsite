@@ -11,9 +11,9 @@ const model = defineModel<T>()
 </template>
 
 <style scoped>
-.segments { display: flex; gap: 22px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-button { flex: none; min-height: 44px; border-bottom: 2px solid transparent; color: var(--muted); white-space: nowrap; }
-button:focus-visible { outline-offset: -3px; }
-button:hover { color: var(--ink); }
-[aria-pressed='true'] { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+.segments { display: flex; flex-wrap: wrap; gap: 4px; }
+button { min-height: 44px; padding-inline: 14px; border-radius: var(--round-control); white-space: nowrap; }
+button:hover { background: rgb(from currentColor r g b / 0.12); }
+[aria-pressed='true'], [aria-pressed='true']:hover { background: var(--ink); color: #fff; font-weight: 700; }
+.on-dark [aria-pressed='true'] { background: #fff; color: var(--ink); }
 </style>

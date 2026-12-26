@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ChevronLeft, ChevronRight, Pause, Play, X } from '@lucide/vue'
 import type { Story, StoryPlace } from '~/types/story'
 
 /** How many stories wait on each side of the open one. */
@@ -88,11 +87,11 @@ defineExpose({ open })
       </div>
       <span v-if="!isReady" class="spinner" />
       <div class="controls">
-        <button type="button" :aria-label="isStopped ? 'ادامه' : 'توقف'" @click="isStopped = !isStopped"><Play v-if="isStopped" :size="22" /><Pause v-else :size="22" /></button>
-        <button type="button" aria-label="بستن استوری" @click="close"><X :size="26" /></button>
+        <button type="button" :aria-label="isStopped ? 'ادامه' : 'توقف'" @click="isStopped = !isStopped"><UiIcon v-if="isStopped" name="play" :size="22" /><UiIcon v-else name="pause" :size="22" /></button>
+        <button type="button" aria-label="بستن استوری" @click="close"><UiIcon name="close" :size="26" /></button>
       </div>
-      <button type="button" class="arrow back" aria-label="عکس قبلی" @click="move(-1)"><ChevronRight :size="22" /></button>
-      <button type="button" class="arrow on" aria-label="عکس بعدی" @click="move(1)"><ChevronLeft :size="22" /></button>
+      <button type="button" class="arrow back" aria-label="عکس قبلی" @click="move(-1)"><UiIcon name="back" :size="22" /></button>
+      <button type="button" class="arrow on" aria-label="عکس بعدی" @click="move(1)"><UiIcon name="next" :size="22" /></button>
       <p class="visually-hidden" aria-live="polite">{{ stories[place.story]!.name }}، عکس {{ formatNumber(place.frame + 1) }} از {{ formatNumber(stories[place.story]!.frames.length) }}: {{ frame.caption }}</p>
     </div>
   </dialog>

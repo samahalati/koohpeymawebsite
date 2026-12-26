@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ExternalLink, Trash2 } from '@lucide/vue'
 import type { PanelArticle } from '~/types/panel'
 
 definePageMeta({ layout: 'panel', middleware: 'staff', key: route => route.path })
@@ -33,7 +32,7 @@ async function remove() {
 <template>
   <div>
     <PanelHeading :title="id ? 'ویرایش نوشته' : 'نوشتهٔ تازه'" :back="{ to: '/panel/articles', label: 'وبلاگ' }">
-      <UiButton v-if="isPublic" :to="`/blog/${stored!.slug}`" tone="quiet"><ExternalLink :size="18" />دیدن در وبلاگ</UiButton>
+      <UiButton v-if="isPublic" :to="`/blog/${stored!.slug}`" tone="quiet"><UiIcon name="shop" :size="18" />دیدن در وبلاگ</UiButton>
     </PanelHeading>
     <form novalidate @submit.prevent="submit()">
       <PanelCard class="texts">
@@ -49,15 +48,16 @@ async function remove() {
           <UiButton type="submit" tone="brand" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : id ? 'ذخیره' : 'ساختن نوشته' }}</UiButton>
           <p v-if="message && !Object.keys(refusals).length" class="error" role="alert">{{ message }}</p>
         </PanelCard>
-        <button v-if="id" type="button" class="remove" @click="remove"><Trash2 :size="17" />پاک کردن نوشته</button>
+        <button v-if="id" type="button" class="remove" @click="remove"><UiIcon name="trash" :size="17" />پاک کردن نوشته</button>
       </aside>
     </form>
   </div>
 </template>
 
 <style scoped>
-form { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 36px clamp(28px, 4vw, 56px); align-items: start; }
-aside, .texts { display: grid; gap: 18px; }
+form { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 14px; align-items: start; }
+aside { display: grid; gap: 14px; }
+.texts { display: grid; gap: 18px; }
 .body :deep(textarea) { min-height: 420px; line-height: 2; }
 .error { color: var(--danger); }
 .remove { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--danger); font-weight: 600; }

@@ -100,13 +100,13 @@ function contactShadow(width: number, y: number) {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 128
   const brush = canvas.getContext('2d')!, soft = brush.createRadialGradient(64, 64, 0, 64, 64, 64)
-  soft.addColorStop(0, 'rgba(6,39,46,.42)')
-  soft.addColorStop(0.55, 'rgba(6,39,46,.16)')
+  soft.addColorStop(0, 'rgba(6,39,46,.34)')
+  soft.addColorStop(0.55, 'rgba(6,39,46,.08)')
   soft.addColorStop(1, 'rgba(6,39,46,0)')
   brush.fillStyle = soft
   brush.fillRect(0, 0, 128, 128)
   const shadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(width * 1.5, width * 1.5),
+    new THREE.PlaneGeometry(width * 1.2, width * 1.2),
     new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, depthWrite: false }),
   )
   shadow.rotation.x = -Math.PI / 2

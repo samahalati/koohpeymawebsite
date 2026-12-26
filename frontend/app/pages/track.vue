@@ -27,7 +27,7 @@ const { isBusy, refusal, fields, submit } = useSubmit(async () => {
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 28px; }
 form p, form button { grid-column: 1 / -1; }
 form p { color: var(--danger); }
-form button { justify-self: start; min-height: 52px; padding-inline: 32px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; }
+form button { justify-self: start; min-height: 52px; padding-inline: 32px; border-radius: var(--round-control); background: var(--ink); color: #fff; font-weight: 600; }
 form button:hover:enabled { background: var(--brand); }
 @media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } }
 </style>

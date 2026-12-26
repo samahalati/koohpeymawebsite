@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { SlidersHorizontal, X } from '@lucide/vue'
 import type { ProductQuery } from '~/types/shop'
 
 const ORDERS = [['-newest', 'جدیدترین'], ['-popular', 'پرفروش‌ترین'], ['price', 'ارزان‌ترین'], ['-price', 'گران‌ترین']] as const
@@ -53,7 +52,7 @@ async function goTo(page: number) {
 
       <div class="results">
         <div class="bar">
-          <button type="button" class="toggle" :aria-expanded="isOpen" @click="isOpen = !isOpen"><SlidersHorizontal :size="18" />فیلترها</button>
+          <button type="button" class="toggle" :aria-expanded="isOpen" @click="isOpen = !isOpen"><UiIcon name="filter" :size="18" />فیلترها</button>
           <p role="status">{{ data ? `${formatNumber(data.count)} کالا` : '' }}</p>
           <label>مرتب‌سازی
             <select :value="query.ordering" @change="change({ ordering: ($event.target as HTMLSelectElement).value as ProductQuery['ordering'] })">
@@ -62,7 +61,7 @@ async function goTo(page: number) {
           </label>
         </div>
         <ul v-if="applied.length" class="chips">
-          <li v-for="[label, undo] in applied" :key="label"><button type="button" :aria-label="`برداشتن فیلتر ${label}`" @click="change(undo)">{{ label }}<X :size="16" /></button></li>
+          <li v-for="[label, undo] in applied" :key="label"><button type="button" :aria-label="`برداشتن فیلتر ${label}`" @click="change(undo)">{{ label }}<UiIcon name="close" :size="16" /></button></li>
           <li v-if="applied.length > 1"><NuxtLink to="/shop">پاک کردن همه</NuxtLink></li>
         </ul>
 
@@ -90,15 +89,15 @@ small { font-size: 13px; opacity: 0.8; }
 .bar { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .bar p { color: var(--muted); }
 .bar label { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; font-size: 15px; }
-select { min-height: 46px; border: 1.5px solid var(--line); border-radius: 99px; font-size: 16px; }
-.toggle { display: none; align-items: center; gap: 8px; min-height: 46px; padding-inline: 18px; border-radius: 99px; background: var(--tint); font-weight: 600; }
+select { min-height: 46px; border: 1.5px solid var(--line); border-radius: var(--round-control); font-size: 16px; }
+.toggle { display: none; align-items: center; gap: 8px; min-height: 46px; padding-inline: 18px; border-radius: var(--round-control); background: var(--tint); font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 16px 12px; border-radius: 99px; background: var(--tint); font-size: 14px; }
+.chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 16px 12px; border-radius: var(--round-control); background: var(--tint); font-size: 14px; }
 .chips button:hover { background: var(--accent); }
 .chips a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 10px; font-size: 14px; text-decoration: underline; }
 .busy { opacity: 0.5; }
 .pages { display: flex; justify-content: center; gap: 8px; margin-top: 34px; }
-.pages button { width: 46px; height: 46px; border-radius: 50%; background: var(--surface); }
+.pages button { width: 46px; height: 46px; border-radius: var(--round-control); background: var(--surface); }
 .pages button:hover { background: var(--tint); }
 .pages [aria-current] { background: var(--ink); color: #fff; }
 @media (max-width: 900px) {

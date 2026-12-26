@@ -17,7 +17,7 @@ from .serializers import (
     TrackSerializer,
 )
 
-ORDERS = Order.objects.prefetch_related("items__product")
+ORDERS = Order.objects.prefetch_related("items__product__images")
 
 
 class QuoteView(APIView):

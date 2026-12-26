@@ -100,3 +100,35 @@ def test_my_orders_are_mine(api, make_product, customer, user):
     api.force_authenticate(user)
     checkout(api, customer, ("pack", 1))
     assert len(api.get("/api/orders/mine").json()) == 1
+
+
+@pytest.fixture
+def shoe(make_product):
+    shoe = make_product("shoe", stock=3)
+    shoe.options.create(kind="color", label="آبی", swatch="#1c82b3")
+    shoe.options.create(kind="size", label="۴۲")
+    shoe.options.create(kind="size", label="۴۵", in_stock=False)
+    return shoe
+
+
+@pytest.mark.parametrize(
+    "chosen", [{}, {"color": "آبی"}, {"color": "سبز", "size": "۴۲"}, {"color": "آبی", "size": "۴۵"}]
+)
+def test_a_shoe_is_not_sold_without_a_colour_and_size_it_has(api, shoe, customer, chosen):
+    lines = [{"slug": "shoe", "quantity": 1, **chosen}]
+    assert api.post("/api/orders/quote", {"lines": lines}, format="json").data["lines"] == []
+    assert api.post("/api/orders", {"lines": lines, **customer}, format="json").status_code == 400
+
+
+def test_the_choice_is_kept_in_the_order_and_sizes_share_the_stock(api, shoe, customer):
+    shoe.options.create(kind="size", label="۴۳")
+    lines = [{"slug": "shoe", "quantity": 2, "color": "آبی", "size": size} for size in ("۴۲", "۴۳")]
+    quoted = api.post("/api/orders/quote", {"lines": lines}, format="json").data["lines"]
+    assert [(line["size"], line["quantity"]) for line in quoted] == [("۴۲", 2), ("۴۳", 1)]
+
+    lines[1]["quantity"] = 1
+    code = api.post("/api/orders", {"lines": lines, **customer}, format="json").data["code"]
+    items = Order.objects.get(code=code).items.order_by("id")
+    assert [(item.color, item.size, item.quantity) for item in items] == [("آبی", "۴۲", 2), ("آبی", "۴۳", 1)]
+    shoe.refresh_from_db()
+    assert shoe.stock == 0

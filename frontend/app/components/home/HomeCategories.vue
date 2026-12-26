@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { Compass } from '@lucide/vue'
-
 /** The largest categories, each with a photo of one of its own products. */
 const COUNT = 5
 const { data: categories } = useCategories()
@@ -9,16 +7,15 @@ const picks = computed(() => categories.value.filter(({ picture }) => picture)
 </script>
 
 <template>
-  <section class="page section band">
-    <UiStepped class="ground" :lower="66" :drop="80" :radius="22" />
-    <SectionHeading title="دسته‌ها" subtitle="از کوله تا قمقمه" :icon="Compass" more="/shop" />
+  <section class="page section">
+    <SectionHeading title="دسته‌ها" more="/shop" />
     <ul>
       <li v-for="category in picks" :key="category.slug">
         <NuxtLink :to="`/shop?category=${category.slug}`">
-          <svg class="squiggle" viewBox="0 0 200 80" aria-hidden="true"><path d="M4 66c22-6 20-30 38-30s14 22 30 20 24-34 46-30 12 24 30 20 20-32 46-38" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7" /></svg>
+          <UiIcon :name="categoryIcon(category.slug)" :size="40" />
+          <b>{{ category.name }}</b>
+          <span>{{ formatNumber(category.product_count) }} کالا</span>
           <img :src="assetUrl(category.picture!)" alt="" loading="lazy">
-          <b class="count">{{ formatNumber(category.product_count) }}<span class="visually-hidden"> کالا</span></b>
-          <span class="name"><UiStar />{{ category.name }}</span>
         </NuxtLink>
       </li>
     </ul>
@@ -26,20 +23,25 @@ const picks = computed(() => categories.value.filter(({ picture }) => picture)
 </template>
 
 <style scoped>
-.band { position: relative; padding: 24px 22px 0; isolation: isolate; }
-/* the ground stops halfway down the cards, and steps down around the icon at its corner */
-.ground { inset: 0 0 90px; }
-ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
-a { position: relative; display: grid; justify-items: center; gap: 14px; padding: 24px 14px 20px; background: #fff; border-radius: var(--round-m); box-shadow: var(--lift); transition: transform 0.3s; }
-a:hover { transform: translateY(-6px); }
-img { position: relative; height: 122px; width: 76%; object-fit: contain; }
-.squiggle { position: absolute; inset: 40px 0 auto; width: 100%; }
-.count { position: absolute; top: 104px; left: 22%; min-width: 34px; height: 34px; border-radius: 50% 50% 50% 6px; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 15px; }
-.name { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-.name svg { color: var(--accent); }
-@media (max-width: 900px) {
-  .band { padding-inline: 0; }
-  .ground { inset-inline: -10px; }
-  ul { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 178px; overflow-x: auto; scrollbar-width: none; padding-block: 8px 30px; margin-bottom: -20px; gap: 14px; }
+/* one large block and four smaller ones, each in a colour of its own */
+ul { display: grid; grid-template: repeat(2, 236px) / 1.5fr 1fr 1fr; gap: 14px; }
+li:first-child { grid-row: span 2; }
+a { position: relative; display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: 22px 24px; border-radius: var(--round-l); overflow: hidden; background: var(--tint); }
+li:nth-child(1) a { background: var(--accent); --icon-mark: #fff; }
+li:nth-child(3) a { background: var(--brand); color: #fff; }
+li:nth-child(4) a { background: var(--ink); color: #fff; }
+li:nth-child(5) a { background: var(--accent-tint); }
+b { margin-top: 10px; font: 700 21px/1.5 var(--display); }
+a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+span { font-size: 15px; }
+img { position: absolute; left: 14px; bottom: 14px; width: 62%; height: 66%; object-fit: contain; object-position: left bottom; }
+li:first-child img { width: 78%; height: 68%; }
+li:first-child b { font-size: 32px; }
+@media (max-width: 860px) {
+  ul { grid-template: 280px repeat(2, 200px) / 1fr 1fr; gap: 10px; }
+  li:first-child { grid-row: auto; grid-column: 1 / -1; }
+  li:first-child img { width: 56%; height: 82%; }
+  a { padding: 16px 18px; }
+  b { font-size: 18px; }
 }
 </style>

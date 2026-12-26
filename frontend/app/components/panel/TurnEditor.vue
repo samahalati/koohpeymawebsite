@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ArrowLeftRight, Trash2 } from '@lucide/vue'
 import type { ModelStage, SpinStage } from '#components'
 import { prepareSpin, SPIN } from '~/panel/photos'
 
@@ -45,15 +44,15 @@ const dropModel = () => { turn.value = { ...turn.value, model: null, modelUrl: n
       <div class="view">
         <template v-if="way === 'photos' && turn.spin.length">
           <SpinStage class="stage" :frames="turn.spin" label="پیش‌نمایش چرخش" />
-          <p>{{ formatNumber(turn.spin.length) }} عکس. بکش تا بچرخد.</p>
+          <p>{{ formatNumber(turn.spin.length) }} عکس</p>
           <div class="tools">
-            <button v-if="turn.frames" type="button" @click="reverse"><ArrowLeftRight :size="17" />برعکس کردن جهت</button>
-            <button type="button" class="gone" @click="dropPhotos"><Trash2 :size="17" />برداشتن</button>
+            <button v-if="turn.frames" type="button" @click="reverse"><UiIcon name="turn" :size="18" />برعکس کردن جهت</button>
+            <button type="button" class="gone" @click="dropPhotos"><UiIcon name="trash" :size="17" />برداشتن</button>
           </div>
         </template>
         <template v-else-if="way === 'model' && turn.modelUrl">
           <ModelStage :key="turn.modelUrl" class="stage" :model="turn.modelUrl" label="پیش‌نمایش مدل" />
-          <div class="tools"><button type="button" class="gone" @click="dropModel"><Trash2 :size="17" />برداشتن</button></div>
+          <div class="tools"><button type="button" class="gone" @click="dropModel"><UiIcon name="trash" :size="17" />برداشتن</button></div>
         </template>
         <DropZone v-else-if="way === 'photos'" title="انتخاب همهٔ عکس‌های یک دور" :hint="`${formatNumber(SPIN.fewest)} تا ${formatNumber(SPIN.most)} عکس، همه با هم`" accept="image/*" multiple :disabled="progress !== null" @files="takePhotos" />
         <DropZone v-else title="انتخاب فایل GLB" hint="حداکثر ۴۰ مگابایت؛ زیر ۵ مگابایت سریع‌تر باز می‌شود" accept=".glb,model/gltf-binary" :disabled="progress !== null" @files="takeModel" />
@@ -85,7 +84,7 @@ const dropModel = () => { turn.value = { ...turn.value, model: null, modelUrl: n
 .view p { font-size: 14px; color: var(--muted); }
 .view .error { color: var(--danger); }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; }
-.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: var(--surface); font-size: 14px; font-weight: 600; }
+.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: #fff; font-size: 14px; font-weight: 600; }
 .tools button:hover { background: var(--tint); }
 .gone { color: var(--danger); }
 progress { width: 100%; height: 8px; accent-color: var(--brand); }

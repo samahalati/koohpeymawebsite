@@ -15,7 +15,6 @@
   "dependencies": {
     "@fontsource-variable/vazirmatn": "^5.3.1",
     "@fontsource/alexandria": "^5.3.1",
-    "@lucide/vue": "^1.96.0",
     "@pinia/nuxt": "^1.0.4",
     "nuxt": "^4.7.1",
     "pinia": "^4.1.1",

@@ -7,7 +7,7 @@ from django.core.management.base import BaseCommand
 from django.db import transaction
 from django.utils import timezone
 
-from apps.catalog.models import Category, CategoryStory, Product, ProductFact, ProductImage, SpinFrame
+from apps.catalog.models import Category, CategoryStory, Product, ProductFact, ProductImage, ProductOption, SpinFrame
 from apps.content.models import Article
 
 SEED = settings.BASE_DIR / "seed"
@@ -80,6 +80,12 @@ class Command(BaseCommand):
         ProductFact.objects.bulk_create(
             ProductFact(product=product, label=label, value=value, position=position)
             for position, (label, value) in enumerate(row["facts"])
+        )
+
+        product.options.all().delete()
+        ProductOption.objects.bulk_create(
+            ProductOption(product=product, position=position, **option)
+            for position, option in enumerate(row.get("options", []))
         )
 
     def article(self, age, row):

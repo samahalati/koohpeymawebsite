@@ -62,7 +62,9 @@ class ProductQuerySet(QuerySet):
         from .models import ProductImage
 
         images = Prefetch("images", queryset=ProductImage.objects.order_by("position"))
-        cards = self.with_prices().with_rating().with_3d().select_related("category").prefetch_related(images)
+        cards = (
+            self.with_prices().with_rating().with_3d().select_related("category").prefetch_related(images, "options")
+        )
         # Django drops the model's own ordering once a query groups rows
         return cards.order_by("-created_at", "-id")
 

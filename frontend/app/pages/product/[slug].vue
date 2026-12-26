@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Heart, Layers, Truck } from '@lucide/vue'
+import type { Choice } from '~/types/shop'
 
 const { $shop } = useNuxtApp()
 const slug = String(useRoute().params.slug)
@@ -12,7 +12,15 @@ const { data: related } = await useAsyncData(`related-${slug}`, async () => {
   return [...others.values()].slice(0, 8)
 }, { default: () => [] })
 
-const quantity = ref(1)
+const quantity = ref(1), missing = ref('')
+const colors = computed(() => optionsOf(product.value, 'color'))
+const choice = ref<Choice>({ color: colors.value.find(({ in_stock }) => in_stock)?.label ?? '', size: '' })
+const place = computed(() => Math.max(0, colors.value.findIndex(({ label }) => label === choice.value.color)))
+watch(choice, () => { missing.value = '' })
+function put() {
+  if (!isOffered(product.value, choice.value)) return void (missing.value = 'اول سایزت را انتخاب کن.')
+  void buy(quantity.value, choice.value)
+}
 const { isSaved, isCompared, toggleSaved, toggleCompare, buy } = useProductActions(() => product.value!)
 function showReviews() {
   document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth' })
@@ -27,7 +35,7 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
       <NuxtLink :to="`/shop?category=${product.category.slug}`">{{ product.category.name }}</NuxtLink>
     </nav>
     <div class="top">
-      <ProductGallery :product="product" />
+      <ProductGallery :product="product" :color="place" />
       <div class="info">
         <h1>{{ product.kind }} {{ product.name }}</h1>
         <p class="summary">{{ product.summary }}</p>
@@ -36,18 +44,20 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
           <UiPrice :price="product.price" :final-price="product.final_price" />
           <span v-if="product.discount_percent" class="discount">٪{{ formatCount(product.discount_percent) }} تخفیف</span>
         </div>
+        <ProductOptions v-if="product.options.length" v-model="choice" :product="product" :missing="missing" />
         <div v-if="product.offer_ends_at" class="offer"><span>تا پایان پیشنهاد</span><UiCountdown :until="product.offer_ends_at" /></div>
         <div v-if="product.stock" class="buy">
           <UiQuantity :value="quantity" :max="Math.min(product.stock, 20)" :name="product.name" @change="quantity = $event" />
-          <UiButton tone="brand" @click="buy(quantity)">افزودن به سبد</UiButton>
+          <UiButton tone="brand" @click="put">افزودن به سبد</UiButton>
         </div>
         <p v-else class="gone">فعلاً موجود نیست. نشانش کن تا بعداً راحت پیدایش کنی.</p>
         <p v-if="product.stock && product.stock <= 5" class="few">فقط {{ formatNumber(product.stock) }} عدد مانده</p>
         <div class="marks">
-          <button type="button" :aria-pressed="isSaved" @click="toggleSaved"><Heart :size="20" :fill="isSaved ? 'currentColor' : 'none'" />{{ isSaved ? 'نشان شده' : 'نشان کردن' }}</button>
-          <button type="button" :aria-pressed="isCompared" @click="toggleCompare"><Layers :size="20" />{{ isCompared ? 'در مقایسه' : 'مقایسه' }}</button>
+          <button type="button" :aria-pressed="isSaved" @click="toggleSaved"><UiIcon name="heart" :size="20" :filled="isSaved" />{{ isSaved ? 'نشان شده' : 'نشان کردن' }}</button>
+          <button type="button" :aria-pressed="isCompared" @click="toggleCompare"><UiIcon name="compare" :size="20" :filled="isCompared" />{{ isCompared ? 'برداشتن از مقایسه' : 'گذاشتن در مقایسه' }}</button>
+          <NuxtLink v-if="isCompared" to="/compare">دیدن جدول مقایسه</NuxtLink>
         </div>
-        <p class="shipping"><Truck :size="20" />هزینهٔ ارسال و جمع نهایی را پیش از پرداخت می‌بینی.</p>
+        <p class="shipping"><UiIcon name="truck" :size="20" />هزینهٔ ارسال و جمع نهایی را پیش از پرداخت می‌بینی.</p>
       </div>
     </div>
 
@@ -82,19 +92,21 @@ h2 { font-size: 22px; margin-bottom: 14px; }
 .price { display: flex; align-items: center; gap: 18px; }
 .price :deep(b) { font-size: 27px; }
 .price :deep(s) { font-size: 16px; }
-.discount { padding: 4px 14px; border-radius: 99px; background: var(--accent); font-weight: 700; font-size: 15px; }
-.offer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 14px 20px; border-radius: var(--round-m); background: var(--brand); color: #fff; }
+.discount { padding: 4px 12px; border-radius: 8px; background: var(--accent); font-weight: 700; font-size: 15px; }
+.offer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 18px 10px 10px; border-radius: var(--round-m); background: var(--accent); font-weight: 700; }
 .buy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .few { color: var(--accent-ink); font-weight: 600; }
 .gone { padding: 14px 20px; border-radius: var(--round-s); background: var(--surface); }
 .marks { display: flex; flex-wrap: wrap; gap: 10px; }
-.marks button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding-inline: 18px; border: 1.5px solid var(--line); border-radius: 99px; font-size: 15px; }
-.marks button:hover, .marks [aria-pressed='true'] { border-color: var(--brand); color: var(--brand); }
+.marks > * { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding-inline: 16px; border-radius: var(--round-control); background: var(--surface); font-size: 15px; font-weight: 600; }
+.marks > *:hover { background: var(--tint); }
+.marks a { background: var(--ink); color: #fff; }
+.marks a:hover { background: var(--brand); }
 .shipping { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); }
 .details { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); margin-top: 64px; }
-dl { border-radius: var(--round-m); background: var(--surface); padding: 8px 22px; }
-dl div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; padding-block: 12px; }
-dl div + div { border-top: 1px solid var(--line); }
-dt { color: var(--muted); }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+dl div { padding: 14px 18px; border-radius: var(--round-m); background: var(--surface); }
+dt { font-size: 14px; color: var(--muted); }
+dd { font-weight: 700; }
 @media (max-width: 860px) { .top, .details { grid-template-columns: minmax(0, 1fr); } }
 </style>

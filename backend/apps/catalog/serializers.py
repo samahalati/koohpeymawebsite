@@ -1,7 +1,7 @@
 from django.core.files.storage import default_storage
 from rest_framework import serializers
 
-from .models import Category, CategoryStory, Product, ProductFact, ProductImage, Review, SpinFrame
+from .models import Category, CategoryStory, Product, ProductFact, ProductImage, ProductOption, Review, SpinFrame
 
 
 class RelativeFileField(serializers.FileField):
@@ -9,6 +9,14 @@ class RelativeFileField(serializers.FileField):
 
     def to_representation(self, value):
         return value.url if value else None
+
+
+class FirstImageField(serializers.ReadOnlyField):
+    """The photo that stands for a product in a list. Expects the images to be prefetched."""
+
+    def to_representation(self, product) -> str | None:
+        images = product.images.all()
+        return images[0].image.url if images else None
 
 
 class CategoryStorySerializer(serializers.ModelSerializer):
@@ -53,6 +61,12 @@ class ProductFactSerializer(serializers.ModelSerializer):
         fields = ["label", "value"]
 
 
+class ProductOptionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ProductOption
+        fields = ["kind", "label", "swatch", "in_stock"]
+
+
 class ProductCardSerializer(serializers.ModelSerializer):
     category = CategoryLinkSerializer()
     images = ProductImageSerializer(many=True)
@@ -62,12 +76,14 @@ class ProductCardSerializer(serializers.ModelSerializer):
     discount_percent = serializers.IntegerField(source="active_discount")
     rating = serializers.FloatField(allow_null=True)
     review_count = serializers.IntegerField()
+    options = ProductOptionSerializer(many=True)
 
     class Meta:
         model = Product
         fields = [
             "slug", "name", "kind", "summary", "category", "images", "model_url", "has_3d", "price",
             "final_price", "discount_percent", "offer_ends_at", "stock", "rating", "review_count",
+            "options",
         ]  # fmt: skip
 
 

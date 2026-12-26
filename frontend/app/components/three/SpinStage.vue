@@ -80,6 +80,13 @@ const controls = {
     scale = Math.min(2.2, Math.max(1, scale * factor))
   },
 }
+/** Without a mouse or a finger, the arrow keys turn it. */
+function onKey(event: KeyboardEvent) {
+  const by = { ArrowLeft: 0.35, ArrowRight: -0.35 }[event.key]
+  if (!by) return
+  event.preventDefault()
+  controls.turn(by)
+}
 defineExpose({ stage: computed(() => (isReady.value ? controls : undefined)) })
 
 watch(() => frames, () => { if (isVisible) void load() })
@@ -97,7 +104,7 @@ onBeforeUnmount(() => {
 <template>
   <div ref="host" class="spin">
     <img v-if="!isReady && frames[0]" :src="assetUrl(frames[0])" alt="">
-    <canvas ref="canvas" role="img" :aria-label="label" @pointerdown="grab" @pointermove="drag" />
+    <canvas ref="canvas" role="img" tabindex="0" :aria-label="`${label}؛ با کلیدهای چپ و راست می‌چرخد`" @keydown="onKey" @pointerdown="grab" @pointermove="drag" />
   </div>
 </template>
 

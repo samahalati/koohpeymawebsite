@@ -29,7 +29,7 @@ async function send() {
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .wide, form > p, form > button { grid-column: 1 / -1; }
 form > p { color: var(--danger); }
-form > button { justify-self: start; min-height: 52px; padding-inline: 36px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; }
+form > button { justify-self: start; min-height: 52px; padding-inline: 36px; border-radius: var(--round-control); background: var(--ink); color: #fff; font-weight: 600; }
 form > button:hover:enabled { background: var(--brand); }
 @media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } }
 </style>

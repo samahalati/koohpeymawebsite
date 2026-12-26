@@ -1,8 +1,9 @@
 import type * as Shop from '~/types/shop'
 import { storage } from '~/utils/storage'
 import { normalize, toMobile } from '~/utils/persian'
+import { isOffered } from '~/utils/options'
 import { matches, sorted } from './demo-query'
-import { paged, relabel, STATUS_LABELS, type DemoStore } from './demo-store'
+import { DEMO_ACCOUNTS, paged, relabel, STATUS_LABELS, type DemoStore } from './demo-store'
 import { ShopError, type ShopGateway } from './gateway'
 
 const EMPTY = 'این مقدار نباید خالی باشد.'
@@ -46,9 +47,12 @@ export class DemoGateway implements ShopGateway {
 
   async quote(lines: Shop.Line[]) {
     const products = await this.shown(), { shipping } = await this.store.catalogue()
-    const priced = lines.flatMap(({ slug, quantity }) => {
-      const product = products.find(each => each.slug === slug), count = Math.min(quantity, product?.stock ?? 0)
-      return product && count > 0 ? [{ product, quantity: count, total: product.final_price * count }] : []
+    const left = new Map(products.map(({ slug, stock }) => [slug, stock]))
+    const priced = lines.flatMap(({ slug, quantity, color, size }) => {
+      const product = products.find(each => each.slug === slug), count = Math.min(quantity, left.get(slug) ?? 0)
+      if (!product || !count || !isOffered(product, { color, size })) return []
+      left.set(slug, left.get(slug)! - count)
+      return [{ product, quantity: count, color, size, total: product.final_price * count }]
     })
     const subtotal = priced.reduce((sum, line) => sum + line.total, 0)
     const fee = !priced.length || subtotal >= shipping.free_from ? 0 : shipping.fee
@@ -64,8 +68,8 @@ export class DemoGateway implements ShopGateway {
     this.store.saveOrder({
       ...customer, code, phone, paid_at: null, tracking_code: '', status: 'pending', status_label: STATUS_LABELS.pending, created_at: new Date().toISOString(),
       subtotal: quote.subtotal, shipping_fee: quote.shipping_fee, total: quote.total,
-      items: quote.lines.map(({ product, quantity }) => ({
-        slug: product.slug, name: `${product.kind} ${product.name}`, unit_price: product.final_price, quantity,
+      items: quote.lines.map(({ product, quantity, color, size }) => ({
+        slug: product.slug, name: `${product.kind} ${product.name}`, unit_price: product.final_price, quantity, color, size, image: product.images[0]?.url ?? null,
       })),
     })
     return { code, payment_url: `/pay/${code}` }
@@ -78,8 +82,8 @@ export class DemoGateway implements ShopGateway {
   }
 
   async myOrders() {
-    const { phone } = this.signedIn()
-    return this.store.orders().filter(order => order.phone === phone)
+    const { phone } = this.signedIn(), { orders } = await this.store.samples()
+    return [...this.store.orders(), ...orders].filter(order => order.phone === phone)
   }
 
   async trackOrder(code: string, phone: string) {
@@ -98,9 +102,9 @@ export class DemoGateway implements ShopGateway {
   async register(registration: Shop.Registration) {
     this.filled(registration)
     const { phone, password, full_name } = registration
-    const user = { phone: this.mobile(phone), full_name, is_staff: true }
+    const user = { phone: this.mobile(phone), full_name, is_staff: false }
     if (password.length < 8) refuse('password', 'رمز دست‌کم ۸ نویسه باشد.')
-    storage.write('users', [...this.users().filter(each => each.phone !== user.phone), user])
+    storage.write('users', [...storage.read<Shop.User[]>('users', []).filter(each => each.phone !== user.phone), user])
     return this.signIn(user)
   }
 
@@ -109,7 +113,7 @@ export class DemoGateway implements ShopGateway {
   async updateProfile({ full_name }: Pick<Shop.User, 'full_name'>) {
     this.filled({ full_name })
     const user = { ...this.signedIn(), full_name }
-    storage.write('users', this.users().map(each => (each.phone === user.phone ? user : each)))
+    storage.write('users', storage.read<Shop.User[]>('users', []).map(each => (each.phone === user.phone ? user : each)))
     return this.signIn(user)
   }
 
@@ -152,5 +156,5 @@ export class DemoGateway implements ShopGateway {
     return user
   }
 
-  private users() { return storage.read<Shop.User[]>('users', []) }
+  private users() { return [...Object.values(DEMO_ACCOUNTS), ...storage.read<Shop.User[]>('users', [])] }
 }

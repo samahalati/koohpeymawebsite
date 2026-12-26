@@ -2,12 +2,12 @@ import type * as Panel from '~/types/panel'
 
 /** For the preview only: the sums that backend/apps/panel/dashboard.py does in SQL. */
 export const LOW_STOCK = 5
-const WAITING = 6
+const WAITING = 6, MESSAGES = 2
 const DAY = 24 * 60 * 60 * 1000
 const tehran = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tehran' })
 const dayOf = (time: number | string) => tehran.format(new Date(time))
 
-export function summarize(days: Panel.Period, orders: Panel.OrderDetail[], products: Panel.ProductRow[], now = Date.now()): Panel.Dashboard {
+export function summarize(days: Panel.Period, orders: Panel.OrderDetail[], products: Panel.ProductRow[], messages: Panel.Message[], now = Date.now()): Panel.Dashboard {
   const calendar = Array.from({ length: 2 * days }, (_, i) => dayOf(now - (2 * days - 1 - i) * DAY))
   const before = new Set(calendar.slice(0, days)), current = new Set(calendar.slice(days))
   const sold = orders.filter(({ paid_at, status }) => paid_at && status !== 'cancelled')
@@ -22,6 +22,7 @@ export function summarize(days: Panel.Period, orders: Panel.OrderDetail[], produ
 
   const byDay = Map.groupBy([...recent, ...previous], ({ paid_at }) => dayOf(paid_at!))
   const items = Map.groupBy(recent.flatMap(order => order.items), ({ slug }) => slug)
+  const unanswered = messages.filter(({ is_answered }) => !is_answered).sort((a, b) => a.created_at.localeCompare(b.created_at))
   const low = products.filter(({ is_active, stock }) => is_active && stock <= LOW_STOCK)
 
   return {
@@ -38,12 +39,13 @@ export function summarize(days: Panel.Period, orders: Panel.OrderDetail[], produ
       if (!sales) return []
       return [{ id, name, kind, image, quantity: sales.reduce((sum, item) => sum + item.quantity, 0), sales: sales.reduce((sum, item) => sum + item.quantity * item.unit_price, 0) }]
     }).sort((a, b) => b.sales - a.sales).slice(0, 5),
-    todo: { to_ship: orders.filter(({ status }) => status === 'paid').length, messages: 0, low_stock: low.length },
+    todo: { to_ship: orders.filter(({ status }) => status === 'paid').length, messages: unanswered.length, low_stock: low.length },
     waiting: orders.filter(({ status }) => status === 'paid').sort((a, b) => a.paid_at!.localeCompare(b.paid_at!)).slice(0, WAITING)
       .map(({ code, full_name, city, total, paid_at, items }) => ({
         code, full_name, city, total, paid_at: paid_at!,
-        items: items.map(({ slug, name, quantity }) => ({ name, quantity, image: products.find(product => product.slug === slug)?.image ?? null })),
+        items,
       })),
+    messages: unanswered.slice(0, MESSAGES),
     low_stock: low.sort((a, b) => a.stock - b.stock).slice(0, 6),
     latest_orders: orders.slice(0, 6),
   }

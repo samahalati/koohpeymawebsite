@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Trash2 } from '@lucide/vue'
 import type { PanelCategory, PhotoDraft } from '~/types/panel'
 
 const { category, position } = defineProps<{ category?: PanelCategory, position: number }>()
@@ -35,7 +34,7 @@ const prepare = async (chosen: File) => ({ file: chosen, caption: '' })
 </script>
 
 <template>
-  <PanelCard :title="category ? category.name : 'دستهٔ تازه'">
+  <PanelCard tone="tint" :title="category ? category.name : 'دستهٔ تازه'">
     <form novalidate @submit.prevent="submit()">
       <div class="columns">
         <CoverPicker v-model:url="url" v-model:file="file" label="عکس دایره" :error="refusals.file" round />
@@ -53,7 +52,7 @@ const prepare = async (chosen: File) => ({ file: chosen, caption: '' })
       <div class="row">
         <UiButton type="submit" tone="brand" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : category ? 'ذخیره' : 'ساختن دسته' }}</UiButton>
         <button type="button" @click="close">بستن</button>
-        <button v-if="category" type="button" class="remove" @click="remove"><Trash2 :size="17" />پاک کردن دسته</button>
+        <button v-if="category" type="button" class="remove" @click="remove"><UiIcon name="trash" :size="17" />پاک کردن دسته</button>
       </div>
     </form>
   </PanelCard>

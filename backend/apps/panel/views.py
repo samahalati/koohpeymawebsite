@@ -49,7 +49,7 @@ class DashboardViewSet(PanelViewSet):
 
 
 class OrderViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, PanelViewSet):
-    queryset = Order.objects.prefetch_related("items__product").order_by("-created_at", "-id")
+    queryset = Order.objects.prefetch_related("items__product__images").order_by("-created_at", "-id")
     lookup_field = "code"
     filterset_class = filters.OrderFilter
     steps = {

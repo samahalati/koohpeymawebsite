@@ -21,12 +21,12 @@
   --text: 'Vazirmatn Variable', sans-serif;
 
   --page: min(1300px, 100% - 2 * clamp(16px, 4vw, 56px));
-  --round-l: clamp(28px, 3.6vw, 48px);
-  --round-m: 24px;
-  --round-s: 14px;
-  --round-control: 99px;  /* buttons; the panel sets its own in layouts/panel.vue */
+  --round-l: clamp(20px, 2.2vw, 30px);
+  --round-m: 18px;
+  --round-s: 10px;
+  --round-control: 12px;  /* buttons; the panel sets its own in layouts/panel.vue */
   --gap-section: clamp(64px, 8vw, 112px);
-  --lift: 0 18px 40px -22px rgb(from var(--ink) r g b / 0.28);
+  --lift: 0 18px 40px -22px rgb(from var(--ink) r g b / 0.28); /* only for what floats over the page */
 }
 
 /* Alexandria draws Persian ۴ ۵ ۶ in the Arabic way, so digits come from Vazirmatn */

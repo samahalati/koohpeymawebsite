@@ -118,6 +118,20 @@ def test_create_edit_and_hide_a_product(staff, api, make_product):
     assert twice.status_code == 400 and "slug" in twice.json()["fields"]
 
 
+def test_colours_and_sizes_are_set_with_the_product(staff, api, make_product):
+    product, address = make_product(), "/api/panel/products"
+    options = [
+        {"kind": "color", "label": "آبی", "swatch": "#1c82b3", "in_stock": True},
+        {"kind": "size", "label": "۴۲", "swatch": "", "in_stock": False},
+    ]
+    saved = staff.patch(f"{address}/{product.pk}", {"options": options}, format="json")
+    assert saved.status_code == 200 and saved.data["options"] == options
+    assert api.get(f"/api/products/{product.slug}").data["options"] == options
+    # another field alone leaves them be
+    assert staff.patch(f"{address}/{product.pk}", {"stock": 1}, format="json").data["options"] == options
+    assert staff.patch(f"{address}/{product.pk}", {"options": options * 2}, format="json").status_code == 400
+
+
 def test_photos_are_stored_in_the_wanted_order(staff, make_product, tmp_path, django_capture_on_commit_callbacks):
     url = f"/api/panel/products/{make_product().pk}/images"
 

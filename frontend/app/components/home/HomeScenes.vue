@@ -26,8 +26,7 @@ const scenes = computed(() => PHOTOS.map((photo, i) => ({ ...photo, product: pro
 <style scoped>
 .scenes > ul { --item: min(84vw, 560px); --item-gap: 24px; padding-inline: calc((100vw - min(1300px, 100vw - 2 * clamp(16px, 4vw, 56px))) / 2); }
 .scenes { overflow: hidden; }
-figure { position: relative; height: 330px; border-radius: var(--round-l); overflow: hidden; }
-figure > img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
-figure:hover > img { transform: scale(1.05); }
+figure { position: relative; height: 380px; border-radius: var(--round-l); overflow: hidden; }
+figure > img { width: 100%; height: 100%; object-fit: cover; }
 figcaption { position: absolute; left: 20px; bottom: 20px; width: min(280px, 100% - 40px); }
 </style>

@@ -12,7 +12,7 @@ const blocks = computed(() => article.value.body.split(/\n\s*\n/).map(text => (t
     <PageTitle :title="article.title" :text="article.excerpt"><time :datetime="article.published_at">{{ formatDate(article.published_at) }}</time></PageTitle>
     <img :src="assetUrl(article.cover)" alt="">
     <div class="body"><component :is="tag" v-for="({ tag, text }, i) in blocks" :key="i">{{ text }}</component></div>
-    <UiButton to="/blog" tone="quiet" arrow>همهٔ نوشته‌ها</UiButton>
+    <UiButton to="/blog" tone="quiet">همهٔ نوشته‌ها</UiButton>
   </article>
 </template>
 

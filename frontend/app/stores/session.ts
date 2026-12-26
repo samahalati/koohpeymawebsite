@@ -15,5 +15,7 @@ export const useSessionStore = defineStore('session', () => {
     await $shop.logout()
     user.value = null
   }
-  return { user, isKnown, refresh, login, register, rename, logout }
+  /** Staff work in the panel; everyone else has a page of their own. */
+  const home = computed(() => (!user.value ? '/login' : user.value.is_staff ? '/panel' : '/account'))
+  return { user, home, isKnown, refresh, login, register, rename, logout }
 })

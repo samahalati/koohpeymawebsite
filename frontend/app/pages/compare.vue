@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { X } from '@lucide/vue'
+import type { Product } from '~/types/shop'
 
 const { $shop } = useNuxtApp()
 const compare = useCompareStore(), cart = useCartStore()
@@ -12,8 +12,9 @@ const rows = computed(() => {
   const filled = (row: (typeof cells)[number]) => row.values.filter(Boolean).length
   return cells.sort((a, b) => filled(b) - filled(a))
 })
-async function buy(slug: string) {
-  await cart.add(slug)
+async function buy(product: Product) {
+  if (product.options.length) return void navigateTo(`/product/${product.slug}`)
+  await cart.add(product.slug)
   cart.isOpen = true
 }
 </script>
@@ -27,7 +28,7 @@ async function buy(slug: string) {
           <tr>
             <td />
             <th v-for="product in products" :key="product.slug" scope="col">
-              <button type="button" class="drop" :aria-label="`برداشتن ${product.name} از مقایسه`" @click="compare.toggle(product.slug)"><X :size="18" /></button>
+              <button type="button" class="drop" :aria-label="`برداشتن ${product.name} از مقایسه`" @click="compare.toggle(product.slug)"><UiIcon name="close" :size="18" /></button>
               <span class="picture"><ProductPicture :image="product.images[0]" alt="" /></span>
               <NuxtLink :to="`/product/${product.slug}`">{{ product.kind }} {{ product.name }}</NuxtLink>
             </th>
@@ -37,11 +38,11 @@ async function buy(slug: string) {
           <tr><th scope="row">قیمت</th><td v-for="product in products" :key="product.slug"><UiPrice :price="product.price" :final-price="product.final_price" /></td></tr>
           <tr><th scope="row">امتیاز</th><td v-for="product in products" :key="product.slug"><UiRating :rating="product.rating" /></td></tr>
           <tr v-for="row in rows" :key="row.label"><th scope="row">{{ row.label }}</th><td v-for="(value, i) in row.values" :key="i">{{ value || 'نوشته نشده' }}</td></tr>
-          <tr><th scope="row"><span class="visually-hidden">خرید</span></th><td v-for="product in products" :key="product.slug"><UiButton tone="brand" :disabled="!product.stock" @click="buy(product.slug)">خرید</UiButton></td></tr>
+          <tr><th scope="row"><span class="visually-hidden">خرید</span></th><td v-for="product in products" :key="product.slug"><UiButton tone="brand" :disabled="!product.stock" @click="buy(product)">{{ choiceLabel(product) || 'خرید' }}</UiButton></td></tr>
         </tbody>
       </table>
     </div>
-    <UiNotice v-else-if="!compare.slugs.length" title="چیزی برای مقایسه نیست" text="روی نشان لایه‌ها، کنار قلب هر کالا، بزن تا به این جدول بیاید."><UiButton to="/shop" arrow>انتخاب کالا</UiButton></UiNotice>
+    <UiNotice v-else-if="!compare.slugs.length" title="چیزی برای مقایسه نیست" text="روی نشان مقایسه، کنار قلب هر کالا، بزن تا به این جدول بیاید."><UiButton to="/shop">انتخاب کالا</UiButton></UiNotice>
     <p v-else role="status">{{ status === 'error' ? 'جدول بارگذاری نشد. صفحه را تازه کن.' : 'در حال آوردن کالاها…' }}</p>
   </div>
 </template>
@@ -54,6 +55,6 @@ tbody tr { border-top: 1px solid var(--line); }
 tbody th, thead td { position: sticky; right: 0; min-width: 104px; width: 130px; background: var(--tint); font-weight: 600; }
 thead th { position: relative; font-weight: 700; }
 .picture { display: block; height: 130px; margin-bottom: 10px; }
-.drop { position: absolute; top: 8px; left: 8px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #fff; }
+.drop { position: absolute; top: 8px; left: 8px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); background: #fff; }
 .drop:hover { background: var(--accent); }
 </style>

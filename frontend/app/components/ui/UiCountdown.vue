@@ -19,14 +19,15 @@ onMounted(() => {
 </script>
 
 <template>
-  <ul class="countdown" aria-label="زمان مانده تا پایان پیشنهاد">
+  <!-- a clock reads from left to right in Persian too: the seconds are its last pair on the right -->
+  <ul class="countdown" dir="ltr" aria-label="زمان مانده تا پایان پیشنهاد">
     <li v-for="[label, value] in parts" :key="label"><b>{{ value }}</b>{{ label }}</li>
   </ul>
 </template>
 
 <style scoped>
-.countdown { display: flex; gap: 10px; }
-li { width: 58px; height: 58px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: rgb(from var(--ink) r g b / 0.3); color: #fff; font-size: 13px; line-height: 1.35; }
-b { font: 700 17px/1.2 var(--display); }
-@media (max-width: 480px) { li { width: 52px; height: 52px; } .countdown { gap: 6px; } }
+.countdown { display: inline-flex; padding: 8px 4px; border-radius: var(--round-control); background: var(--ink); color: #fff; }
+li { position: relative; min-width: 56px; padding-inline: 8px; text-align: center; font-size: 12px; line-height: 1.5; color: #c9dcde; }
+b { display: block; font: 700 24px/1.25 var(--display); color: #fff; }
+li + li::before { content: ':'; position: absolute; left: -3px; top: 0; font: 700 22px/1.25 var(--display); color: var(--accent); }
 </style>

@@ -1,129 +1,128 @@
 <script setup lang="ts">
-import type { OrderRow, Period, TopProduct, WaitingOrder } from '~/types/panel'
+import type { Message, Period, TopProduct, WaitingOrder } from '~/types/panel'
 
 definePageMeta({ layout: 'panel', middleware: 'staff' })
 
-const { $panel } = useNuxtApp()
-const PERIODS = [{ value: 7, label: '۷ روز' }, { value: 30, label: '۳۰ روز' }, { value: 90, label: '۹۰ روز' }] as const
+const { $panel } = useNuxtApp(), { attempt, isBusy } = useAttempt()
 const days = ref<Period>(30)
 const { data, error, status, refresh } = useAsyncData('panel-dashboard', () => $panel.dashboard(days.value), { watch: [days] })
 
-const today = Date.now(), LATE = 2 * 864e5
+const today = Date.now(), LATE = 2 * 864e5, FEW = 5
 const isLate = ({ paid_at }: WaitingOrder) => today - Date.parse(paid_at) >= LATE
-const open = computed(() => (data.value
-  ? [
-      { count: data.value.todo.to_ship, thing: 'سفارش', state: 'باید فرستاده شود', to: '/panel/orders?status=paid' },
-      { count: data.value.todo.messages, thing: 'پیام', state: 'جواب می‌خواهد', to: '/panel/messages?state=open' },
-      { count: data.value.todo.low_stock, thing: 'کالا', state: 'رو به اتمام است', to: '/panel/products?state=low' },
-    ].filter(({ count }) => count)
-  : []))
-
-const WAITING = [
-  { name: 'who', label: 'خریدار' }, { name: 'items', label: 'کالاها' }, { name: 'wait', label: 'منتظر مانده' }, { name: 'total', label: 'مبلغ (تومان)', figure: true },
-]
-const LATEST = [
-  { name: 'who', label: 'خریدار' }, { name: 'when', label: 'زمان' }, { name: 'status', label: 'وضعیت' }, { name: 'total', label: 'مبلغ (تومان)', figure: true },
-]
-const TOP = [{ name: 'product', label: 'کالا' }, { name: 'quantity', label: 'تعداد', figure: true }, { name: 'sales', label: 'فروش (تومان)', figure: true }]
-const orderPage = ({ code }: OrderRow | WaitingOrder) => `/panel/orders/${code}`
 const productPage = ({ id }: Pick<TopProduct, 'id'>) => `/panel/products/${id}`
-const describe = ({ items }: WaitingOrder) => items.map(({ name, quantity }) => (quantity > 1 ? `${formatNumber(quantity)} × ${name}` : name)).join('، ')
+
+async function answer({ id }: Message) {
+  if (await attempt(() => $panel.markAnswered(id, true), 'جواب‌داده شد')) await Promise.all([refresh(), refreshNuxtData('panel-todo')])
+}
 </script>
 
 <template>
   <div>
-    <header class="today">
-      <h1>{{ formatWeekday(today) }} {{ formatShortDate(today) }}</h1>
-      <p v-if="open.length"><template v-for="(each, i) in open" :key="each.thing"><template v-if="i">{{ i === open.length - 1 ? ' و ' : '، ' }}</template><NuxtLink :to="each.to">{{ formatNumber(each.count) }} {{ each.thing }}</NuxtLink> {{ each.state }}</template>.</p>
-      <p v-else-if="data">کار عقب‌مانده‌ای نداری.</p>
-    </header>
+    <h1>{{ formatWeekday(today) }} {{ formatShortDate(today) }}</h1>
     <UiNotice v-if="error" title="آمار باز نشد" :text="error.message"><UiButton @click="refresh()">دوباره</UiButton></UiNotice>
     <p v-else-if="!data" role="status">در حال آوردن…</p>
     <div v-else class="desk" :class="{ busy: status === 'pending' }">
-      <PanelCard class="wide waiting" title="باید فرستاده شود">
-        <template #tools><NuxtLink v-if="data.todo.to_ship > data.waiting.length" to="/panel/orders?status=paid" class="more">هر {{ formatNumber(data.todo.to_ship) }} سفارش</NuxtLink></template>
-        <PanelRows v-if="data.waiting.length" :columns="WAITING" :rows="data.waiting" :row-key="row => row.code" caption="سفارش‌های پرداخت‌شده‌ای که هنوز فرستاده نشده‌اند، قدیمی‌ترین اول" :to="orderPage">
-          <template #who="{ row }"><NuxtLink :to="orderPage(row)"><b>{{ row.full_name }}</b></NuxtLink> <span class="quiet">{{ row.city }}</span></template>
-          <template #items="{ row }"><span class="goods"><ProductThumb v-for="item in row.items.slice(0, 3)" :key="item.name" :image="item.image" /><span class="names">{{ describe(row) }}</span></span></template>
-          <template #wait="{ row }"><span :class="{ late: isLate(row) }">{{ formatWait(row.paid_at) }}</span></template>
-          <template #total="{ row }">{{ formatNumber(row.total) }}</template>
-        </PanelRows>
-        <p v-else class="quiet">همهٔ سفارش‌های پرداخت‌شده فرستاده شده‌اند.</p>
+      <SalesBlock v-model="days" class="sales" :data="data" />
+
+      <PanelCard tone="accent" class="waiting" :title="data.todo.to_ship ? `${formatNumber(data.todo.to_ship)} بسته باید فرستاده شود` : 'بسته‌ای نمانده'">
+        <template #tools><NuxtLink v-if="data.todo.to_ship > data.waiting.length" to="/panel/orders?status=paid">همه</NuxtLink></template>
+        <div v-if="data.waiting.length" class="parcels"><ParcelTile v-for="order in data.waiting" :key="order.code" :order="order" :when="formatWait(order.paid_at)" :is-late="isLate(order)" /></div>
+        <p v-else>همهٔ سفارش‌های پرداخت‌شده فرستاده شده‌اند.</p>
       </PanelCard>
 
-      <PanelCard class="narrow" title="رو به اتمام">
-        <template #tools><NuxtLink v-if="data.todo.low_stock > data.low_stock.length" to="/panel/products?state=low" class="more">هر {{ formatNumber(data.todo.low_stock) }} کالا</NuxtLink></template>
-        <ul v-if="data.low_stock.length" class="low">
-          <li v-for="product in data.low_stock" :key="product.id">
-            <NuxtLink :to="productPage(product)"><ProductThumb :image="product.image" /><span class="names">{{ product.kind }} {{ product.name }}</span><b :class="{ out: !product.stock }">{{ product.stock ? `${formatNumber(product.stock)} عدد` : 'تمام شد' }}</b></NuxtLink>
+      <PanelCard class="top" :title="`پرفروش‌های ${formatNumber(data.days)} روز`">
+        <ol v-if="data.top_products.length">
+          <li v-for="product in data.top_products" :key="product.id">
+            <NuxtLink :to="productPage(product)">
+              <img v-if="product.image" :src="assetUrl(product.image)" alt="">
+              <b>{{ product.name }}</b><span>{{ formatNumber(product.quantity) }} عدد، {{ formatShort(product.sales) }} تومان</span>
+            </NuxtLink>
           </li>
-        </ul>
-        <p v-else class="quiet">از هر کالا بیشتر از پنج عدد داری.</p>
+        </ol>
+        <p v-else>در این بازه فروشی نبوده است.</p>
       </PanelCard>
 
-      <div class="period">
-        <h2>فروش</h2>
-        <PanelSegments v-model="days" :options="PERIODS" label="بازهٔ زمانی" />
+      <div class="aside">
+        <PanelCard tone="tint" class="low" title="رو به اتمام">
+          <template #tools><NuxtLink v-if="data.todo.low_stock > data.low_stock.length" to="/panel/products?state=low">هر {{ formatNumber(data.todo.low_stock) }} کالا</NuxtLink></template>
+          <ul v-if="data.low_stock.length">
+            <li v-for="product in data.low_stock" :key="product.id">
+              <NuxtLink :to="productPage(product)" :title="`${product.kind} ${product.name}`">
+                <ProductThumb :image="product.image" :size="92" />
+                <span class="marks" aria-hidden="true"><i v-for="n in FEW" :key="n" :class="{ left: n <= product.stock }" /></span>
+                <b>{{ product.name }}</b><span>{{ product.stock ? `${formatNumber(product.stock)} عدد` : 'تمام شد' }}</span>
+              </NuxtLink>
+            </li>
+          </ul>
+          <p v-else>از هر کالا بیشتر از پنج عدد داری.</p>
+        </PanelCard>
+
+        <PanelCard tone="brand" class="messages" :title="data.todo.messages ? 'جواب می‌خواهند' : 'پیام‌ها'">
+          <template #tools><NuxtLink to="/panel/messages">همه</NuxtLink></template>
+          <article v-for="message in data.messages" :key="message.id">
+            <p>{{ message.message }}</p>
+            <footer><b>{{ message.name }}</b><a :href="`tel:${message.phone}`"><UiIcon name="phone" :size="18" /><bdi>{{ formatDigits(message.phone) }}</bdi></a><button type="button" :disabled="isBusy" @click="answer(message)">جواب دادم</button></footer>
+          </article>
+          <p v-if="!data.messages.length">پیام بی‌جوابی نداری.</p>
+        </PanelCard>
       </div>
-      <section class="wide" aria-label="نمودار فروش"><SalesChart :series="data.series" /></section>
-      <section class="narrow" aria-label="عددهای دوره"><PeriodFigures :data="data" /></section>
 
-      <PanelCard class="wide" title="آخرین سفارش‌ها">
-        <template #tools><NuxtLink to="/panel/orders" class="more">همهٔ سفارش‌ها</NuxtLink></template>
-        <PanelRows v-if="data.latest_orders.length" :columns="LATEST" :rows="data.latest_orders" :row-key="row => row.code" caption="آخرین سفارش‌ها" :to="orderPage">
-          <template #who="{ row }"><NuxtLink :to="orderPage(row)">{{ row.full_name }}</NuxtLink> <span class="quiet">{{ row.city }}</span></template>
-          <template #when="{ row }"><time :datetime="row.created_at">{{ formatMoment(row.created_at) }}</time></template>
-          <template #status="{ row }"><OrderStatusBadge :status="row.status" :label="row.status_label" /></template>
-          <template #total="{ row }">{{ formatNumber(row.total) }}</template>
-        </PanelRows>
-        <p v-else class="quiet">هنوز سفارشی ثبت نشده است.</p>
-      </PanelCard>
-
-      <PanelCard class="narrow top" :title="`پرفروش‌های ${formatNumber(data.days)} روز`">
-        <PanelRows v-if="data.top_products.length" :columns="TOP" :rows="data.top_products" :row-key="row => row.id" caption="پرفروش‌ترین کالاها" :to="productPage">
-          <template #product="{ row }"><NuxtLink :to="productPage(row)" class="goods" :title="`${row.kind} ${row.name}`"><ProductThumb :image="row.image" /><span class="names">{{ row.name }} <span class="quiet">{{ row.kind }}</span></span></NuxtLink></template>
-          <template #quantity="{ row }">{{ formatNumber(row.quantity) }}</template>
-          <template #sales="{ row }">{{ formatNumber(row.sales) }}</template>
-        </PanelRows>
-        <p v-else class="quiet">در این بازه فروشی نبوده است.</p>
-      </PanelCard>
+      <section class="latest">
+        <header><h2>آخرین سفارش‌ها</h2><NuxtLink to="/panel/orders">همه</NuxtLink></header>
+        <div v-if="data.latest_orders.length" class="parcels"><ParcelTile v-for="order in data.latest_orders" :key="order.code" :order="order" :when="formatMoment(order.created_at)" /></div>
+        <p v-else>هنوز سفارشی ثبت نشده است.</p>
+      </section>
     </div>
   </div>
 </template>
 
 <style scoped>
-.today { margin-bottom: 34px; }
-h1 { font-size: 28px; }
-.today p { font-size: 17px; color: var(--muted); }
-.today a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.today a:hover, .more:hover { color: var(--brand); }
-.desk { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 44px clamp(28px, 4vw, 56px); align-items: start; transition: opacity 0.2s; }
+h1 { margin-bottom: 18px; font-size: 28px; }
+.desk { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
 .busy { opacity: 0.55; }
-.wide { grid-column: span 8; min-width: 0; }
-.narrow { grid-column: span 4; min-width: 0; }
-.more { color: var(--brand); font-weight: 600; white-space: nowrap; }
-.period { grid-column: 1 / -1; display: flex; align-items: center; gap: 28px; margin-bottom: -28px; }
-.quiet { color: var(--muted); }
-.goods, .low a { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.names { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.waiting .names { max-width: 25em; }
-.top .names { max-width: 9.5em; }
-.late { color: var(--accent-ink); font-weight: 700; }
-.low { border-top: 1px solid var(--ink); }
-.low li { border-bottom: 1px solid var(--line); }
-.low a { min-height: 46px; gap: 10px; }
-.low a:hover { background: var(--surface); }
-.low b { margin-inline-start: auto; white-space: nowrap; }
-.low .out { color: var(--danger); }
+.sales { grid-column: span 7; }
+.waiting { grid-column: span 5; --parcel: #fff; }
+.parcels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 10px; }
+.aside { grid-column: span 5; display: grid; gap: 14px; align-content: stretch; }
+.low ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 16px 12px; }
+.low a { display: grid; justify-items: center; text-align: center; font-size: 14px; }
+.low a :deep(img) { width: 100% !important; }
+.low b, .top b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.low a:hover b, .top a:hover b { text-decoration: underline; text-underline-offset: 5px; }
+.marks { display: flex; gap: 4px; width: 100%; margin-block: 8px 4px; }
+.marks i { flex: 1; height: 7px; background: #fff; }
+.marks .left { background: var(--accent-deep); }
+.top { grid-column: span 7; }
+/* the best seller is the largest picture */
+ol { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: minmax(214px, 1fr); gap: 10px; flex: 1; }
+.top, .waiting { display: flex; flex-direction: column; }
+.waiting .parcels { flex: 1; }
+ol li:first-child { grid-row: span 2; }
+ol a { display: flex; flex-direction: column; height: 100%; padding: 12px; border-radius: 14px; background: #fff; font-size: 13px; }
+ol img { flex: 1; min-height: 0; width: 100%; margin-bottom: 8px; object-fit: contain; }
+ol b { font-size: 14px; }
+ol li:first-child b { font-size: 20px; }
+ol span { color: var(--muted); }
+.messages article { padding: 14px 16px; border-radius: 14px; background: var(--brand-deep); }
+.messages article + article { margin-top: 10px; }
+.messages article p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; font-size: 15px; }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 8px; font-size: 14px; }
+footer b { flex-basis: 100%; }
+footer a, footer button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; }
+footer button { text-decoration: underline; text-underline-offset: 6px; }
+.latest { grid-column: 1 / -1; margin-top: 22px; }
+.latest header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.latest header a { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 @media (max-width: 1120px) {
-  .desk { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .wide, .narrow { grid-column: 1 / -1; }
-  .period { margin-bottom: -20px; }
+  .sales, .waiting, .top, .aside { grid-column: 1 / -1; }
+  .aside { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
-  .today { margin-bottom: 26px; }
+  .aside { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: 24px; }
-  .waiting .goods { max-width: calc(100vw - 32px); }
-  .top .names { max-width: none; }
+  .waiting .parcels { grid-template-columns: 1fr 1fr; }
+  ol { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; }
+  ol li:first-child { grid-row: auto; grid-column: 1 / -1; }
 }
+@media (max-width: 420px) { .waiting .parcels { grid-template-columns: minmax(0, 1fr); } }
 </style>
