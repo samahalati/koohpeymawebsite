@@ -1,25 +1,21 @@
 <script setup lang="ts">
 const { data, error, refresh } = useHomeData()
 const shelves = computed(() => data.value?.shelves)
-const find = (slug: string) => Object.values(shelves.value ?? {}).flat().find(product => product.slug === slug)
+const shoe = computed(() => shelves.value?.models.find(({ slug, model_url }) => slug === 'shoe' && model_url))
 </script>
 
 <template>
   <div>
     <HomeCategoryRail :models="shelves?.models ?? []" :sale="shelves?.sale ?? []" />
     <template v-if="data && shelves">
-      <HomeHero :products="shelves.newest" />
-      <HomeJourney />
-      <HomeShelf id="shop" title="پرفروش‌ها" :products="shelves.popular" more="/shop?ordering=-popular" />
+      <HomeHero />
+      <HomeShelf title="پرفروش‌ها" :products="shelves.popular" more="/shop?ordering=-popular" />
+      <HomeJourney :products="shelves.path" />
       <HomeCategories />
       <HomeOffer :products="shelves.weekly" />
-      <HomeShoeBanner v-if="find('shoe')" :product="find('shoe')!" />
-      <HomeCompare :products="['pack', 'haul', 'day'].flatMap(slug => find(slug) ?? [])" />
-      <HomeShelf title="تخفیف‌دارها" :products="shelves.sale" more="/shop?on_sale=true" />
-      <HomeScenes :products="[find('tent'), find('sleep'), find('pack')]" />
+      <HomeCompare :products="data.packs" />
+      <HomeShoeBanner v-if="shoe" :product="shoe" />
       <HomeAbout />
-      <HomeShelf title="برای کوه زمستانی" :products="shelves.winter" more="/shop" />
-      <HomeCampBanner />
       <HomeBlog :articles="data.articles" />
     </template>
     <div v-else-if="error" class="page failed" role="alert">

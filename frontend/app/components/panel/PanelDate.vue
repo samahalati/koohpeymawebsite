@@ -34,7 +34,7 @@ const picked = (event: Event) => Number((event.target as HTMLSelectElement).valu
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 legend { padding: 0; margin-bottom: 6px; font-weight: 600; font-size: 15px; }
 div { display: flex; flex-wrap: wrap; gap: 8px; }
-select, input { min-height: var(--control); border: 1.5px solid var(--line); border-radius: var(--round-s); }
+select, input { min-height: var(--control); border: 1px solid var(--edge-field); border-radius: var(--round-s); }
 input { padding: 8px 14px; background: #fff; }
 p { font-size: 14px; color: var(--danger); }
 </style>

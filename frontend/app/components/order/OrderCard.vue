@@ -34,7 +34,7 @@ li a { line-height: 1.6; font-weight: 600; }
 li a:hover { color: var(--brand); }
 li small { display: block; font-weight: 400; }
 li b { font-size: 14px; }
-.parcel { padding: 10px 14px; border-radius: 10px; background: #fff; font-size: 15px; }
+.parcel { padding: 10px 14px; border-radius: var(--round-s); background: #fff; font-size: 15px; }
 .parcel bdi { font-weight: 700; }
 footer { align-items: baseline; }
 footer b { font-size: 19px; white-space: nowrap; }

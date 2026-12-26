@@ -40,8 +40,8 @@ const stockOf = ({ stock }: ProductRow) => (stock ? `${formatNumber(stock)} در
       </article>
     </PanelTiles>
     <template v-if="data && !data.count">
-      <UiNotice v-if="query.search || query.state || query.category" title="کالایی با این مشخصات نیست"><UiButton to="/panel/products">دیدن همهٔ کالاها</UiButton></UiNotice>
-      <UiNotice v-else title="هنوز کالایی نداری"><UiButton to="/panel/products/new">افزودن اولین کالا</UiButton></UiNotice>
+      <UiNotice v-if="query.search || query.state || query.category" icon="binoculars" title="کالایی با این مشخصات نیست"><UiButton to="/panel/products">دیدن همهٔ کالاها</UiButton></UiNotice>
+      <UiNotice v-else icon="packs" title="هنوز کالایی نداری"><UiButton to="/panel/products/new">افزودن اولین کالا</UiButton></UiNotice>
     </template>
   </div>
 </template>
@@ -49,13 +49,13 @@ const stockOf = ({ stock }: ProductRow) => (stock ? `${formatNumber(stock)} در
 <style scoped>
 .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
 .filters .search { margin-inline-start: auto; }
-select { min-height: 44px; border: 0; border-radius: var(--round-control); background-color: var(--surface); font-size: 15px; }
+select { min-height: 44px; border: 1px solid var(--edge-field); border-radius: var(--round-control); font-size: 15px; }
 article { position: relative; min-width: 0; padding: 10px 10px 14px; border-radius: var(--round-m); background: var(--surface); }
 article:hover { outline: 2px solid var(--ink); }
-.stand { position: relative; height: 172px; padding: 16px; border-radius: 12px; background: #fff; }
+.stand { position: relative; height: 172px; padding: 16px; border-radius: var(--round-s); background: #fff; }
 .stand img { width: 100%; height: 100%; object-fit: contain; }
 .hidden .stand img { opacity: 0.35; }
-.discount { position: absolute; top: 0; right: 12px; padding: 4px 8px 6px; background: var(--accent); font-weight: 700; font-size: 13px; }
+.discount { position: absolute; top: 10px; right: 10px; padding: 0 7px; border-radius: 4px; background: var(--accent); font-weight: 700; font-size: 13px; line-height: 24px; }
 .turns { position: absolute; top: 10px; left: 10px; }
 .off { position: absolute; inset: auto 10px 10px auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
 h2, p, .price, footer { padding-inline: 6px; }

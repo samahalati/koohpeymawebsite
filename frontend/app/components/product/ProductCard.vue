@@ -30,7 +30,7 @@ const choose = computed(() => choiceLabel(product))
 .card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: var(--card-pad, 0px); border-radius: var(--round-m); background: #fff; }
 .stand { position: relative; height: 236px; margin-bottom: 14px; padding: 30px 22px 22px; border-radius: var(--round-m); background: var(--surface); transition: background 0.15s; }
 .card:hover .stand { background: var(--tint); }
-.discount { position: absolute; top: 0; right: 16px; padding: 7px 9px 9px; background: var(--accent); font-weight: 800; font-size: 15px; line-height: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 5px), 0 100%); padding-bottom: 13px; }
+.discount { position: absolute; top: 12px; right: 12px; padding: 0 8px; border-radius: 4px; background: var(--accent); font-weight: 700; font-size: 14px; line-height: 26px; }
 .marks { position: absolute; top: 6px; left: 6px; }
 h3 { font: 700 17px/1.6 var(--text); }
 h3 span { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }

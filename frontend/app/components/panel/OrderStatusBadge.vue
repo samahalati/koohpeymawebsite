@@ -9,7 +9,7 @@ defineProps<{ status: OrderStatus, label: string }>()
 </template>
 
 <style scoped>
-.status { padding: 3px 10px; border-radius: 7px; background: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--ink); }
+.status { padding: 2px 8px; border-radius: 4px; background: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--ink); }
 .paid { background: var(--accent); }
 .shipped { background: var(--brand); color: #fff; }
 .delivered { background: var(--tint); }

@@ -31,10 +31,11 @@ async function remove() {
 
 <template>
   <div>
-    <PanelHeading :title="id ? 'ویرایش نوشته' : 'نوشتهٔ تازه'" :back="{ to: '/panel/articles', label: 'وبلاگ' }">
+    <PanelHeading :title="id ? 'ویرایش نوشته' : 'نوشتهٔ تازه'" :back="{ to: '/panel/articles', label: 'وبلاگ' }" pinned>
       <UiButton v-if="isPublic" :to="`/blog/${stored!.slug}`" tone="quiet"><UiIcon name="shop" :size="18" />دیدن در وبلاگ</UiButton>
+      <UiButton type="submit" form="article" tone="brand" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : id ? 'ذخیره' : 'ساختن نوشته' }}</UiButton>
     </PanelHeading>
-    <form novalidate @submit.prevent="submit()">
+    <form id="article" novalidate @submit.prevent="submit()">
       <PanelCard class="texts">
         <UiField v-model="fields.title" label="عنوان" maxlength="140" :error="refusals.title" />
         <UiField v-model="fields.excerpt" label="خلاصه" maxlength="240" hint="زیر عنوان و روی کارت نوشته می‌آید." :error="refusals.excerpt" />
@@ -45,7 +46,6 @@ async function remove() {
         <PanelCard class="texts">
           <UiField v-model="fields.slug" label="نشانی صفحه" dir="ltr" maxlength="50" hint="حروف انگلیسی، عدد و خط تیره" :error="refusals.slug" />
           <PanelDate v-model="fields.published_at" label="زمان انتشار" :error="refusals.published_at" />
-          <UiButton type="submit" tone="brand" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : id ? 'ذخیره' : 'ساختن نوشته' }}</UiButton>
           <p v-if="message && !Object.keys(refusals).length" class="error" role="alert">{{ message }}</p>
         </PanelCard>
         <button v-if="id" type="button" class="remove" @click="remove"><UiIcon name="trash" :size="17" />پاک کردن نوشته</button>

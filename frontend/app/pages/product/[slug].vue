@@ -40,7 +40,7 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
         <h1>{{ product.kind }} {{ product.name }}</h1>
         <p class="summary">{{ product.summary }}</p>
         <a v-if="product.review_count" href="#reviews" class="rating" @click.prevent="showReviews"><UiRating :rating="product.rating" />{{ formatNumber(product.review_count) }} نظر</a>
-        <div class="price">
+        <div class="cost">
           <UiPrice :price="product.price" :final-price="product.final_price" />
           <span v-if="product.discount_percent" class="discount">٪{{ formatCount(product.discount_percent) }} تخفیف</span>
         </div>
@@ -73,7 +73,7 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
     </div>
     <ProductReviews id="reviews" :slug="product.slug" @added="refresh()" />
     <section v-if="related.length" class="section">
-      <h2>این‌ها را هم ببین</h2>
+      <h2>کالاهای دیگر</h2>
       <UiCarousel :items="related" label="کالاهای دیگر"><template #default="{ item }"><ProductCard :product="item" /></template></UiCarousel>
     </section>
   </div>
@@ -86,14 +86,14 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
 .top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
 .info { display: grid; gap: 16px; justify-items: start; }
 h1 { font-size: clamp(25px, 2.7vw, 37px); }
-h2 { font-size: 22px; margin-bottom: 14px; }
+h2 { font-size: clamp(22px, 2vw, 28px); margin-bottom: 14px; }
 .summary, .details p { color: var(--muted); max-width: 64ch; }
 .rating { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; }
-.price { display: flex; align-items: center; gap: 18px; }
-.price :deep(b) { font-size: 27px; }
-.price :deep(s) { font-size: 16px; }
-.discount { padding: 4px 12px; border-radius: 8px; background: var(--accent); font-weight: 700; font-size: 15px; }
-.offer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 18px 10px 10px; border-radius: var(--round-m); background: var(--accent); font-weight: 700; }
+.cost { display: flex; align-items: center; gap: 18px; }
+.cost :deep(b) { font-size: 27px; }
+.cost :deep(s) { font-size: 16px; }
+.discount { padding: 4px 12px; border-radius: 4px; background: var(--accent); font-weight: 700; font-size: 15px; }
+.offer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-weight: 700; }
 .buy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .few { color: var(--accent-ink); font-weight: 600; }
 .gone { padding: 14px 20px; border-radius: var(--round-s); background: var(--surface); }
@@ -104,9 +104,8 @@ h2 { font-size: 22px; margin-bottom: 14px; }
 .marks a:hover { background: var(--brand); }
 .shipping { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); }
 .details { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); margin-top: 64px; }
-dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-dl div { padding: 14px 18px; border-radius: var(--round-m); background: var(--surface); }
-dt { font-size: 14px; color: var(--muted); }
-dd { font-weight: 700; }
+dl div { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; padding-block: 11px; border-top: 1px solid var(--line); }
+dt { color: var(--muted); }
+dd { font-weight: 600; }
 @media (max-width: 860px) { .top, .details { grid-template-columns: minmax(0, 1fr); } }
 </style>

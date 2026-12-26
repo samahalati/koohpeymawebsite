@@ -67,11 +67,11 @@ async function leave() {
         </section>
 
         <section v-if="gear.length" class="block gear">
-          <h2>وسایل تو</h2>
+          <h2>چیزهایی که خریده‌ای</h2>
           <ul>
             <li v-for="item in gear" :key="item.slug">
               <NuxtLink :to="`/product/${item.slug}`"><img v-if="item.image" :src="assetUrl(item.image)" alt="" loading="lazy"><b>{{ item.name }}</b></NuxtLink>
-              <span>از {{ formatDate(item.created_at) }}</span>
+              <span>خرید {{ formatDate(item.created_at) }}</span>
               <NuxtLink :to="{ path: `/product/${item.slug}`, hash: '#reviews' }" class="review">نظر بده</NuxtLink>
             </li>
           </ul>
@@ -108,24 +108,24 @@ h2 { font-size: 22px; }
 .inside { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 36px; margin-top: 24px; }
 .inside ul { display: flex; flex-wrap: wrap; gap: 14px 24px; }
 .inside li { display: flex; align-items: center; gap: 12px; max-width: 230px; line-height: 1.6; }
-small { display: block; color: #c9dcde; font-size: 14px; }
+small { display: block; color: var(--on-ink-2); font-size: 14px; }
 dl { display: grid; gap: 2px; }
 dl div { display: flex; gap: 10px; }
-dt { color: #9fb9bd; }
+dt { color: var(--on-ink-2); }
 dd { font-weight: 700; }
 .now > .button { margin-top: 20px; }
 .empty { display: grid; justify-items: start; align-content: center; gap: 8px; }
-.wishes { grid-column: span 4; background: var(--accent); }
+.wishes { grid-column: span 4; background: var(--surface); }
 header { display: flex; align-items: baseline; justify-content: space-between; }
 header a { font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 6px; }
 .wishes ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .wishes li a { display: grid; font-size: 14px; }
 .wishes :deep(img) { width: 100% !important; height: 130px !important; padding: 12px; margin-bottom: 8px; }
 .wishes b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.gear { grid-column: 1 / -1; background: var(--tint); }
+.gear { grid-column: 1 / -1; background: var(--surface); }
 .gear ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
 .gear li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; font-size: 14px; }
-.gear img { width: 100%; height: 130px; margin-bottom: 10px; padding: 12px; border-radius: 14px; background: #fff; object-fit: contain; }
+.gear img { width: 100%; height: 130px; margin-bottom: 10px; padding: 12px; border-radius: var(--round-s); background: #fff; object-fit: contain; }
 .gear b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gear span { color: var(--muted); }
 .review { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }

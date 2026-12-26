@@ -22,7 +22,7 @@ function enterAs(account: keyof typeof DEMO_ACCOUNTS) {
   <div class="page narrow">
     <PageTitle :title="isNew ? 'ثبت‌نام' : 'ورود'" />
     <div v-if="demo" class="demo-doors">
-      <button type="button" @click="enterAs('customer')"><UiIcon name="user" :size="30" /><b>مشتری</b>سفارش‌ها و وسایل خودش</button>
+      <button type="button" @click="enterAs('customer')"><UiIcon name="user" :size="30" /><b>مشتری</b>سفارش‌ها و خریدهایش</button>
       <button type="button" class="staff" @click="enterAs('staff')"><UiIcon name="shop" :size="30" /><b>مدیر فروشگاه</b>پنل مدیریت</button>
     </div>
     <div class="switch" role="group" aria-label="ورود یا ثبت‌نام">

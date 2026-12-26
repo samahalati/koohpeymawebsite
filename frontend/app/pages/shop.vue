@@ -37,7 +37,7 @@ async function goTo(page: number) {
           <h2>دسته</h2>
           <button type="button" :aria-pressed="!query.category" @click="change({ category: undefined })">همه</button>
           <button v-for="each in categories" :key="each.slug" type="button" :aria-pressed="each.slug === query.category" @click="change({ category: each.slug })">
-            {{ each.name }}<small>{{ formatNumber(each.product_count) }}</small>
+            <span><UiIcon :name="gearIcon(each.slug)" :size="22" />{{ each.name }}</span><small>{{ formatNumber(each.product_count) }}</small>
           </button>
         </section>
         <section>
@@ -65,8 +65,8 @@ async function goTo(page: number) {
           <li v-if="applied.length > 1"><NuxtLink to="/shop">پاک کردن همه</NuxtLink></li>
         </ul>
 
-        <UiNotice v-if="error" title="محصولات بارگذاری نشد" text="اتصال را بررسی کن و دوباره امتحان کن."><UiButton @click="refresh()">دوباره</UiButton></UiNotice>
-        <UiNotice v-else-if="data && !data.count" title="با این فیلترها چیزی پیدا نشد" text="یکی از فیلترها را بردار یا واژهٔ دیگری جستجو کن."><UiButton to="/shop">دیدن همهٔ کالاها</UiButton></UiNotice>
+        <UiNotice v-if="error" icon="warning" title="محصولات بارگذاری نشد" text="اتصال را بررسی کن و دوباره امتحان کن."><UiButton @click="refresh()">دوباره</UiButton></UiNotice>
+        <UiNotice v-else-if="data && !data.count" icon="binoculars" title="با این فیلترها چیزی پیدا نشد" text="یکی از فیلترها را بردار یا واژهٔ دیگری جستجو کن."><UiButton to="/shop">دیدن همهٔ کالاها</UiButton></UiNotice>
         <ProductGrid v-else-if="data" :products="data.results" :class="{ busy: status === 'pending' }" />
 
         <nav v-if="data && data.pages > 1" class="pages" aria-label="صفحه‌های نتیجه">
@@ -78,18 +78,19 @@ async function goTo(page: number) {
 </template>
 
 <style scoped>
-.layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 34px; align-items: start; }
-aside { display: grid; gap: 22px; padding: 22px 16px; border-radius: var(--round-l); background: var(--surface); }
+.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 44px; align-items: start; }
+aside { display: grid; gap: 26px; }
 aside section { display: grid; gap: 2px; }
-h2 { font: 700 16px/1.6 var(--text); padding-inline: 12px; }
-aside button { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding-inline: 12px; border-radius: 12px; text-align: start; font-size: 15px; }
-aside button:hover { background: var(--tint); }
-aside [aria-pressed='true'] { background: var(--brand); color: #fff; font-weight: 600; }
+h2 { margin-bottom: 4px; font: 700 16px/1.6 var(--text); }
+aside button { display: flex; align-items: center; justify-content: space-between; min-height: 42px; text-align: start; font-size: 15px; color: var(--muted); }
+aside button span { display: inline-flex; align-items: center; gap: 10px; }
+aside button:hover { color: var(--brand); }
+aside [aria-pressed='true'] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 8px; }
 small { font-size: 13px; opacity: 0.8; }
 .bar { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .bar p { color: var(--muted); }
 .bar label { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; font-size: 15px; }
-select { min-height: 46px; border: 1.5px solid var(--line); border-radius: var(--round-control); font-size: 16px; }
+select { min-height: 46px; border: 1px solid var(--edge-field); border-radius: var(--round-control); font-size: 16px; }
 .toggle { display: none; align-items: center; gap: 8px; min-height: 46px; padding-inline: 18px; border-radius: var(--round-control); background: var(--tint); font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 16px 12px; border-radius: var(--round-control); background: var(--tint); font-size: 14px; }
@@ -106,5 +107,5 @@ select { min-height: 46px; border: 1.5px solid var(--line); border-radius: var(-
   aside.open { display: grid; }
   .toggle { display: inline-flex; }
 }
-@media (max-width: 480px) { .bar p { display: none; } }
+@media (max-width: 480px) { .bar p { display: none; } .bar { flex-wrap: wrap; gap: 10px; } }
 </style>

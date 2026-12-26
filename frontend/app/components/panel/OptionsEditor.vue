@@ -40,12 +40,12 @@ const typed = (event: Event) => (event.target as HTMLInputElement).value
 </template>
 
 <style scoped>
-.options { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 26px; }
 h3 { margin-bottom: 8px; font: 600 15px/1.6 var(--text); }
-ul { display: grid; gap: 8px; }
+ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 li { display: flex; gap: 6px; }
-input { min-width: 0; height: 44px; border: 1.5px solid var(--line); border-radius: var(--round-s); background: #fff; }
-.label { flex: 1; padding: 6px 12px; }
+input { min-width: 0; height: 44px; border: 1px solid var(--edge-field); border-radius: var(--round-s); background: #fff; }
+.label { flex: 1 1 0; width: 0; padding: 6px 12px; }
 input[type='color'] { flex: none; width: 48px; padding: 4px; cursor: pointer; }
 li button { flex: none; min-width: 44px; height: 44px; padding-inline: 12px; border-radius: var(--round-control); background: var(--tint); font-size: 14px; }
 li [aria-pressed='false'] { background: var(--danger-tint); color: var(--danger); }

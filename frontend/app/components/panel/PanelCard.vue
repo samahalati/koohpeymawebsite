@@ -1,10 +1,10 @@
 <script setup lang="ts">
 /** A block of one flat colour. The colour tells the blocks of a page apart, so they need no lines or shadows. */
-const { tone = 'surface' } = defineProps<{ title?: string, hint?: string, tone?: 'surface' | 'tint' | 'accent' | 'brand' | 'ink' }>()
+const { tone = 'surface' } = defineProps<{ title?: string, hint?: string, tone?: 'surface' | 'tint' | 'accent' | 'ink' }>()
 </script>
 
 <template>
-  <section class="card" :class="[tone, { 'on-dark': tone === 'ink' || tone === 'brand' }]">
+  <section class="card" :class="[tone, { 'on-dark': tone === 'ink' }]">
     <header v-if="title">
       <div><h2>{{ title }}</h2><p v-if="hint">{{ hint }}</p></div>
       <slot name="tools" />
@@ -18,7 +18,6 @@ const { tone = 'surface' } = defineProps<{ title?: string, hint?: string, tone?:
 .surface { background: var(--surface); }
 .tint { background: var(--tint); }
 .accent { background: var(--accent); }
-.brand { background: var(--brand); color: #fff; }
 .ink { background: var(--ink); color: #fff; }
 header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 header :deep(a) { font-weight: 700; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }

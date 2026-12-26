@@ -102,9 +102,9 @@ const print = () => window.print()
 .next :deep(input) { color: var(--ink); }
 form.next button { margin-top: 32px; }
 .next button:hover:enabled { background: #fff; }
-.note { margin-top: 22px; color: #dbe8e9; }
+.note { margin-top: 22px; color: var(--on-ink); }
 .items { display: grid; gap: 10px; }
-.items li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 7em; align-items: center; gap: 16px; padding: 10px 18px 10px 10px; padding-inline: 10px 18px; border-radius: 14px; background: #fff; }
+.items li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 7em; align-items: center; gap: 16px; padding: 10px 18px 10px 10px; padding-inline: 10px 18px; border-radius: var(--round-s); background: #fff; }
 .items small { display: block; font-size: 14px; font-weight: 700; color: var(--accent-ink); }
 .items :deep(img) { background: var(--surface); }
 .items li > b, dd { text-align: end; }

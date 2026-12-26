@@ -24,8 +24,8 @@ const isWaiting = (iso: string) => Date.parse(iso) > Date.now()
 
 <style scoped>
 ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 14px; }
-a { display: flex; flex-direction: column; height: 100%; border-radius: var(--round-m); overflow: hidden; background: var(--surface); }
-a:hover { outline: 2px solid var(--ink); }
+li a { display: flex; flex-direction: column; height: 100%; border-radius: var(--round-m); overflow: hidden; background: var(--surface); }
+li a:hover { outline: 2px solid var(--ink); }
 img { width: 100%; height: 170px; object-fit: cover; }
 span { flex: 1; padding: 14px 18px 4px; }
 b { display: block; font-size: 17px; line-height: 1.7; }

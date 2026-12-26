@@ -96,7 +96,7 @@ function walk(event: KeyboardEvent) {
 </template>
 
 <style scoped>
-.legend { display: flex; gap: 20px; margin-block: 8px 4px; font-size: 13px; color: #c9dcde; }
+.legend { display: flex; gap: 20px; margin-block: 8px 4px; font-size: 13px; color: var(--on-ink-2); }
 .legend li::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-inline-end: 7px; vertical-align: -1px; background: #37626b; border: 1.5px solid #9fc3c8; }
 .legend .now::before { background: var(--accent); border-color: var(--accent); }
 .chart { position: relative; min-height: 230px; }

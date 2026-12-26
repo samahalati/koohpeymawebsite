@@ -1,47 +1,44 @@
 <script setup lang="ts">
-/** The largest categories, each with a photo of one of its own products. */
-const COUNT = 5
+/** The names lead; the photo beside them belongs to the name under the pointer or the focus. */
 const { data: categories } = useCategories()
-const picks = computed(() => categories.value.filter(({ picture }) => picture)
-  .toSorted((a, b) => b.product_count - a.product_count).slice(0, COUNT))
+const at = ref(0)
+const photoOf = (index: number) => categories.value[index]?.stories[0]?.image ?? categories.value[index]?.image
 </script>
 
 <template>
-  <section class="page section">
-    <SectionHeading title="دسته‌ها" more="/shop" />
-    <ul>
-      <li v-for="category in picks" :key="category.slug">
-        <NuxtLink :to="`/shop?category=${category.slug}`">
-          <UiIcon :name="categoryIcon(category.slug)" :size="40" />
-          <b>{{ category.name }}</b>
-          <span>{{ formatNumber(category.product_count) }} کالا</span>
-          <img :src="assetUrl(category.picture!)" alt="" loading="lazy">
-        </NuxtLink>
-      </li>
-    </ul>
+  <section v-if="categories.length" id="categories" class="page section index">
+    <div class="photo" aria-hidden="true">
+      <img v-for="(category, i) in categories" :key="category.slug" :class="{ shown: i === at }" :src="assetUrl(photoOf(i)!)" alt="" loading="lazy">
+    </div>
+    <div>
+      <h2>دسته‌ها</h2>
+      <ul>
+        <li v-for="(category, i) in categories" :key="category.slug">
+          <NuxtLink :to="`/shop?category=${category.slug}`" :class="{ on: i === at }" @mouseenter="at = i" @focus="at = i">
+            <UiIcon :name="gearIcon(category.slug)" :size="34" />{{ category.name }}<small>{{ formatNumber(category.product_count) }}<span class="visually-hidden"> کالا</span></small>
+          </NuxtLink>
+        </li>
+      </ul>
+    </div>
   </section>
 </template>
 
 <style scoped>
-/* one large block and four smaller ones, each in a colour of its own */
-ul { display: grid; grid-template: repeat(2, 236px) / 1.5fr 1fr 1fr; gap: 14px; }
-li:first-child { grid-row: span 2; }
-a { position: relative; display: flex; flex-direction: column; align-items: flex-start; height: 100%; padding: 22px 24px; border-radius: var(--round-l); overflow: hidden; background: var(--tint); }
-li:nth-child(1) a { background: var(--accent); --icon-mark: #fff; }
-li:nth-child(3) a { background: var(--brand); color: #fff; }
-li:nth-child(4) a { background: var(--ink); color: #fff; }
-li:nth-child(5) a { background: var(--accent-tint); }
-b { margin-top: 10px; font: 700 21px/1.5 var(--display); }
-a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-span { font-size: 15px; }
-img { position: absolute; left: 14px; bottom: 14px; width: 62%; height: 66%; object-fit: contain; object-position: left bottom; }
-li:first-child img { width: 78%; height: 68%; }
-li:first-child b { font-size: 32px; }
+.index { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: center; scroll-margin-top: 90px; }
+.photo { order: 1; position: relative; aspect-ratio: 4 / 5; max-height: 560px; border-radius: var(--round-m); overflow: hidden; background: var(--tint); }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.2s; }
+.photo .shown { opacity: 1; }
+h2 { margin-bottom: 10px; font-size: 17px; color: var(--muted); }
+ul { columns: 2; column-gap: 40px; }
+a { display: flex; align-items: center; gap: 14px; min-height: 68px; padding-block: 8px; font: 700 clamp(22px, 2.3vw, 34px)/1.5 var(--display); break-inside: avoid; }
+a:hover { color: var(--brand); }
+@media (min-width: 861px) { .on { color: var(--brand); } }
+small { font: 400 15px var(--text); color: var(--muted); }
 @media (max-width: 860px) {
-  ul { grid-template: 280px repeat(2, 200px) / 1fr 1fr; gap: 10px; }
-  li:first-child { grid-row: auto; grid-column: 1 / -1; }
-  li:first-child img { width: 56%; height: 82%; }
-  a { padding: 16px 18px; }
-  b { font-size: 18px; }
+  .index { grid-template-columns: minmax(0, 1fr); }
+  .photo { display: none; }
+  ul { column-gap: 18px; }
+  a { gap: 12px; min-height: 66px; font-size: 17px; }
+  small { display: none; }
 }
 </style>

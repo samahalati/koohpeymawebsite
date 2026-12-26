@@ -20,7 +20,7 @@ onBeforeUnmount(() => clearTimeout(timer))
 </template>
 
 <style scoped>
-.search { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; max-width: 360px; min-height: 44px; padding-inline: 12px; background: var(--surface); border-radius: var(--round-control); color: var(--muted); }
+.search { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; max-width: 360px; min-height: 44px; padding-inline: 12px; border: 1px solid var(--edge-field); background: var(--paper); border-radius: var(--round-control); color: var(--muted); }
 .search:focus-within { outline: 2px solid var(--brand); }
 input { flex: 1; min-width: 0; border: 0; background: none; outline: 0; color: var(--ink); font-size: 15px; }
 </style>

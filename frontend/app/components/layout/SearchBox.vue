@@ -41,7 +41,7 @@ function submit() {
 </template>
 
 <style scoped>
-.search { position: relative; display: flex; align-items: center; height: 48px; border-radius: var(--round-control); background: var(--surface); }
+.search { position: relative; display: flex; align-items: center; height: 48px; border: 1px solid var(--edge-field); border-radius: var(--round-control); background: var(--paper); }
 input { flex: 1; min-width: 0; height: 100%; padding: 0 4px; border: 0; background: none; font-size: 15px; outline: 0; }
 .search:focus-within { outline: 3px solid var(--brand); }
 input::placeholder { color: var(--muted); }

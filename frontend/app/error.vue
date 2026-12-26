@@ -13,7 +13,7 @@ useHead({ title: () => says.value[0] })
 
 <template>
   <NuxtLayout>
-    <UiNotice :title="says[0]" :text="says[1]">
+    <UiNotice class="page" is-page icon="compass" :title="says[0]" :text="says[1]">
       <UiButton @click="clearError({ redirect: '/' })">صفحهٔ اصلی</UiButton>
       <UiButton tone="quiet" @click="clearError({ redirect: '/shop' })">فروشگاه</UiButton>
     </UiNotice>

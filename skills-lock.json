@@ -23,9 +23,23 @@
     },
     "impeccable": {
       "commit": "dfc1d237aa85aace4f0a0b5d3dfd14a41626803a",
-      "computedHash": "f34f224228e2b70c9d32ea14a2ccf90363811e55936fe1f43e7b6d81b966023e",
-      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "1ca37b6b805c94510abdd8ce13b04d33abc4695876f5ccf8e1ada7195573aca0",
+      "skillPath": ".claude/skills/impeccable/SKILL.md",
       "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "no-slop-ui": {
+      "commit": "50a6a729f009597b3d1b992af475c455bec777ba",
+      "computedHash": "39187e9782ec0b9c524b77eeb9677b380fee6e65293c9865bb022d2517ee09d1",
+      "skillPath": "SKILL.md",
+      "source": "LeoStehlik/no-slop-ui",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "5d580c32798bb449a667760551e4aeec8c257093",
+      "computedHash": "baa22d77b051c19fe1af68c06c6177cf5a9a5bf13e608e40f5d03c4bbd48ef90",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
       "sourceType": "github"
     }
   },

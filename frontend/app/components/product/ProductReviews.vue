@@ -61,7 +61,7 @@ async function send() {
           <footer><b>{{ review.author }}</b><time :datetime="review.created_at">{{ formatDate(review.created_at) }}</time></footer>
         </li>
       </ul>
-      <p v-else class="none"><UiIcon name="message" :size="44" />هنوز کسی نظر نداده. اگر استفاده‌اش کرده‌ای، اولین نظر را بنویس.</p>
+      <p v-else class="none"><UiIcon name="message" :size="32" />هنوز کسی نظر نداده. اگر استفاده‌اش کرده‌ای، اولین نظر را بنویس.</p>
     </div>
   </section>
 </template>
@@ -71,30 +71,30 @@ async function send() {
 h2 { font-size: clamp(23px, 2.3vw, 32px); margin-bottom: 20px; }
 .columns { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 16px; align-items: start; }
 aside { display: grid; gap: 16px; }
-.score { padding: 22px 24px; border-radius: var(--round-m); background: var(--ink); color: #fff; }
+.score { padding-bottom: 8px; }
 .score > b { margin-inline-end: 10px; font: 700 58px/1.1 var(--display); }
-.score > span { color: #c9dcde; }
+.score > span { color: var(--muted); }
 dl { display: grid; gap: 6px; margin-top: 14px; }
 dl div { display: grid; grid-template-columns: 1em 1fr; align-items: center; gap: 12px; font-size: 14px; }
-dd { height: 10px; border-radius: 3px; overflow: hidden; background: var(--ink-2); }
-i { display: block; height: 100%; background: var(--accent); }
-form, .invite { display: grid; gap: 12px; justify-items: start; padding: 22px 24px; border-radius: var(--round-m); background: var(--tint); }
+dd { height: 10px; border-radius: 3px; overflow: hidden; background: var(--tint); }
+i { display: block; height: 100%; background: var(--ink); }
+form, .invite { display: grid; gap: 12px; justify-items: start; padding: 22px 24px; border-radius: var(--round-m); background: var(--surface); }
 form > .field { width: 100%; }
 fieldset { display: flex; align-items: center; margin: 0; margin-inline-start: -8px; padding: 0; border: 0; }
 legend { padding-inline-start: 8px; font-weight: 700; font-size: 17px; }
-label { width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer; --icon-mark: transparent; }
-label.on { color: var(--accent-deep); --icon-mark: var(--accent-deep); }
+label { width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer; }
+label.on { color: var(--accent-deep); }
 label:focus-within { outline: 3px solid var(--brand); border-radius: 10px; }
 .error { color: var(--danger); font-size: 14px; }
 /* each opinion is as tall as its words, so the cards fill columns like stones in a wall */
 ul { columns: 2; column-gap: 16px; }
 li { display: grid; gap: 14px; margin-bottom: 16px; padding: 24px; border-radius: var(--round-m); background: var(--surface); break-inside: avoid; }
 li.low { background: var(--accent-tint); }
-.stars { display: flex; gap: 3px; color: var(--ink); --icon-mark: transparent; }
+.stars { display: flex; gap: 3px; color: var(--ink); }
 blockquote { margin: 0; font-size: 18px; line-height: 1.95; overflow-wrap: anywhere; white-space: pre-line; }
 li footer { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; }
 time { color: var(--muted); }
-.none { display: grid; justify-items: center; gap: 12px; padding: 60px 24px; border-radius: var(--round-m); background: var(--surface); text-align: center; }
+.none { display: flex; align-items: center; gap: 14px; padding-block: 22px; color: var(--muted); }
 @media (max-width: 1100px) { ul { columns: 1; } }
 @media (max-width: 860px) { .columns { grid-template-columns: minmax(0, 1fr); } }
 </style>

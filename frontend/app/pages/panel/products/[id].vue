@@ -6,7 +6,7 @@ import type { ProductCard } from '~/types/shop'
 
 definePageMeta({ layout: 'panel', middleware: 'staff', key: route => route.path })
 
-const { $panel } = useNuxtApp(), { ask } = useConfirm(), { attempt } = useAttempt()
+const { $panel } = useNuxtApp(), { ask } = useConfirm(), { attempt } = useAttempt(), toast = useToastStore()
 const param = String(useRoute().params.id), id = ref(param === 'new' ? undefined : Number(param))
 const { data: categories } = await usePageData('panel-categories', () => $panel.categories())
 const { data: stored } = await usePageData<PanelProduct | null>(`panel-product-${param}`, async () => (id.value ? $panel.product(id.value) : null))
@@ -46,6 +46,7 @@ const { isBusy, message, refusal, fields: refusals, submit } = useSubmit(async (
 })
 async function save() {
   if (!await submit()) return
+  toast.show('کالا ذخیره شد')
   // the shop's own pages fetch the new version when they are opened next
   clearNuxtData(key => key === 'home' || key === 'categories' || key === 'shop' || key === `product-${fields.value.slug}`)
   void refreshNuxtData('panel-todo')
@@ -61,8 +62,7 @@ async function remove() {
 
 const notice = computed(() => {
   if (message.value) return refusal.value || 'ذخیره نشد؛ قسمت‌های قرمز را درست کن.'
-  if (isChanged.value) return 'تغییر ذخیره‌نشده داری.'
-  return id.value ? 'همه‌چیز ذخیره است.' : 'نام، عکس و قیمت را وارد کن.'
+  return id.value && isChanged.value ? 'ذخیره نشده' : ''
 })
 const offer = computed({
   get: () => !!fields.value.offer_ends_at,
@@ -84,10 +84,12 @@ const prepare = async (file: File) => {
 
 <template>
   <div>
-    <PanelHeading :title="id ? `${fields.kind} ${fields.name}` : 'کالای تازه'" :back="{ to: '/panel/products', label: 'کالاها' }">
+    <PanelHeading :title="id ? `${fields.kind} ${fields.name}` : 'کالای تازه'" :back="{ to: '/panel/products', label: 'کالاها' }" pinned>
+      <p role="status" class="state" :class="{ error: message }">{{ notice }}</p>
       <UiButton v-if="id && stored?.is_active" :to="`/product/${stored.slug}`" tone="quiet"><UiIcon name="shop" :size="18" />دیدن در فروشگاه</UiButton>
+      <UiButton type="submit" form="product" tone="brand" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : id ? 'ذخیره' : 'ساختن کالا' }}</UiButton>
     </PanelHeading>
-    <form novalidate @submit.prevent="save">
+    <form id="product" novalidate @submit.prevent="save">
       <div class="main">
         <PanelCard title="عکس‌ها" hint="همه خودکار هم‌اندازه می‌شوند؛ زمینهٔ سفید یا یکدست روشن پاک می‌شود.">
           <PhotoEditor v-model="photos" :prepare="prepare" hint="JPG، PNG یا WebP" first="روی کارت" />
@@ -113,7 +115,7 @@ const prepare = async (file: File) => {
       </div>
 
       <aside>
-        <PanelCard title="قیمت و موجودی" tone="tint">
+        <PanelCard title="قیمت و موجودی" tone="surface">
           <PanelNumber v-model="fields.price" label="قیمت" unit="تومان" :error="refusals.price" />
           <PanelNumber v-model="fields.discount_percent" label="تخفیف" unit="درصد" :max="90" :error="refusals.discount_percent" :hint="fields.discount_percent ? `مشتری ${formatNumber(finalPrice)} تومان می‌پردازد.` : undefined" />
           <PanelSwitch v-if="fields.discount_percent" v-model="offer" label="تخفیف زمان دارد" hint="در بخش «تخفیف‌های این هفته» با شمارش معکوس می‌آید." />
@@ -127,11 +129,6 @@ const prepare = async (file: File) => {
         </div>
         <button v-if="id" type="button" class="remove" @click="remove"><UiIcon name="trash" :size="17" />پاک کردن کالا</button>
       </aside>
-
-      <div class="save">
-        <p role="status" :class="{ error: message }">{{ notice }}</p>
-        <UiButton type="submit" tone="accent" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : id ? 'ذخیره' : 'ساختن کالا' }}</UiButton>
-      </div>
     </form>
   </div>
 </template>
@@ -142,17 +139,15 @@ form { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; al
 .main > .card, aside > .card { display: grid; gap: 18px; }
 .card :deep(header) { margin-bottom: 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.state { font-size: 14px; color: var(--muted); }
+.state.error { color: var(--danger); }
 .select { display: grid; gap: 6px; align-content: start; font-weight: 600; font-size: 15px; }
-.select select { min-height: var(--control); border: 1.5px solid var(--line); border-radius: var(--round-s); font-weight: 400; font-size: 16px; }
+.select select { min-height: var(--control); border: 1px solid var(--edge-field); border-radius: var(--round-s); font-weight: 400; font-size: 16px; }
 /* the card keeps the shapes it has in the shop */
-.preview { display: grid; gap: 10px; padding: 18px; border: 2px solid var(--line); border-radius: var(--round-m); }
+.preview { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: var(--round-m); }
 .preview h2 { font: 600 14px var(--text); color: var(--muted); }
 .remove { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--danger); font-weight: 600; }
 .remove:hover { text-decoration: underline; }
-.save { position: sticky; z-index: 5; bottom: 16px; grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px; padding-inline-end: 10px; border-radius: var(--round-m); background: var(--ink); color: #fff; --control: 44px; }
-.save p { font-size: 15px; }
-.save .error { color: #ffc9b8; }
-.save .button:hover:enabled { background: #fff; color: var(--ink); }
 @media (max-width: 1100px) { form { grid-template-columns: minmax(0, 1fr); } .preview { max-width: 330px; } }
-@media (max-width: 560px) { .pair { grid-template-columns: minmax(0, 1fr); } .save { padding-inline-start: 18px; } }
+@media (max-width: 560px) { .pair { grid-template-columns: minmax(0, 1fr); } }
 </style>

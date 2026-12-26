@@ -7,16 +7,16 @@ A Persian, right-to-left shop for hiking gear: Django 5.2 + DRF in `backend`, Nu
 
 - Talk to the owner in Persian, in plain words.
 - **Real photos only.** No rendered or invented pictures of products or mountains. The mountains need not be Damavand.
-- The home page tells a story in 3D while you scroll, built from real photos (`frontend/app/three`, `tools/photo-to-3d`). It must feel like a 3D site, not like a video.
+- The journey on the home page plays scenes of the shop's own film while you scroll (`HomeJourney.vue`, `utils/journey.ts`, files in `public/journey`), one product per scene. It used to be a 3D scene made from photos; the owner preferred the film.
 - The layout follows the "کوهپیما" reference; the palette is glacier teal with a coral accent, all in `frontend/app/assets/css/tokens.css`.
 - The circles at the top of the home page are stories that open like Instagram's.
-- **It must not look machine-made.** No decorative gradients, sparkles, glass, pills, arrows on buttons, or a lift on every card. Flat blocks of the palette's colours in uneven sizes, with the photos doing the work.
-- The icons are our own: `utils/icons.ts` drawn on a 24 grid with straight edges, shown by `UiIcon`. `ICON_STYLE` switches the whole site between `blaze`, `line` and `solid`. Draw a missing one there; do not add an icon library.
+- **It must not look machine-made.** No decorative gradients, sparkles, glass, pills, arrows on buttons, cards inside cards, three equal columns of points, or a lift on every card. One photo or one product leads a section, small corners (6 to 12 pixels), and at most nine sections on the home page.
+- Two icon sets, both in `utils/icons.ts` and shown by `UiIcon`: thin Phosphor lines for actions, solid Game Icons shapes for the gear and its categories. Do not draw icons by hand and do not add an icon package. The owner disliked angular ones.
 - No arrow buttons around rows of products and no "drag me" hints. A row scrolls by finger, mouse, wheel, keys and its thin bar.
 - In the header the account, basket and search stand on the right, the logo and the menu on the left. The account leads staff to `/panel` and everyone else to `/account`.
-- Both dashboards are blocks, never ruled lists: today's work and sales first, every order and product with its photo. The panel's corners and control heights are set in `layouts/panel.vue`.
-- Use the `ui-ux-pro-max` skill (in `.claude/skills`) for interface work, but judge its output: its automatic design system proposes glass effects and fonts without Persian.
-- Copy is short and concrete, without clichés. No invented reviews, numbers or promises.
+- Both dashboards are blocks, never ruled lists: today's work and sales first, every order and product with its photo. The panel's menu stands on the right, never on top. A form is saved from its pinned heading; nothing floats over the page and nothing says "all saved". Colour means something there: coral is what waits for the staff.
+- Design skills in `.claude/skills`: `ui-ux-pro-max`, `hallmark`, `design-taste-frontend`, `impeccable`, `no-slop-ui`. Judge their output: some propose glass effects and fonts without Persian. The owner's words win.
+- Copy is short and concrete, without clichés such as "a day in the mountains". No invented reviews, numbers or promises.
 - The payment gateway is a sandbox. Products, prices and shipping costs are samples.
 
 ## How the code is arranged

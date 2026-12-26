@@ -47,7 +47,7 @@ async function order() {
         <button type="button" class="edit" @click="cart.isOpen = true">ویرایش سبد</button>
       </aside>
     </div>
-    <UiNotice v-else title="سبد خالی است" text="اول کالایی به سبد اضافه کن."><UiButton to="/shop">رفتن به فروشگاه</UiButton></UiNotice>
+    <UiNotice v-else icon="packs" title="سبد خالی است" text="اول کالایی به سبد اضافه کن."><UiButton to="/shop">رفتن به فروشگاه</UiButton></UiNotice>
   </div>
 </template>
 

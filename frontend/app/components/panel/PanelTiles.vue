@@ -15,7 +15,7 @@ defineSlots<{ default(props: { row: Row }): unknown }>()
 </script>
 
 <template>
-  <UiNotice v-if="error" title="فهرست باز نشد" :text="(error as Error).message"><UiButton @click="$emit('retry')">دوباره</UiButton></UiNotice>
+  <UiNotice v-if="error" icon="warning" title="فهرست باز نشد" :text="(error as Error).message"><UiButton @click="$emit('retry')">دوباره</UiButton></UiNotice>
   <p v-else-if="!page" class="wait" role="status">در حال آوردن…</p>
   <div v-else-if="page.count" :class="{ busy: isBusy }">
     <h2 class="visually-hidden">{{ label }}</h2>

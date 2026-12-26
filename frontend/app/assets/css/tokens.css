@@ -5,8 +5,11 @@
   --surface: #eff7f7;     /* quiet panels */
   --tint: #d6eaeb;        /* the big soft shapes */
   --line: #d3e5e6;
+  --edge-field: #7d989d;  /* around what can be filled in; 3:1 on white */
   --ink: #06272e;         /* text, dark sections, main buttons */
   --ink-2: #0d3a43;
+  --on-ink: #dbe8e9;      /* text on the dark sections, and the quieter one */
+  --on-ink-2: #b9ced1;
   --muted: #456970;       /* secondary text */
   --brand: #0a6b79;       /* the weekly offer, links, focus */
   --brand-deep: #07545f;
@@ -21,10 +24,10 @@
   --text: 'Vazirmatn Variable', sans-serif;
 
   --page: min(1300px, 100% - 2 * clamp(16px, 4vw, 56px));
-  --round-l: clamp(20px, 2.2vw, 30px);
-  --round-m: 18px;
-  --round-s: 10px;
-  --round-control: 12px;  /* buttons; the panel sets its own in layouts/panel.vue */
+  --round-l: 12px;        /* large pictures and blocks */
+  --round-m: 10px;
+  --round-s: 6px;
+  --round-control: 8px;   /* buttons; the panel sets its own in layouts/panel.vue */
   --gap-section: clamp(64px, 8vw, 112px);
   --lift: 0 18px 40px -22px rgb(from var(--ink) r g b / 0.28); /* only for what floats over the page */
 }

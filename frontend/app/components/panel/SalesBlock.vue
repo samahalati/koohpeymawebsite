@@ -30,10 +30,10 @@ function change({ value, previous }: Compared) {
 .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .sum { font: 700 clamp(30px, 3.6vw, 48px)/1.4 var(--display); }
 .sum span { font-size: 18px; font-weight: 400; }
-p, dt { color: #c9dcde; font-size: 14px; }
+p, dt { color: var(--on-ink-2); font-size: 14px; }
 .sum { color: #fff; }
-dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-dl div { padding: 12px 16px; border-radius: 12px; background: var(--ink-2); }
+dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 18px; }
+dl div { padding-top: 12px; border-top: 1px solid rgb(255 255 255 / 0.16); }
 dd { font: 700 22px/1.5 var(--display); }
 small { display: block; font-size: 13px; }
 @media (max-width: 560px) { dl { grid-template-columns: 1fr 1fr; } dl div:nth-child(2) { grid-column: 1 / -1; order: 3; } }

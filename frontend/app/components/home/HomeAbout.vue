@@ -2,8 +2,8 @@
   <section class="page section about">
     <img :src="assetUrl('/scenes/climber.webp')" alt="کوهنوردی با کلاه ایمنی، پای صخره" loading="lazy">
     <div>
-      <h2>نمی‌دانی کدام به کارت می‌آید؟</h2>
-      <p>مسیر و فصل را بنویس تا راهنمایی‌ات کنیم. اگر خرید کرده‌ای، با کد سفارش ببین بسته کجاست.</p>
+      <h2>راهنمایی برای خرید</h2>
+      <p>بنویس کجا و چه فصلی می‌روی تا بگوییم چه لازم داری. اگر سفارش داده‌ای، وضعیتش را با کد سفارش ببین.</p>
       <UiButton to="/contact">پرسیدن از ما</UiButton>
       <UiButton to="/track" tone="quiet">پیگیری سفارش</UiButton>
     </div>
@@ -11,9 +11,9 @@
 </template>
 
 <style scoped>
-.about { display: grid; grid-template-columns: 1fr 1fr; border-radius: var(--round-l); overflow: hidden; background: var(--tint); }
-img { width: 100%; height: 100%; min-height: 380px; max-height: 460px; object-fit: cover; }
-div { align-self: center; padding: 34px clamp(22px, 5vw, 72px); }
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 5vw, 80px); }
+img { width: 100%; height: 100%; min-height: 380px; max-height: 460px; object-fit: cover; object-position: 50% 72%; border-radius: var(--round-l); }
+div { align-self: center; }
 h2 { font-size: clamp(25px, 2.8vw, 40px); }
 p { margin: 12px 0 24px; max-width: 46ch; font-size: 17px; }
 .button { margin-inline-end: 14px; }

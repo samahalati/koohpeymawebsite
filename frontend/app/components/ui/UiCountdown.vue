@@ -27,7 +27,7 @@ onMounted(() => {
 
 <style scoped>
 .countdown { display: inline-flex; padding: 8px 4px; border-radius: var(--round-control); background: var(--ink); color: #fff; }
-li { position: relative; min-width: 56px; padding-inline: 8px; text-align: center; font-size: 12px; line-height: 1.5; color: #c9dcde; }
+li { position: relative; min-width: 56px; padding-inline: 8px; text-align: center; font-size: 12px; line-height: 1.5; color: var(--on-ink-2); }
 b { display: block; font: 700 24px/1.25 var(--display); color: #fff; }
 li + li::before { content: ':'; position: absolute; left: -3px; top: 0; font: 700 22px/1.25 var(--display); color: var(--accent); }
 </style>

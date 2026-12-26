@@ -1,5 +1,5 @@
 <script setup lang="ts">
-/** What has been picked for comparison, at the foot of every page until the table is opened. */
+/** What has been picked for comparison, in a strip along the foot of every page until the table is opened. */
 const { $shop } = useNuxtApp(), compare = useCompareStore(), route = useRoute()
 const { data: products } = useListedProducts('compare-tray', () => compare.slugs, async slugs => (await $shop.products({ slugs: slugs.join(), page_size: compare.limit })).results)
 const isShown = computed(() => compare.slugs.length > 0 && !/^\/(compare|checkout|pay|login|account)/.test(route.path))
@@ -23,14 +23,14 @@ const clear = () => [...compare.slugs].forEach(compare.toggle)
 </template>
 
 <style scoped>
-.tray { position: fixed; z-index: 30; inset: auto 0 16px; display: flex; align-items: center; gap: 18px; width: max-content; max-width: calc(100% - 24px); margin-inline: auto; padding: 12px 14px; border-radius: var(--round-m); background: var(--ink); color: #fff; box-shadow: var(--lift); }
+.tray { position: fixed; z-index: 30; inset: auto 0 0; display: flex; align-items: center; gap: 18px; padding: 12px max(16px, (100% - 1300px) / 2, 4vw); background: var(--ink); color: #fff; }
 ul { display: flex; gap: 8px; }
 li { position: relative; width: 60px; height: 60px; padding: 5px; border-radius: var(--round-s); background: #fff; }
-li button { position: absolute; top: -10px; left: -10px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; background: var(--accent); color: var(--ink); }
+li button { position: absolute; top: -10px; left: -10px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 4px; background: var(--accent); color: var(--ink); }
 li button::after { content: ''; position: absolute; inset: -9px; }
-p { font-size: 15px; }
+p { margin-inline-end: auto; font-size: 15px; }
 .clear { min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; }
 .tray-enter-active, .tray-leave-active { transition: transform 0.25s; }
-.tray-enter-from, .tray-leave-to { transform: translateY(120%); }
-@media (max-width: 640px) { .tray { gap: 10px 12px; flex-wrap: wrap; width: auto; } ul { flex: 1; } li { width: 48px; height: 48px; } p { order: 3; flex-basis: 100%; font-size: 14px; } }
+.tray-enter-from, .tray-leave-to { transform: translateY(100%); }
+@media (max-width: 640px) { .tray { gap: 10px 12px; flex-wrap: wrap; } ul { flex: 1; } li { width: 48px; height: 48px; } p { order: 3; flex-basis: 100%; font-size: 14px; } }
 </style>

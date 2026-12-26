@@ -22,7 +22,7 @@ async function remove({ id, name }: Message) {
 <template>
   <div>
     <PanelHeading title="پیام‌ها" text="پیام‌های صفحهٔ «تماس با ما»."><PanelSegments v-model="state" :options="STATES" label="وضعیت پیام" /></PanelHeading>
-    <UiNotice v-if="error" title="پیام‌ها باز نشد" :text="error.message"><UiButton @click="refresh()">دوباره</UiButton></UiNotice>
+    <UiNotice v-if="error" icon="warning" title="پیام‌ها باز نشد" :text="error.message"><UiButton @click="refresh()">دوباره</UiButton></UiNotice>
     <UiNotice v-else-if="data && !data.count" icon="message" :title="state === 'open' ? 'پیام بی‌جوابی نیست' : 'پیامی نیست'" />
     <ul v-else-if="data">
       <li v-for="message in data.results" :key="message.id" :class="{ answered: message.is_answered }">

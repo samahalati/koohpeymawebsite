@@ -55,7 +55,7 @@ figcaption { position: absolute; inset: auto 10px 10px auto; padding: 1px 12px; 
 .tools button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
 .tools button:hover:enabled { background: var(--surface); }
 .gone { color: var(--danger); }
-input { width: 100%; min-height: 44px; padding: 4px 12px; border: 1.5px solid var(--line); border-radius: var(--round-s); font-size: 14px; }
+input { width: 100%; min-height: 44px; padding: 4px 12px; border: 1px solid var(--edge-field); border-radius: var(--round-s); font-size: 14px; }
 .add { display: grid; align-content: start; }
 .add :deep(.drop) { aspect-ratio: 1; }
 .tall .add :deep(.drop) { aspect-ratio: 9 / 16; }

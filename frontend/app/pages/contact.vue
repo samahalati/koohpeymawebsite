@@ -13,7 +13,7 @@ async function send() {
 <template>
   <div class="page narrow">
     <PageTitle title="تماس با ما" text="سؤالت را بنویس. اگر دربارهٔ سفارش است، کد آن را هم بیاور." />
-    <UiNotice v-if="isSent" :title="demo ? 'فرم درست پر شد' : 'پیامت رسید'" :text="demo ? 'این نسخهٔ نمایشی است و پیام جایی فرستاده نشد.' : 'با همان شماره‌ای که نوشتی جواب می‌دهیم.'"><UiButton @click="isSent = false">پیام دیگر</UiButton></UiNotice>
+    <UiNotice v-if="isSent" icon="check" :title="demo ? 'فرم درست پر شد' : 'پیامت رسید'" :text="demo ? 'این نسخهٔ نمایشی است و پیام جایی فرستاده نشد.' : 'با همان شماره‌ای که نوشتی جواب می‌دهیم.'"><UiButton @click="isSent = false">پیام دیگر</UiButton></UiNotice>
     <form v-else novalidate @submit.prevent="send">
       <UiField v-model="form.name" label="نام" autocomplete="name" :error="fields.name" />
       <UiField v-model="form.phone" label="موبایل" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" :error="fields.phone" />

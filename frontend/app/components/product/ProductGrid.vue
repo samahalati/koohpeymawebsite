@@ -9,6 +9,6 @@ defineProps<{ products: ProductCard[] }>()
 </template>
 
 <style scoped>
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 214px), 1fr)); gap: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 214px), 1fr)); gap: 38px 20px; }
 li { display: grid; min-width: 0; }
 </style>

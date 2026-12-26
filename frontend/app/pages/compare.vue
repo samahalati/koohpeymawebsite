@@ -42,19 +42,20 @@ async function buy(product: Product) {
         </tbody>
       </table>
     </div>
-    <UiNotice v-else-if="!compare.slugs.length" title="چیزی برای مقایسه نیست" text="روی نشان مقایسه، کنار قلب هر کالا، بزن تا به این جدول بیاید."><UiButton to="/shop">انتخاب کالا</UiButton></UiNotice>
+    <UiNotice v-else-if="!compare.slugs.length" icon="compare" title="چیزی برای مقایسه نیست" text="روی نشان ترازو، زیر قلب هر کالا، بزن تا به این جدول بیاید."><UiButton to="/shop">انتخاب کالا</UiButton></UiNotice>
     <p v-else role="status">{{ status === 'error' ? 'جدول بارگذاری نشد. صفحه را تازه کن.' : 'در حال آوردن کالاها…' }}</p>
   </div>
 </template>
 
 <style scoped>
-.scroll { overflow-x: auto; border-radius: var(--round-l); background: var(--surface); }
+.scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 15px; }
 th, td { padding: 14px 18px; text-align: start; vertical-align: top; min-width: 190px; }
 tbody tr { border-top: 1px solid var(--line); }
-tbody th, thead td { position: sticky; right: 0; min-width: 104px; width: 130px; background: var(--tint); font-weight: 600; }
+tbody th, thead td { position: sticky; right: 0; min-width: 104px; width: 130px; background: var(--paper); font-weight: 600; }
 thead th { position: relative; font-weight: 700; }
 .picture { display: block; height: 130px; margin-bottom: 10px; }
-.drop { position: absolute; top: 8px; left: 8px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); background: #fff; }
+.picture :deep(img) { object-position: 100% 100%; }
+.drop { position: absolute; top: 8px; left: 8px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface); }
 .drop:hover { background: var(--accent); }
 </style>
