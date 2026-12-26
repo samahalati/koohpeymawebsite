@@ -1,5 +1,5 @@
 /* The whole palette. Change it here and every page, card and shape follows.
-   Two places cannot read it: theme-color in nuxt.config.ts and public/icon.svg. */
+   One place cannot read it: theme-color in nuxt.config.ts. */
 :root {
   --paper: #ffffff;
   --surface: #eff7f7;     /* quiet panels */

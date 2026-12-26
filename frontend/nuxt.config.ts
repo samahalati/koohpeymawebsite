@@ -18,7 +18,7 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#06272e' },
         ...(demo ? [{ name: 'claude:search', content: 'نمونهٔ فروشگاه لوازم کوهنوردی سامیت تریل با صفحهٔ اصلی، فروشگاه، محصول، مقایسه، پرداخت آزمایشی، وبلاگ و پنل مدیریت. در صفحهٔ اصلی با اسکرول، دوربین در پنج صحنهٔ سه‌بعدی از صبح تا غروب جلو می‌رود. بعضی کالاها را می‌شود چرخاند.' }] : []),
       ],
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: demo ? './icon.svg' : '/icon.svg' }],
+      link: [{ rel: 'icon', type: 'image/png', href: demo ? './icon.png' : '/icon.png' }],
     },
   },
   css: [

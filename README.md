@@ -110,7 +110,7 @@ cd frontend && npm test && npm run typecheck && npm run lint
 
 ## رنگ‌ها
 
-همهٔ رنگ‌ها در `frontend/app/assets/css/tokens.css` هستند. همان چند خط را عوض کن تا کل سایت عوض شود. فقط دو جا آن فایل را نمی‌خوانند: `theme-color` در `frontend/nuxt.config.ts` و `frontend/public/icon.svg`.
+همهٔ رنگ‌ها در `frontend/app/assets/css/tokens.css` هستند. همان چند خط را عوض کن تا کل سایت عوض شود. فقط `theme-color` در `frontend/nuxt.config.ts` آن فایل را نمی‌خواند. لوگو `frontend/public/brand/logo.webp` است و نشان برگهٔ مرورگر `frontend/public/icon.png`.
 
 آیکون‌ها همه در `frontend/app/utils/icons.ts` هستند: خط‌های نازک برای دکمه‌ها و شکل‌های توپر برای هر دسته. اگر در پنل دستهٔ تازه بسازی، تا وقتی شکلش را به `GEAR` اضافه نکنی آیکون آتش کمپ را می‌گیرد.
 
