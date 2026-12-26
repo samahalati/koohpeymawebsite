@@ -16,26 +16,26 @@ function change({ value, previous }: Compared) {
 </script>
 
 <template>
-  <PanelCard tone="ink">
+  <PanelCard tone="plain">
     <div class="top">
-      <div><h2><PanelIcon name="sales" :size="30" />فروش {{ formatNumber(data.days) }} روز گذشته</h2><p class="sum">{{ formatNumber(data.sales.value) }}<span> تومان</span></p><p>{{ change(data.sales) }}</p></div>
+      <div><h2><PanelIcon name="sales" :size="22" />فروش {{ formatNumber(data.days) }} روز گذشته</h2><p class="sum">{{ formatNumber(data.sales.value) }}<span> تومان</span></p><p>{{ change(data.sales) }}</p></div>
       <PanelSegments v-model="days" :options="PERIODS" label="بازهٔ زمانی" />
     </div>
     <SalesChart :series="data.series" />
-    <dl><div v-for="figure in figures" :key="figure.label"><PanelIcon :name="figure.icon" :size="34" /><dd>{{ formatNumber(figure.value) }}</dd><dt>{{ figure.label }}<small>{{ change(figure) }}</small></dt></div></dl>
+    <dl><div v-for="figure in figures" :key="figure.label"><PanelIcon :name="figure.icon" :size="24" /><dd>{{ formatNumber(figure.value) }}</dd><dt>{{ figure.label }}<small>{{ change(figure) }}</small></dt></div></dl>
   </PanelCard>
 </template>
 
 <style scoped>
 .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
 h2 { display: flex; align-items: center; gap: 10px; }
-.sum { font: 700 clamp(20px, 3.5vw, 48px)/1.4 var(--display); }
-.sum span { font-size: var(--size-l); font-weight: 400; }
-p, dt { color: var(--on-ink-2); font-size: var(--size-s); }
-.sum { color: #fff; }
-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr)); gap: max(8px, 24 * var(--u)); margin-top: 18px; }
-dl div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; column-gap: calc(12 * var(--u)); padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.16); }
+.sum { font: 700 clamp(18px, 14.6px + 0.87vw, 26px)/1.5 var(--text); }
+.sum span { font-size: var(--size-m); font-weight: 400; }
+p, dt { color: var(--muted); font-size: var(--size-s); }
+.sum { color: var(--ink); }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr)); gap: max(8px, 24 * var(--u)); margin-top: 10px; }
+dl div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; column-gap: calc(12 * var(--u)); padding-top: 10px; border-top: 1px solid var(--line); }
 dl .sign { grid-row: span 2; margin-top: 2px; }
-dd { font: 700 var(--size-xl)/1.5 var(--display); }
+dd { font: 700 var(--size-l)/1.5 var(--text); }
 small { display: block; font-size: var(--size-s); }
 </style>

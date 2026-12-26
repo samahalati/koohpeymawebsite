@@ -1,23 +1,29 @@
 /* The whole palette. Change it here and every page, card and shape follows.
-   One place cannot read it: theme-color in nuxt.config.ts. */
+   Two places cannot read it: theme-color in nuxt.config.ts and the arrow of `select` in base.css.
+   Shares after the 60-30-10 rule: white and `surface` are the ground, the greens of the owner's logo come second
+   (`tint`, `ink`, `brand`), and orange stays under a tenth: only the main button, discounts and what is new. */
 :root {
+  /* 60: the ground */
   --paper: #ffffff;
-  --surface: #eff7f7;     /* quiet panels */
-  --tint: #d6eaeb;        /* the big soft shapes, second buttons, what is chosen */
-  --tint-deep: #c1dcde;   /* the same under the pointer */
-  --line: #d3e5e6;
-  --edge-field: #7d989d;  /* around what can be filled in; 3:1 on white */
-  --ink: #06272e;         /* text, dark sections */
-  --ink-2: #0d3a43;
-  --on-ink: #dbe8e9;      /* text on the dark sections, and the quieter one */
-  --on-ink-2: #b9ced1;
-  --muted: #456970;       /* secondary text */
-  --brand: #0a6b79;       /* main buttons, the weekly offer, links, focus */
-  --brand-deep: #07545f;  /* the same under the pointer */
-  --accent: #ff7f5c;      /* discounts and highlights */
-  --accent-deep: #ee5a35; /* stars */
-  --accent-tint: #ffe9e1; /* notes */
-  --accent-ink: #a8381a;  /* text in the accent's colour on white */
+  --surface: #f3f5f0;     /* quiet panels, behind products */
+  --line: #dfe4da;
+  /* 30: the logo's greens */
+  --tint: #e2e9dc;        /* the ground of the hero, second buttons, what is chosen */
+  --tint-deep: #d2dccb;   /* the same under the pointer */
+  --edge-field: #83907f;  /* around what can be filled in; 3:1 on white */
+  --ink: #1a2a1c;         /* text, dark sections */
+  --ink-2: #28392a;
+  --on-ink: #e2e8df;      /* text on the dark sections, and the quieter one */
+  --on-ink-2: #b5c0b1;
+  --muted: #566354;       /* secondary text */
+  --brand: #1f4a29;       /* links, chosen filters, focus, charts */
+  --brand-deep: #17381f;  /* the same under the pointer */
+  /* 10: the accent */
+  --accent: #c2470c;      /* the main button, discounts, unseen stories */
+  --accent-deep: #9f3907; /* the same under the pointer, stars */
+  --on-accent: #ffffff;
+  --accent-tint: #fdeadf; /* notes */
+  --accent-ink: #a83c08;  /* text in the accent's colour on white */
   --danger: #b02323;
   --danger-tint: #fdecec;
 
@@ -29,20 +35,20 @@
      Both are one pixel on a window of 1366 and more */
   --u: min(1px, 100vw / 1366);
   --f: clamp(0.8px, 0.72px + 0.0205vw, 1px);
-  --page: min(1300px, 100% - 2 * clamp(14px, 4vw, 56px));
+  --page: min(1200px, 100% - 2 * clamp(14px, 4vw, 56px));
   /* six sizes of type, one height for what can be pressed, three corners: nothing in between */
-  --size-s: max(12px, 14 * var(--f)); /* labels and side notes; nothing is smaller */
-  --size-m: max(13px, 16 * var(--f)); /* text, fields, buttons, menus */
-  --size-l: calc(18 * var(--f));      /* names of cards, first lines */
-  --size-xl: calc(22 * var(--f));     /* headings of blocks */
-  --size-title: clamp(20px, 14.4px + 1.435vw, 34px); /* pages and sections */
-  --size-hero: clamp(18px, min(5.9vw, 12.2px + 2.766vw), 50px); /* once on a screen */
-  --control: max(40px, 48 * var(--f)); /* the panel is denser: 44 and 15, set in layouts/panel.vue */
-  --round-l: 12px;        /* pictures, cards and blocks */
+  --size-s: max(12px, 13 * var(--f)); /* labels and side notes; nothing is smaller */
+  --size-m: max(13px, 14 * var(--f)); /* text, fields, buttons, menus */
+  --size-l: max(13.5px, 15 * var(--f)); /* names of cards, first lines */
+  --size-xl: max(15px, 18 * var(--f)); /* headings of blocks */
+  --size-title: clamp(17px, 15.4px + 0.41vw, 21px); /* pages and sections */
+  --size-hero: clamp(17px, 11.9px + 1.47vw, 32px); /* once on a screen */
+  --control: 40px;
+  --round-l: 8px;        /* pictures, cards and blocks */
   --round-control: 999px; /* what can be pressed, and search */
-  --round-s: 6px;         /* badges, small photos */
-  --gap-section: clamp(40px, 8.2vw, 112px);
-  --lift: 0 18px 40px -22px rgb(from var(--ink) r g b / 0.28); /* only for what floats over the page */
+  --round-s: 5px;         /* badges, small photos */
+  --gap-section: clamp(32px, 4.1vw, 56px);
+  --lift: 0 4px 12px rgb(from var(--ink) r g b / 0.12); /* only for what floats over the page */
 }
 
 /* Alexandria draws Persian ۴ ۵ ۶ in the Arabic way, so digits come from Vazirmatn */

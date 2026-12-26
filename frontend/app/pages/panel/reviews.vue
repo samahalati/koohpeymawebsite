@@ -33,7 +33,7 @@ async function remove({ id, author, slug }: PanelReview) {
 article { display: flex; flex-direction: column; min-width: 0; padding: 18px 20px 10px; border-radius: var(--round-l); background: var(--surface); }
 .low { background: var(--accent-tint); }
 header, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-header b { font: 700 var(--size-xl)/1.4 var(--display); }
+header b { font: 700 var(--size-l)/1.5 var(--text); }
 small { font-size: var(--size-s); font-weight: 400; }
 a { color: var(--brand); font-weight: 700; }
 p { flex: 1; margin-block: 8px; font-size: var(--size-m); overflow-wrap: anywhere; }

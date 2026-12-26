@@ -10,6 +10,6 @@ defineProps<{ title: string, more?: string }>()
 </template>
 
 <style scoped>
-.heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: calc(20 * var(--f)); }
+.heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 12px; }
 h2 { font-size: var(--size-title); font-weight: 700; }
 </style>

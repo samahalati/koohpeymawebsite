@@ -15,7 +15,7 @@ export default defineNuxtConfig({
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: 'فروشگاه لوازم کوهنوردی و کمپ: کوله، کفش، چادر، کیسه‌خواب و طناب.' },
-        { name: 'theme-color', content: '#06272e' },
+        { name: 'theme-color', content: '#1a2a1c' },
         ...(demo ? [{ name: 'claude:search', content: 'نمونهٔ فروشگاه لوازم کوهنوردی سامیت تریل با صفحهٔ اصلی، فروشگاه، محصول، مقایسه، پرداخت آزمایشی، وبلاگ و پنل مدیریت. در صفحهٔ اصلی با اسکرول، دوربین در پنج صحنهٔ سه‌بعدی از صبح تا غروب جلو می‌رود. بعضی کالاها را می‌شود چرخاند.' }] : []),
       ],
       link: [{ rel: 'icon', type: 'image/png', href: demo ? './icon.png' : '/icon.png' }],

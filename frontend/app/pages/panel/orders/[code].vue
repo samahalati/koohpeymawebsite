@@ -37,17 +37,15 @@ const print = () => window.print()
     </PanelHeading>
     <div class="layout">
       <div class="main">
-        <PanelCard tone="ink" class="steps-card">
-          <ol class="steps" :class="{ dead: order.status === 'cancelled' }">
-            <li v-for="([status, label], i) in PATH" :key="status" :class="{ done: i <= reached }" :aria-current="i === reached ? 'step' : undefined">{{ label }}</li>
-          </ol>
+        <PanelCard tone="plain">
+          <OrderSteps :labels="PATH.map(([, label]) => label)" :reached="reached" :class="{ dead: order.status === 'cancelled' }" />
           <form v-if="order.status === 'paid'" class="next" @submit.prevent="move({ status: 'shipped', tracking_code: tracking }, 'ارسال ثبت شد')">
             <UiField v-model="tracking" label="کد رهگیری پست" hint="اگر بنویسی، خریدار آن را در صفحهٔ پیگیری می‌بیند." inputmode="numeric" autocomplete="off" maxlength="40" />
-            <UiButton type="submit" tone="white" :disabled="isBusy">ثبت ارسال</UiButton>
+            <UiButton type="submit" :disabled="isBusy">ثبت ارسال</UiButton>
           </form>
           <div v-else-if="order.status === 'shipped'" class="next">
             <p>{{ order.tracking_code ? 'کد رهگیری پست:' : 'بدون کد رهگیری فرستاده شده است.' }} <bdi>{{ order.tracking_code }}</bdi></p>
-            <UiButton tone="white" :disabled="isBusy" @click="move({ status: 'delivered' }, 'تحویل ثبت شد')">ثبت تحویل</UiButton>
+            <UiButton :disabled="isBusy" @click="move({ status: 'delivered' }, 'تحویل ثبت شد')">ثبت تحویل</UiButton>
           </div>
           <p v-else-if="order.status === 'pending'" class="note">هنوز پرداخت نشده است. اگر پرداخت نشود، بعد از مدتی خودکار لغو می‌شود و کالاها به انبار برمی‌گردند.</p>
           <p v-else-if="order.status === 'cancelled'" class="note">این سفارش لغو شده و کالاهایش به انبار برگشته‌اند.</p>
@@ -56,7 +54,7 @@ const print = () => window.print()
 
         <PanelCard title="کالاها">
           <ul class="items">
-            <li v-for="item in order.items" :key="[item.slug, item.color, item.size].join()"><ProductThumb :image="item.image" :size="76" /><span><b>{{ item.name }}</b><small v-if="describeChoice(item)">{{ describeChoice(item) }}</small></span><span class="quantity">{{ formatNumber(item.quantity) }} × {{ formatNumber(item.unit_price) }}</span><b>{{ formatNumber(item.quantity * item.unit_price) }}</b></li>
+            <li v-for="item in order.items" :key="[item.slug, item.color, item.size].join()"><ProductThumb :image="item.image" :size="52" /><span><b>{{ item.name }}</b><small v-if="describeChoice(item)">{{ describeChoice(item) }}</small></span><span class="quantity">{{ formatNumber(item.quantity) }} × {{ formatNumber(item.unit_price) }}</span><b>{{ formatNumber(item.quantity * item.unit_price) }}</b></li>
           </ul>
           <dl>
             <div><dt>جمع کالاها</dt><dd>{{ formatNumber(order.subtotal) }}</dd></div>
@@ -90,20 +88,14 @@ const print = () => window.print()
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(126px, 26.4%, 330px); gap: max(8px, 14 * var(--u)); align-items: start; }
 .main, aside { display: grid; gap: max(8px, 14 * var(--u)); min-width: 0; }
 .code { font-weight: 600; color: var(--muted); }
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.steps li { padding-top: 8px; border-top: 8px solid var(--ink-2); color: #b5cdd0; }
-.steps .done { border-color: var(--accent); color: #fff; }
-.steps [aria-current] { font-weight: 700; }
 .dead { opacity: 0.45; }
-.next { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(16 * var(--f)); margin-top: 22px; }
+.next { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(12 * var(--f)); margin-top: 16px; }
 .next .field { flex: 1 1 150px; max-width: 380px; }
 .next button { flex: none; }
-.next :deep(p) { color: #b5cdd0; }
-.next :deep(input) { color: var(--ink); }
 form.next { align-items: flex-end; }
-.note { margin-top: 22px; color: var(--on-ink); }
+.note { margin-top: 16px; color: var(--muted); }
 .items { display: grid; gap: 10px; }
-.items li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px calc(16 * var(--f)); padding: 10px 18px 10px 10px; padding-inline: 10px 18px; border-radius: var(--round-s); background: #fff; }
+.items li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px calc(16 * var(--f)); padding: 8px 10px; padding-inline-end: 18px; border-radius: var(--round-s); background: #fff; }
 .items small { display: block; font-size: var(--size-s); font-weight: 700; color: var(--accent-ink); }
 .items :deep(img) { background: var(--surface); }
 .items li > span:first-of-type { flex: 1 1 74px; min-width: 0; }
@@ -118,7 +110,7 @@ dt { color: var(--muted); }
 address { display: grid; gap: 4px; font-style: normal; }
 address a { width: max-content; color: var(--brand); }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: #fff; font-size: var(--size-s); font-weight: 600; }
+.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 14px; border-radius: var(--round-control); background: #fff; font-size: var(--size-s); font-weight: 600; }
 @media (hover: hover) { .tools button:hover { background: var(--tint); } }
 .times { font-size: var(--size-s); color: var(--muted); }
 .cancel { --link: var(--danger); justify-self: start; }

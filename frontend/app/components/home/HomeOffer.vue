@@ -6,24 +6,22 @@ const endsAt = computed(() => products[0]?.offer_ends_at)
 </script>
 
 <template>
-  <section v-if="endsAt" class="section offer">
-    <div class="page">
-      <header>
-        <h2>تخفیف‌های این هفته</h2>
-        <UiCountdown :until="endsAt" />
-        <NuxtLink class="link" to="/shop?weekly_offer=true">همه</NuxtLink>
-      </header>
-      <UiCarousel :items="products" label="تخفیف‌های این هفته">
-        <template #default="{ item }"><ProductCard :product="item" /></template>
-      </UiCarousel>
-    </div>
+  <section v-if="endsAt" class="page section">
+    <header>
+      <h2>تخفیف‌های این هفته</h2>
+      <UiCountdown :until="endsAt" />
+      <NuxtLink class="link" to="/shop?weekly_offer=true">همه</NuxtLink>
+    </header>
+    <UiCarousel :items="products" label="تخفیف‌های این هفته">
+      <template #default="{ item }"><ProductCard :product="item" /></template>
+    </UiCarousel>
   </section>
 </template>
 
 <style scoped>
-.offer { padding-block: calc(44 * var(--f)) calc(30 * var(--f)); background: var(--accent); }
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px max(12px, 26 * var(--u)); margin-bottom: calc(24 * var(--f)); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 12px; }
 h2 { font-size: var(--size-title); }
-.link { --link: currentColor; margin-inline: auto -12px; }
-ul { --card-pad: calc(12 * var(--f)) calc(12 * var(--f)) calc(16 * var(--f)); --item: max(140px, (100% - 3 * var(--item-gap)) / 4); }
+.link { margin-inline-start: auto; }
+/* five offers fill the row */
+ul { --item: max(118px, (100% - 4 * var(--item-gap)) / 5); }
 </style>

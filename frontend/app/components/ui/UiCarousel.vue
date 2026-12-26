@@ -45,10 +45,10 @@ const swallow = (event: MouseEvent) => {
 
 <style scoped>
 .carousel {
-  --item-gap: max(10px, 20 * var(--u));
-  display: grid; grid-auto-flow: column; grid-auto-columns: var(--item, max(118px, (100% - 4 * var(--item-gap)) / 5)); gap: var(--item-gap);
-  overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 18px; scroll-padding-inline: 2px;
-  scrollbar-width: thin; scrollbar-color: var(--bar, var(--ink)) transparent;
+  --item-gap: max(10px, 16 * var(--u));
+  display: grid; grid-auto-flow: column; grid-auto-columns: var(--item, max(118px, (100% - 5 * var(--item-gap)) / 6)); gap: var(--item-gap);
+  overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; scroll-padding-inline: 2px;
+  scrollbar-width: thin; scrollbar-color: var(--bar, var(--tint-deep)) transparent;
 }
 .pulled { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 li { scroll-snap-align: start; min-width: 0; display: grid; }

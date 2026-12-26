@@ -7,8 +7,8 @@ const { $panel } = useNuxtApp(), { ask } = useConfirm(), { attempt, isBusy: isSa
 const { query, data, error, refresh, change } = usePanelList<Message>('messages', ['state'], ({ state, page, page_size }) => $panel.messages({
   page: Number(page), page_size: Number(page_size), ...(state && { is_answered: state === 'answered' }),
 }))
-const STATES = [{ value: undefined, label: 'همه' }, { value: 'open', label: 'بی‌جواب' }, { value: 'answered', label: 'جواب‌داده' }] as const
-const state = computed({ get: () => query.value.state as 'open' | 'answered' | undefined, set: value => void change({ state: value }) })
+const STATES = [{ value: 'open', label: 'بی‌جواب' }, { value: 'answered', label: 'جواب‌داده' }] as const
+const state = computed(() => query.value.state as 'open' | 'answered' | undefined)
 
 async function act(action: () => Promise<unknown>, done: string) {
   if (await attempt(action, done)) await Promise.all([refresh(), refreshNuxtData('panel-todo')])
@@ -21,7 +21,8 @@ async function remove({ id, name }: Message) {
 
 <template>
   <div>
-    <PanelHeading title="پیام‌ها" text="پیام‌های صفحهٔ «تماس با ما»."><PanelSegments v-model="state" :options="STATES" label="وضعیت پیام" /></PanelHeading>
+    <PanelHeading title="پیام‌ها" />
+    <UiFilters :count="data ? `${formatNumber(data.count)} پیام` : ''" :is-filtered="!!state" @clear="change({ state: undefined })"><UiPick label="وضعیت" all="همهٔ پیام‌ها" :options="STATES" :chosen="state" @pick="change({ state: $event })" /></UiFilters>
     <UiNotice v-if="error" icon="warning" title="پیام‌ها باز نشد" :text="error.message"><UiButton @click="refresh()">دوباره</UiButton></UiNotice>
     <UiNotice v-else-if="data && !data.count" icon="message" :title="state === 'open' ? 'پیام بی‌جوابی نیست' : 'پیامی نیست'" />
     <ul v-else-if="data" class="tiles">

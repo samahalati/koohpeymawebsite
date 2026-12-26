@@ -28,5 +28,5 @@ input { flex: 1; min-width: 0; height: 44px; border: 0; border-radius: var(--rou
 input::placeholder { color: rgb(255 255 255 / 0.6); }
 button { min-width: max(48px, 88 * var(--u)); min-height: 44px; border-radius: var(--round-control); background: #fff; color: var(--ink); font-weight: 600; }
 @media (hover: hover) { button:hover:enabled { background: var(--tint); } }
-p { color: var(--accent); font-size: var(--size-s); }
+p { color: var(--accent-tint); font-size: var(--size-s); }
 </style>

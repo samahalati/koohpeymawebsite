@@ -15,12 +15,8 @@ async function start() {
 </script>
 
 <template>
-  <section v-if="products.length > 1" class="page section compare">
-    <div class="text">
-      <h2>مقایسهٔ کوله‌ها</h2>
-      <p>برای مقایسهٔ کالاهای دیگر، نشان ترازو را روی هر کارت بزن.</p>
-      <UiButton @click="start">جدول کامل</UiButton>
-    </div>
+  <section v-if="products.length > 1" class="page section">
+    <header><h2>مقایسهٔ کوله‌ها</h2><button type="button" class="link" @click="start">جدول کامل</button></header>
     <table>
       <thead><tr><td /><th v-for="product in products" :key="product.slug" scope="col"><NuxtLink :to="`/product/${product.slug}`"><span><ProductPicture :image="product.images[0]" alt="" /></span>{{ product.name }}</NuxtLink></th></tr></thead>
       <tbody>
@@ -33,15 +29,14 @@ async function start() {
 </template>
 
 <style scoped>
-.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: clamp(12px, 4vw, 64px); align-items: end; }
-h2 { font-size: var(--size-hero); }
-p { margin: 8px 0 calc(20 * var(--f)); max-width: 34ch; color: var(--muted); }
+header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+h2 { font-size: var(--size-title); }
 table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-th, td { padding: calc(13 * var(--f)) 0 calc(13 * var(--f)) clamp(5px, 1vw, 14px); font-size: var(--size-m); text-align: start; vertical-align: baseline; }
-thead td, tbody th { width: clamp(34px, 5.4vw, 74px); font-weight: 400; color: var(--muted); }
+th, td { padding: 8px 0 8px clamp(5px, 1vw, 14px); font-size: var(--size-m); text-align: start; vertical-align: baseline; }
+thead td, tbody th { width: clamp(44px, 12vw, 160px); font-weight: 400; color: var(--muted); }
 tbody tr { border-top: 1px solid var(--line); }
-thead th { font-weight: 700; font-size: var(--size-l); vertical-align: bottom; }
+thead th { font-weight: 600; vertical-align: bottom; }
 @media (hover: hover) { thead a:hover { color: var(--brand); } }
-thead span { display: block; height: max(84px, 220 * var(--u)); margin-bottom: 10px; }
+thead span { display: block; height: max(72px, 110 * var(--u)); margin-bottom: 6px; }
 thead span :deep(img) { object-position: 100% 100%; }
 </style>

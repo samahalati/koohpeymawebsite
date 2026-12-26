@@ -15,7 +15,7 @@ defineProps<{ title: string, text?: string, back?: { to: string, label: string }
 </template>
 
 <style scoped>
-header { margin-bottom: 20px; }
+header { margin-bottom: 12px; }
 .pinned { position: sticky; z-index: 6; top: 0; margin-bottom: 14px; padding-block: 10px 12px; background: var(--paper); }
 .back { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: var(--size-s); color: var(--muted); }
 @media (hover: hover) { .back:hover { color: var(--brand); } }

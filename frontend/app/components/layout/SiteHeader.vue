@@ -36,13 +36,13 @@ const isHere = (path: string, category?: string) => (route.path === path && rout
 </template>
 
 <style scoped>
-.bar { position: sticky; top: 0; z-index: 20; background: #fff; }
-.row { position: relative; display: flex; align-items: center; gap: calc(8 * var(--f)); min-height: calc(76 * var(--f)); }
-.tool { position: relative; flex: none; min-width: var(--control); height: var(--control); display: flex; align-items: center; justify-content: center; gap: calc(9 * var(--f)); border-radius: var(--round-control); background: var(--surface); font-weight: 700; font-size: var(--size-m); transition: background-color 0.2s, filter 0.3s; }
+.bar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+.row { position: relative; display: flex; align-items: center; gap: calc(8 * var(--f)); min-height: 64px; }
+.tool { position: relative; flex: none; min-width: var(--control); height: var(--control); display: flex; align-items: center; justify-content: center; gap: calc(9 * var(--f)); border-radius: var(--round-control); background: var(--surface); font-weight: 600; font-size: var(--size-m); transition: background-color 0.2s, filter 0.3s; }
 .tool:active { filter: brightness(0.86); transition-duration: 0s; }
 @media (hover: hover) { .tool:hover { background: var(--tint); } }
 .account { padding-inline: calc(16 * var(--f)) calc(20 * var(--f)); }
-.tool b { position: absolute; top: -6px; left: -6px; min-width: 22px; height: 22px; padding-inline: 5px; border-radius: var(--round-control); background: var(--accent); font-size: var(--size-s); line-height: 22px; text-align: center; }
+.tool b { position: absolute; top: -4px; left: -4px; min-width: 19px; height: 19px; padding-inline: 5px; border-radius: var(--round-control); background: var(--accent); color: var(--on-accent); font-size: var(--size-s); line-height: 19px; text-align: center; }
 .find { flex: 0 1 330px; min-width: 0; }
 .wide { display: flex; align-items: center; gap: calc(4 * var(--u)); margin-inline: auto calc(18 * var(--u)); }
 .wide > .nav-link, .categories > .nav-link { gap: 6px; padding-inline: max(7px, 16 * var(--u)); }
@@ -55,7 +55,7 @@ small { margin-inline-start: auto; font-size: var(--size-s); font-weight: 400; c
 
 /* a phone has no room for the names of the pages beside the search, so they stand under it; everything is still there, nothing hides behind a button */
 @media (max-width: 800px) {
-  .row { flex-wrap: wrap; padding-top: 10px; }
+  .row { flex-wrap: wrap; padding-top: 8px; gap: 0 8px; }
   .find { flex: 1 1 0; }
   .wide { order: 1; flex: 1 0 100%; justify-content: space-between; margin: 0; }
   .categories { position: static; }

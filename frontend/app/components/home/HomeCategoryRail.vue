@@ -31,15 +31,15 @@ const circles = computed(() => stories.value.map(story => ({ ...story, isSeen: s
 </template>
 
 <style scoped>
-.rail { margin-top: 16px; }
-.rail > ul { --item: minmax(max(68px, 88 * var(--u)), 1fr); --item-gap: calc(8 * var(--f)); scrollbar-width: none; padding-bottom: 4px; }
-.circle { display: grid; justify-items: center; align-content: start; gap: 8px; font-size: var(--size-s); white-space: nowrap; }
+.rail { margin-top: 14px; }
+.rail > ul { --item: minmax(max(64px, 72 * var(--u)), 1fr); --item-gap: calc(8 * var(--f)); scrollbar-width: none; padding-bottom: 4px; }
+.circle { display: grid; justify-items: center; align-content: start; gap: 5px; font-size: var(--size-s); white-space: nowrap; }
 /* a story not watched yet has a ring, as on Instagram; it goes away after the last photo. The photo keeps its size */
-.circle span { position: relative; width: max(64px, 84 * var(--u)); height: max(64px, 84 * var(--u)); padding: 6px; border-radius: 50%; }
-.circle span::before { content: ''; position: absolute; inset: 0; border: 3px solid var(--accent); border-radius: 50%; transition: opacity 0.5s 0.3s; }
+.circle span { position: relative; width: max(56px, 64 * var(--u)); height: max(56px, 64 * var(--u)); padding: 4px; border-radius: 50%; }
+.circle span::before { content: ''; position: absolute; inset: 0; border: 2px solid var(--accent); border-radius: 50%; transition: opacity 0.5s 0.3s; }
 .seen span::before { opacity: 0; }
 /* a photo on a white ground stays a circle too */
-.circle span::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; background: rgb(from var(--ink) r g b / 0.07); }
+.circle span::after { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: rgb(from var(--ink) r g b / 0.07); }
 .circle img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--tint); }
 /* for the keyboard: around the photo, not a box around photo and name */
 .circle:focus-visible { outline: 0; }

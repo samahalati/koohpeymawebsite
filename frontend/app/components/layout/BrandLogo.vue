@@ -6,5 +6,5 @@
 
 <style scoped>
 .brand { flex: none; display: inline-flex; }
-img { width: auto; height: var(--logo, clamp(36px, 26.4px + 2.46vw, 60px)); }
+img { width: auto; height: var(--logo, clamp(34px, 28.4px + 1.435vw, 48px)); }
 </style>

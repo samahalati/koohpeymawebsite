@@ -9,6 +9,6 @@ defineProps<{ products: ProductCard[] }>()
 </template>
 
 <style scoped>
-.grid { --between: max(10px, 20 * var(--u)); --least: 112px; row-gap: calc(38 * var(--f)); }
+.grid { --between: max(10px, 16 * var(--u)); --least: 112px; row-gap: calc(26 * var(--f)); }
 li { display: grid; min-width: 0; }
 </style>

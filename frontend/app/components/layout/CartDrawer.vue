@@ -8,7 +8,7 @@ const lines = computed(() => cart.quote?.lines ?? [])
     <div class="sheet">
       <header>
         <h2>سبد خرید</h2>
-        <button type="button" class="icon" aria-label="بستن سبد" @click="cart.isOpen = false"><UiIcon name="close" :size="22" /></button>
+        <button type="button" class="shut" aria-label="بستن سبد" @click="cart.isOpen = false"><UiIcon name="close" :size="22" /></button>
       </header>
       <p v-if="cart.failed" class="note" role="alert">قیمت‌ها به‌روز نشد. <button type="button" class="link" @click="cart.reprice()">دوباره</button></p>
       <ul v-if="lines.length">
@@ -42,8 +42,8 @@ const lines = computed(() => cart.quote?.lines ?? [])
 .sheet { height: 100%; display: flex; flex-direction: column; padding: 22px clamp(18px, 5vw, 28px); }
 header { display: flex; justify-content: space-between; align-items: center; }
 h2 { font-size: var(--size-xl); }
-.icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
-@media (hover: hover) { .icon:hover:enabled { background: var(--tint); } }
+.shut { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
+@media (hover: hover) { .shut:hover:enabled { background: var(--tint); } }
 ul { flex: 1; overflow-y: auto; margin-block: 10px; }
 li { display: flex; gap: 16px; padding-block: 12px; }
 .picture { flex: 0 0 92px; height: 100px; padding: 8px; background: var(--surface); border-radius: var(--round-s); }

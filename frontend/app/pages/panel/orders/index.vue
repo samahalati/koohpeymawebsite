@@ -7,16 +7,19 @@ definePageMeta({ layout: 'panel', middleware: 'staff' })
 const { $panel } = useNuxtApp()
 const { query, data, isBusy, error, refresh, change } = usePanelList<OrderRow>('orders', ['status'], asked => $panel.orders(asked as OrderQuery))
 const STATUSES = [
-  { value: undefined, label: 'همه' }, { value: 'paid', label: 'آمادهٔ ارسال' }, { value: 'shipped', label: 'در راه' },
+  { value: 'paid', label: 'آمادهٔ ارسال' }, { value: 'shipped', label: 'در راه' },
   { value: 'delivered', label: 'تحویل‌شده' }, { value: 'pending', label: 'پرداخت‌نشده' }, { value: 'cancelled', label: 'لغوشده' },
 ] as const
-const status = computed({ get: () => query.value.status as OrderStatus | undefined, set: value => void change({ status: value }) })
+const status = computed(() => query.value.status as OrderStatus | undefined)
 </script>
 
 <template>
   <div>
-    <PanelHeading title="سفارش‌ها"><PanelSearch :value="query.search as string" label="نام، موبایل یا کد سفارش" @search="change({ search: $event })" /></PanelHeading>
-    <PanelSegments v-model="status" class="states" :options="STATUSES" label="وضعیت سفارش" />
+    <PanelHeading title="سفارش‌ها" />
+    <UiFilters :count="data ? `${formatNumber(data.count)} سفارش` : ''" :is-filtered="!!query.status" @clear="change({ status: undefined })">
+      <PanelSearch :value="query.search as string" label="نام، موبایل یا کد سفارش" @search="change({ search: $event })" />
+      <UiPick label="وضعیت" all="همهٔ سفارش‌ها" :options="STATUSES" :chosen="status" @pick="change({ status: $event })" />
+    </UiFilters>
     <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.code" label="سفارش‌ها" :least="230" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
       <ParcelTile :order="row" :when="formatMoment(row.created_at)" />
     </PanelTiles>
@@ -26,7 +29,3 @@ const status = computed({ get: () => query.value.status as OrderStatus | undefin
     </template>
   </div>
 </template>
-
-<style scoped>
-.states { margin-bottom: 16px; }
-</style>

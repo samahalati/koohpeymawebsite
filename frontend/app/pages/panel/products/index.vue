@@ -7,24 +7,22 @@ const { $panel } = useNuxtApp()
 const { query, data, isBusy, error, refresh, change } = usePanelList<ProductRow>('products', ['state', 'category'], asked => $panel.products(asked as ProductListQuery))
 const { data: categories } = useAsyncData('panel-categories', () => $panel.categories(), { default: () => [] })
 const STATES = [
-  { value: undefined, label: 'همه' }, { value: 'active', label: 'در فروشگاه' }, { value: 'low', label: 'رو به اتمام' },
+  { value: 'active', label: 'در فروشگاه' }, { value: 'low', label: 'رو به اتمام' },
   { value: 'on_sale', label: 'تخفیف‌دار' }, { value: 'hidden', label: 'پنهان' },
 ] as const
-const state = computed({ get: () => query.value.state as ProductState | undefined, set: value => void change({ state: value }) })
+const state = computed(() => query.value.state as ProductState | undefined)
+const category = computed(() => query.value.category as string | undefined)
 const stockOf = ({ stock }: ProductRow) => (stock ? `${formatNumber(stock)} در انبار` : 'تمام شد')
 </script>
 
 <template>
   <div>
     <PanelHeading title="کالاها"><UiButton to="/panel/products/new"><UiIcon name="plus" :size="18" />کالای تازه</UiButton></PanelHeading>
-    <div class="filters">
-      <PanelSegments v-model="state" :options="STATES" label="وضعیت کالا" />
-      <select :value="query.category ?? ''" aria-label="دسته" @change="change({ category: ($event.target as HTMLSelectElement).value })">
-        <option value="">همهٔ دسته‌ها</option>
-        <option v-for="category in categories" :key="category.id" :value="category.slug">{{ category.name }}</option>
-      </select>
+    <UiFilters :count="data ? `${formatNumber(data.count)} کالا` : ''" :is-filtered="!!(query.state || query.category)" @clear="change({ state: undefined, category: undefined })">
       <PanelSearch :value="query.search as string" label="نام یا نوع کالا" @search="change({ search: $event })" />
-    </div>
+      <UiPick label="وضعیت" all="همهٔ وضعیت‌ها" :options="STATES" :chosen="state" @pick="change({ state: $event })" />
+      <UiPick label="دسته" all="همهٔ دسته‌ها" :options="categories.map(({ slug, name }) => ({ value: slug, label: name }))" :chosen="category" @pick="change({ category: $event })" />
+    </UiFilters>
     <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.id" label="کالاها" :most="5" :least="130" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
       <article :class="{ hidden: !row.is_active }">
         <div class="stand">
@@ -47,15 +45,12 @@ const stockOf = ({ stock }: ProductRow) => (stock ? `${formatNumber(stock)} در
 </template>
 
 <style scoped>
-.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
-.filters .search { margin-inline-start: auto; }
-select { min-height: 44px; border: 1px solid var(--edge-field); border-radius: var(--round-control); font-size: var(--size-m); }
 article { position: relative; min-width: 0; padding: 10px 10px 14px; border-radius: var(--round-l); background: var(--surface); }
 @media (hover: hover) { article:hover { background: var(--tint); } }
 .stand { position: relative; height: max(104px, 172 * var(--u)); padding: calc(16 * var(--u)); border-radius: var(--round-s); background: #fff; }
 .stand img { width: 100%; height: 100%; object-fit: contain; }
 .hidden .stand img { opacity: 0.35; }
-.discount { position: absolute; top: 10px; right: 10px; padding: 0 7px; border-radius: var(--round-s); background: var(--accent); font-weight: 700; font-size: var(--size-s); line-height: 24px; }
+.discount { position: absolute; top: 10px; right: 10px; padding: 0 7px; border-radius: var(--round-s); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--size-s); line-height: 24px; }
 .turns { position: absolute; top: 10px; left: 10px; }
 .off { position: absolute; inset: auto 10px 10px auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--size-s); font-weight: 700; }
 h2, p, .price, footer { padding-inline: 6px; }

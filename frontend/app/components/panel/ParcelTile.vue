@@ -9,7 +9,7 @@ const more = computed(() => order.items.length - 1)
 
 <template>
   <article class="parcel">
-    <span class="goods"><ProductThumb :image="first?.image ?? null" :size="68" /><b v-if="more">+{{ formatNumber(more) }}</b></span>
+    <span class="goods"><ProductThumb :image="first?.image ?? null" :size="48" /><b v-if="more">+{{ formatNumber(more) }}</b></span>
     <div>
       <h3><NuxtLink :to="`/panel/orders/${order.code}`">{{ order.full_name }}</NuxtLink></h3>
       <p v-if="first" class="what">{{ first.name }}<template v-if="describeChoice(first)">، {{ describeChoice(first) }}</template><template v-if="more"> و {{ formatNumber(more) }} کالای دیگر</template></p>
@@ -20,7 +20,7 @@ const more = computed(() => order.items.length - 1)
 </template>
 
 <style scoped>
-.parcel { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px calc(14 * var(--f)); min-width: 0; padding: calc(12 * var(--f)) calc(16 * var(--f)) calc(12 * var(--f)) calc(14 * var(--f)); border-radius: var(--round-s); background: var(--parcel, var(--surface)); }
+.parcel { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px calc(14 * var(--f)); min-width: 0; padding: 8px max(8px, 12 * var(--u)); border-radius: var(--round-s); background: var(--parcel, var(--surface)); }
 @media (hover: hover) { .parcel:hover h3 { color: var(--brand); } }
 /* beside the picture, or under it where the tile is narrow */
 div { flex: 1 1 120px; min-width: 0; }
@@ -29,7 +29,7 @@ div { flex: 1 1 120px; min-width: 0; }
 .state { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin-block: 2px; font-size: var(--size-s); color: var(--muted); }
 /* a name takes a second line before it is cut */
 h3, .what { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-h3 { font: 700 var(--size-m)/1.6 var(--text); }
+h3 { font: 600 var(--size-m)/1.6 var(--text); }
 h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .what { font-size: var(--size-s); }
 footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; font-size: var(--size-s); color: var(--muted); }

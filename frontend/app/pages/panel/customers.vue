@@ -9,9 +9,10 @@ const { query, data, isBusy, error, refresh, change } = usePanelList<Customer>('
 
 <template>
   <div>
-    <PanelHeading title="مشتری‌ها" text="هر کس که سفارش داده، با عضویت یا بی‌عضویت. پرخریدترین‌ها اول."><PanelSearch :value="query.search as string" label="نام یا موبایل" @search="change({ search: $event })" /></PanelHeading>
+    <PanelHeading title="مشتری‌ها" />
+    <UiFilters :count="data ? `${formatNumber(data.count)} نفر، پرخریدترین‌ها اول` : ''" :is-filtered="false"><PanelSearch :value="query.search as string" label="نام یا موبایل" @search="change({ search: $event })" /></UiFilters>
     <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.phone" label="مشتری‌ها" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
-      <article :class="{ regular: row.orders > 2 }">
+      <article>
         <h2><NuxtLink :to="`/panel/orders?search=${row.phone}`">{{ row.full_name }}</NuxtLink></h2>
         <p>{{ row.city }}، <bdi>{{ formatDigits(row.phone) }}</bdi></p>
         <b>{{ formatNumber(row.spent) }}</b>
@@ -23,12 +24,10 @@ const { query, data, isBusy, error, refresh, change } = usePanelList<Customer>('
 </template>
 
 <style scoped>
-article { position: relative; padding: 18px 20px; border-radius: var(--round-l); background: var(--surface); }
-/* who came back more than twice */
-.regular { background: var(--tint); }
-@media (hover: hover) { article:hover { background: var(--tint-deep); } }
+article { position: relative; padding: 12px 14px; border-radius: var(--round-l); background: var(--surface); }
+@media (hover: hover) { article:hover { background: var(--tint); } }
 h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round-l); }
 p, footer { font-size: var(--size-s); color: var(--muted); }
-b { display: block; margin-top: 14px; font: 700 var(--size-xl)/1.4 var(--display); }
+b { display: block; margin-top: 8px; font: 700 var(--size-l)/1.5 var(--text); }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
 </style>

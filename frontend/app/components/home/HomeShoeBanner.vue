@@ -6,7 +6,7 @@ const sizes = computed(() => optionsOf(product, 'size'))
 </script>
 
 <template>
-  <section class="page section">
+  <section>
     <div class="banner">
       <div class="text">
         <h2>{{ product.kind }} {{ product.name }}</h2>
@@ -19,10 +19,10 @@ const sizes = computed(() => optionsOf(product, 'size'))
 </template>
 
 <style scoped>
-.banner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; }
-h2 { max-width: 12ch; font-size: var(--size-hero); }
-p { margin: 6px 0 16px; color: var(--muted); }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 20px; }
-.row :deep(b) { font-size: var(--size-xl); }
-.shoe { display: grid; height: calc(480 * var(--u)); }
+.banner { display: flex; flex-wrap: wrap; align-items: center; height: 100%; gap: 8px 16px; padding: max(14px, 20 * var(--u)) max(14px, 28 * var(--u)); border-radius: var(--round-l); background: var(--surface); }
+.text { flex: 1 1 130px; }
+h2 { font-size: var(--size-title); }
+p { margin: 2px 0 12px; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.shoe { flex: 1.3 1 130px; display: grid; height: max(110px, 200 * var(--u)); }
 </style>

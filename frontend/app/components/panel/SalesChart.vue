@@ -8,7 +8,7 @@ const TOP = 14, AXIS = 26, SCALE = 74, EDGE = 14, TICKS = 3
 const MOST_DAYS = 45
 const host = useTemplateRef<HTMLElement>('host'), width = ref(0), active = ref<number | null>(null)
 /** The ridge keeps its shape: it is as tall as its width asks for, never so flat that the days cannot be told apart. */
-const height = computed(() => Math.round(Math.min(380, Math.max(170, width.value * 0.58))))
+const height = computed(() => Math.round(Math.min(270, Math.max(170, width.value * 0.42))))
 useResizeObserver(host, (element) => { width.value = element.clientWidth })
 watch(() => series, () => { active.value = null })
 
@@ -96,26 +96,26 @@ function walk(event: KeyboardEvent) {
 </template>
 
 <style scoped>
-.legend { display: flex; gap: 20px; margin-block: 8px 4px; font-size: var(--size-s); color: var(--on-ink-2); }
-.legend li::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-inline-end: 7px; vertical-align: -1px; background: #37626b; border: 1.5px solid #9fc3c8; }
-.legend .now::before { background: var(--accent); border-color: var(--accent); }
+.legend { display: flex; gap: 20px; margin-block: 8px 4px; font-size: var(--size-s); color: var(--muted); }
+.legend li::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-inline-end: 7px; vertical-align: -1px; background: var(--tint); border: 1.5px solid var(--edge-field); }
+.legend .now::before { background: var(--brand); border-color: var(--brand); }
 .chart { position: relative; min-height: 170px; }
-line { stroke: #1f4a53; }
-.cursor { stroke: #fff; }
-text { direction: rtl; font: 13px var(--text); fill: #b5cdd0; }
-path.before { fill: #37626b; }
-path.now { fill: var(--accent); }
-.edge { fill: none; stroke: #9fc3c8; stroke-width: 1.5; }
-circle { stroke: var(--ink); stroke-width: 2; }
-circle.now { fill: #fff; }
-circle.before { fill: #9fc3c8; }
-.tip { position: absolute; top: 0; translate: -50% 0; width: 200px; display: grid; gap: 2px; padding: 10px 14px; border-radius: var(--round-l); background: #fff; color: var(--muted); font-size: var(--size-s); pointer-events: none; }
+line { stroke: var(--line); }
+.cursor { stroke: var(--ink); }
+text { direction: rtl; font: 12px var(--text); fill: var(--muted); }
+path.before { fill: var(--tint); }
+path.now { fill: var(--brand); }
+.edge { fill: none; stroke: var(--edge-field); stroke-width: 1.5; }
+circle { stroke: #fff; stroke-width: 2; }
+circle.now { fill: var(--ink); }
+circle.before { fill: var(--edge-field); }
+.tip { position: absolute; top: 0; translate: -50% 0; width: 200px; display: grid; gap: 2px; padding: 10px 14px; border-radius: var(--round-l); background: #fff; border: 1px solid var(--line); box-shadow: var(--lift); color: var(--muted); font-size: var(--size-s); pointer-events: none; }
 .tip div { display: flex; justify-content: space-between; gap: 10px; }
 .tip .day, .tip dd { color: var(--ink); font-weight: 700; }
 details { margin-top: 4px; }
-summary { width: max-content; min-height: 44px; margin-inline: -12px; padding: 9px 12px; border-radius: var(--round-control); font-size: var(--size-s); font-weight: 700; cursor: pointer; }
-@media (hover: hover) { summary:hover { background: var(--ink-2); } }
-.table { max-height: 240px; padding-inline: 14px; overflow-y: auto; border-radius: var(--round-l); background: #fff; color: var(--ink); }
+summary { width: max-content; min-height: 38px; margin-inline: -12px; padding: 7px 12px; border-radius: var(--round-control); font-size: var(--size-s); font-weight: 700; cursor: pointer; }
+@media (hover: hover) { summary:hover { background: var(--surface); } }
+.table { max-height: 240px; overflow-y: auto; border-radius: var(--round-l); background: #fff; color: var(--ink); }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 6px 0; text-align: start; font-weight: 400; }
 thead th { position: sticky; top: 0; background: #fff; color: var(--muted); font-size: var(--size-s); }

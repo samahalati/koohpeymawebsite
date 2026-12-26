@@ -57,5 +57,5 @@ thead th { position: relative; font-weight: 700; }
 .picture { display: block; height: max(84px, 130 * var(--u)); margin-bottom: 10px; }
 .picture :deep(img) { object-position: 100% 100%; }
 .drop { position: absolute; top: calc(8 * var(--u)); left: calc(8 * var(--u)); width: max(34px, 44 * var(--u)); height: max(34px, 44 * var(--u)); display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface); }
-@media (hover: hover) { .drop:hover { background: var(--accent); } }
+@media (hover: hover) { .drop:hover { background: var(--tint); } }
 </style>

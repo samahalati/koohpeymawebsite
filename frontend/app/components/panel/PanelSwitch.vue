@@ -14,7 +14,7 @@ const model = defineModel<boolean>({ required: true })
 <style scoped>
 .switch { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; font-size: var(--size-m); cursor: pointer; }
 input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-i { flex: none; width: 48px; height: 28px; padding: 3px; border-radius: 99px; background: #8aa3a8; transition: background 0.2s; }
+i { flex: none; width: 48px; height: 28px; padding: 3px; border-radius: 99px; background: var(--edge-field); transition: background 0.2s; }
 i::before { content: ''; display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: translate 0.2s; }
 input:checked + i { background: var(--brand); }
 input:checked + i::before { translate: -20px; }

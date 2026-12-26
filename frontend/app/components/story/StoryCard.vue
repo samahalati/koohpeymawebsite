@@ -53,7 +53,7 @@ article { position: absolute; inset: 0; overflow: hidden; background: var(--ink-
 h2 { font-size: clamp(21px, 3vh, 27px); }
 .price { display: flex; align-items: center; gap: 8px; }
 .price b { font-size: var(--size-xl); }
-.discount { padding: 1px 9px; border-radius: var(--round-control); background: var(--accent); color: var(--ink); font-weight: 700; font-size: var(--size-s); }
+.discount { padding: 1px 9px; border-radius: var(--round-control); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--size-s); }
 .actions { display: flex; align-items: center; justify-content: space-between; }
 .heart { width: var(--control); height: var(--control); display: grid; place-items: center; }
 .heart[aria-pressed="true"] :deep(svg) { fill: var(--accent); stroke: var(--accent); }

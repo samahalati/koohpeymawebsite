@@ -19,14 +19,14 @@ const { status, key } = useStage(canvas, async (element) => {
       <p>مشخصات هر کالا در صفحهٔ خودش نوشته شده و بعضی‌ها را می‌شود از هر طرف چرخاند.</p>
       <div class="actions">
         <UiButton to="/shop">دیدن کالاها</UiButton>
-        <UiButton to="/about" tone="soft">دربارهٔ ما</UiButton>
       </div>
     </div>
-    <UiStepped class="panel" lower="45%" drop="var(--drop)" />
+    <i class="high" />
     <div class="mountain" :class="status">
       <canvas :key="key" ref="canvas" role="img" aria-label="کوه برفی سه‌بعدی که با کشیدن زاویه‌اش عوض می‌شود" />
       <img v-if="status !== 'ready'" :src="assetUrl('/journey/peak/0-small.webp')" alt="">
     </div>
+    <i class="low" />
     <img class="hiker" :src="assetUrl('/scenes/hiker.webp')" alt="کوهنوردی با کولهٔ بزرگ و کاپشن" fetchpriority="high">
     <div class="fresh">
       <h2>تازه‌رسیده‌ها</h2>
@@ -38,26 +38,26 @@ const { status, key } = useStage(canvas, async (element) => {
 </template>
 
 <style scoped>
-/* the hiker and the peak stand in front of one big stepped shape, the words stand over its low part, and the new goods lie at their feet.
-   The foot of the peak and the hiker's legs melt into that shape, as in the shop's first version.
-   --drop leaves room for the words, --goods for the row of goods, and --lift raises the hiker where that row is large beside them, so the picture is the same on a phone and on a desk */
+/* A ground in two steps, flat all over. The peak stands on the high one and behind the low one, whose edge hides its foot; the hiker stands in front of both.
+   --step is where the low part begins, --goods its height. Nothing fades: every edge is the edge of a shape */
 .hero {
-  --top: calc(176 * var(--u)); --drop: calc(clamp(180px, 157.6px + 5.74vw, 236px) + max(0px, 390px - 100vw)); --goods: clamp(158px, 151px + 1.75vw, 175px); --lift: max(0px, 122px - 8.95vw);
-  position: relative; height: max(770 * var(--u), var(--top) + var(--drop) + var(--goods)); margin-top: 4px; isolation: isolate;
+  --step: max(286 * var(--u), 216px); --goods: calc(140 * var(--f)); --side: 55%; --round: 12px;
+  position: relative; height: calc(var(--step) + var(--goods)); margin-top: 12px; overflow: hidden; border-radius: var(--round); isolation: isolate;
 }
-.panel { inset: var(--top) 0 0; }
-.intro { position: absolute; top: calc(66 * var(--u)); right: 0; width: 44%; }
-h1 { font-size: var(--size-hero); font-weight: 700; line-height: 1.6; }
-.intro p { margin: calc(10 * var(--f)) 0 calc(20 * var(--f)); max-width: 46ch; color: var(--muted); font-size: clamp(12.5px, 10.3px + 0.564vw, 18px); line-height: 1.75; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px max(5px, 18 * var(--u)); }
-.actions .button { padding-inline: max(6px, 28 * var(--u)); }
-.mountain { position: absolute; --aside: clamp(0px, 50.4px - 3.69vw, 36px); left: var(--aside); top: 0; width: calc(55% - var(--aside) / 2); height: max(660 * var(--u), 62%); mask: linear-gradient(#000 58%, transparent 88%), linear-gradient(90deg, transparent 12%, #000 28% 80%, transparent); mask-composite: intersect; }
-.mountain canvas { width: 100%; height: 100%; cursor: grab; opacity: 0; transition: opacity 0.8s; touch-action: pan-y; }
+.high, .low { position: absolute; background: var(--tint); }
+.high { inset: calc(78 * var(--u)) auto 0 0; width: var(--side); border-radius: var(--round); }
+.low { inset: var(--step) 0 0; border-radius: 0 var(--round) var(--round); }
+.intro { position: absolute; bottom: calc(100% - var(--step)); right: 0; width: 42%; height: var(--step); display: flex; flex-direction: column; justify-content: center; }
+h1 { font: 700 var(--size-hero)/1.55 var(--display); }
+.intro p { margin: 6px 0 calc(16 * var(--f)); max-width: 42ch; color: var(--muted); font-size: clamp(12px, 11.2px + 0.27vw, 15px); }
+.mountain { position: absolute; left: 0; top: 0; width: var(--side); height: var(--step); overflow: hidden; }
+.mountain canvas { position: absolute; left: 0; top: 0; width: max(100%, 290px); max-width: none; height: calc(500 * var(--u)); min-height: 130%; cursor: grab; opacity: 0; transition: opacity 0.4s; touch-action: pan-y; }
 .mountain canvas:active { cursor: grabbing; }
 .mountain.ready canvas { opacity: 1; }
-.mountain img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.hiker { position: absolute; left: 1%; bottom: var(--lift); height: calc(100% - 58 * var(--u) - var(--lift)); width: auto; max-width: none; pointer-events: none; mask: linear-gradient(#000 78%, transparent 92%); }
-.fresh { position: absolute; inset: auto calc(22 * var(--f)) calc(10 * var(--f)); }
-.fresh h2 { margin-bottom: calc(14 * var(--f)); font: 700 var(--size-l)/1.6 var(--text); }
-.fresh > ul { --item-gap: calc(16 * var(--f)); --item: max(158px, (100% - 3 * var(--item-gap)) / 4); }
+/* the same photo, standing exactly where the 3D peak will appear */
+.mountain img { position: absolute; left: max(16.2%, 49px); top: max(250 * var(--u), 65%); width: max(90.9%, 264px); max-width: none; translate: 0 -30%; }
+.hiker { position: absolute; left: min(1%, 1vw - 26px + 2.2vw); top: 0; height: calc(560 * var(--u)); min-height: 100%; width: auto; max-width: none; pointer-events: none; }
+.fresh { position: absolute; inset: calc(var(--step) + 12 * var(--f)) calc(16 * var(--f)) auto 36%; }
+.fresh h2 { margin-bottom: 8px; font: 600 var(--size-m)/1.6 var(--text); }
+.fresh > ul { --item-gap: calc(10 * var(--f)); --item: max(150px, (100% - 2 * var(--item-gap)) / 3); padding-bottom: 8px; }
 </style>

@@ -12,8 +12,7 @@ const model = defineModel<T>()
 
 <style scoped>
 .segments { display: flex; flex-wrap: wrap; gap: 4px; }
-button { min-height: 44px; padding-inline: 14px; border-radius: var(--round-control); white-space: nowrap; }
+button { min-height: 36px; padding-inline: 14px; border-radius: var(--round-control); white-space: nowrap; }
 @media (hover: hover) { button:hover { background: rgb(from currentColor r g b / 0.12); } }
 [aria-pressed='true'], [aria-pressed='true']:hover { background: var(--tint); font-weight: 700; }
-.on-dark [aria-pressed='true'] { background: #fff; color: var(--ink); }
 </style>

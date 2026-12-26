@@ -70,9 +70,9 @@ function skip() {
 <style scoped>
 /* 100vh, not dvh: on a phone the browser's bar comes and goes while scrolling, and nothing may grow or shrink with it.
    --under is what that bar can cover */
-.track { --under: calc(100vh - 100svh); position: relative; height: 750vh; margin-top: var(--gap-section); }
+.track { --under: calc(100vh - 100svh); position: relative; height: 620vh; margin-top: 14px; }
 .view { --edge: calc((1 - var(--open)) * 7vh); --side: calc((1 - var(--open)) * 5vw); position: sticky; top: 0; height: 100vh; z-index: 21; background: var(--paper); }
-.window { position: absolute; inset: 0; overflow: hidden; background: var(--tint); color: #fff; clip-path: inset(var(--edge) var(--side) round calc((1 - var(--open)) * 56px)); }
+.window { position: absolute; inset: 0; overflow: hidden; background: var(--tint); color: #fff; clip-path: inset(var(--edge) var(--side) round calc((1 - var(--open)) * 12px)); }
 canvas, .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 canvas { opacity: 0; transition: opacity 0.8s; cursor: grab; touch-action: pan-y; }
 canvas:active { cursor: grabbing; }
@@ -81,22 +81,22 @@ canvas.ready { opacity: 1; }
 .still.shown { opacity: 1; }
 /* the words move with the edge by `translate`, which does not lay the page out again */
 /* an even veil, the same all over: the words get their ground from the shadow around the letters */
-.shade { position: absolute; inset: 0; pointer-events: none; background: rgb(from var(--ink) r g b / 0.4); }
-.opening, .story, .clock, .stops { text-shadow: 0 0 2px rgb(from var(--ink) r g b / 0.8), 0 0 8px rgb(from var(--ink) r g b / 0.8), 0 0 16px rgb(from var(--ink) r g b / 0.8), 0 0 32px rgb(from var(--ink) r g b / 0.7); }
+.shade { position: absolute; inset: 0; pointer-events: none; background: rgb(0 0 0 / 0.44); }
+.opening, .story, .clock, .stops { text-shadow: 0 1px 3px rgb(0 0 0 / 0.9); }
 .opening, .story { position: absolute; right: clamp(20px, 7vw, 110px); top: 46%; translate: calc(-1 * var(--side)) -50%; pointer-events: none; }
-h2 { font-size: clamp(30px, 5.4vw + 9px, 82px); font-weight: 700; line-height: 1.4; }
-.opening p { margin-top: 14px; font-size: var(--size-l); }
+h2 { font: 700 var(--size-hero)/1.5 var(--display); }
+.opening p { margin-top: 4px; font-size: var(--size-l); }
 .story { width: min(400px, 62vw); }
-h3 { font-size: clamp(22px, 13.2px + 2.25vw, 44px); font-weight: 700; }
-.story p { margin-top: 10px; font-size: var(--size-l); }
+h3 { font-size: clamp(18px, 15px + 0.8vw, 26px); font-weight: 700; }
+.story p { margin-top: 4px; font-size: var(--size-l); }
 .clock { position: absolute; left: clamp(12px, 5vw, 76px); bottom: calc(clamp(24px, 5vh, 52px) + var(--under)); translate: var(--side) calc(-1 * var(--edge)); line-height: 1; }
-.clock b { display: block; font: 300 clamp(30px, 7vw + 4px, 104px)/1 var(--display); }
-.clock span { display: block; margin-top: calc(12 * var(--u)); font-size: var(--size-m); }
+.clock b { display: block; font: 300 clamp(26px, 19px + 1.9vw, 45px)/1 var(--display); }
+.clock span { display: block; margin-top: 6px; font-size: var(--size-m); }
 .stops { position: absolute; right: clamp(8px, 9.5vw - 29px, 110px); bottom: calc(clamp(24px, 5vh, 52px) + var(--under)); translate: calc(-0.4 * var(--side)) calc(-1 * var(--edge)); display: flex; }
-.stops button { min-height: 44px; padding: 0 clamp(4px, 1.24vw, 16px); border-top: 2px solid rgb(255 255 255 / 0.4); font-size: clamp(12px, 10.4px + 0.41vw, 16px); font-weight: 500; white-space: nowrap; text-shadow: inherit; transition: border-color 0.3s; }
+.stops button { min-height: 44px; padding: 0 clamp(4px, 1.24vw, 16px); border-top: 2px solid rgb(255 255 255 / 0.4); font-size: clamp(12px, 11.2px + 0.21vw, 14px); font-weight: 500; white-space: nowrap; text-shadow: inherit; transition: border-color 0.3s; }
 @media (hover: hover) { .stops button:hover { border-color: #fff; } }
 .stops [aria-current] { border-color: var(--accent); color: #fff; font-weight: 700; }
-.skip { position: absolute; top: 18px; left: clamp(12px, 5vw, 76px); translate: var(--side) var(--edge); min-height: 44px; padding: 0 20px; border-radius: var(--round-control); background: rgb(from var(--ink) r g b / 0.6); font-size: var(--size-m); }
+.skip { position: absolute; top: 18px; left: clamp(12px, 5vw, 76px); translate: var(--side) var(--edge); min-height: 36px; padding: 0 16px; border-radius: var(--round-control); background: rgb(0 0 0 / 0.55); font-size: var(--size-m); }
 @media (hover: hover) { .skip:hover { background: var(--ink); } }
 .rise-enter-active, .rise-leave-active { transition: opacity 0.3s, transform 0.3s; }
 .rise-enter-from { opacity: 0; transform: translateY(26px); }

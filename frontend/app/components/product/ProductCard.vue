@@ -29,11 +29,11 @@ const choose = computed(() => choiceLabel(product))
 <style scoped>
 .card { container-type: inline-size; position: relative; display: flex; flex-direction: column; min-width: 0; padding: var(--card-pad, 0px); border-radius: var(--round-l); background: #fff; }
 /* the picture and its distances follow the width of the card, so a small card is the large one made smaller */
-.stand { position: relative; height: min(236px, 100cqi); margin-bottom: calc(14 * var(--f)); padding: min(30px, 13cqi) min(22px, 9cqi) min(22px, 9cqi); border-radius: var(--round-l); background: var(--surface); transition: background 0.15s; }
+.stand { position: relative; height: min(200px, 96cqi); margin-bottom: 10px; padding: min(22px, 11cqi) min(18px, 9cqi) min(16px, 8cqi); border-radius: var(--round-l); background: var(--surface); transition: background 0.15s; }
 @media (hover: hover) { .card:hover .stand { background: var(--tint); } }
-.discount { position: absolute; top: min(12px, 5cqi); right: min(12px, 5cqi); padding: 0 8px; border-radius: var(--round-s); background: var(--accent); font-weight: 700; font-size: var(--size-s); line-height: 26px; }
+.discount { position: absolute; top: min(12px, 5cqi); right: min(12px, 5cqi); padding: 0 6px; border-radius: var(--round-s); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--size-s); line-height: 21px; }
 .marks { position: absolute; top: min(6px, 1cqi); left: min(6px, 1cqi); }
-h3 { font: 700 var(--size-l)/1.6 var(--text); }
+h3 { font: 600 var(--size-m)/1.6 var(--text); }
 h3 span { display: block; font-weight: 400; font-size: var(--size-s); color: var(--muted); }
 /* the whole card leads to the product, while its buttons stay buttons */
 h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
@@ -43,10 +43,11 @@ h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit;
   .marks :deep(button:last-child:not([aria-pressed='true'])) { opacity: 0; transition: opacity 0.15s; }
   .card:is(:hover, :focus-within) .marks :deep(button) { opacity: 1; }
 }
-.choice { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin-top: 6px; font-size: var(--size-s); color: var(--muted); }
+.choice { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin-top: 4px; font-size: var(--size-s); color: var(--muted); }
 .dots { display: flex; gap: 4px; }
-i { width: 16px; height: 16px; border-radius: var(--round-s); }
-footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; margin-top: auto; padding-top: calc(12 * var(--f)); }
-.add { position: relative; flex: none; width: var(--control); height: var(--control); display: grid; place-items: center; border-radius: var(--round-control); background: var(--brand); color: #fff; }
-@media (hover: hover) { .add:hover:enabled { background: var(--brand-deep); } }
+i { width: 13px; height: 13px; border-radius: var(--round-s); }
+footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; margin-top: auto; padding-top: 8px; }
+.add { position: relative; flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface); color: var(--brand); }
+.add::before { content: ''; position: absolute; inset: -4px; }
+@media (hover: hover) { .add:hover:enabled { background: var(--brand); color: #fff; } }
 </style>
