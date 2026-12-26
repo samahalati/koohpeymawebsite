@@ -24,8 +24,8 @@ def test_newsletter_twice_is_fine(api):
 
 
 def test_contact_message_is_stored(api):
-    api.post("/api/contact", {"name": "آزمون", "phone": "09123456789", "message": "سلام"})
-    assert ContactMessage.objects.get().message == "سلام"
+    api.post("/api/contact", {"name": "آزمون", "phone": "09123456789", "message": "سلام\nكفش 42 داريد؟"})
+    assert ContactMessage.objects.get().message == "سلام\nکفش ۴۲ دارید؟"
 
 
 def test_seed_and_export(api, settings, tmp_path):

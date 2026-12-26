@@ -34,3 +34,6 @@
   .nav-link:not([aria-current='page'], [aria-pressed='true']):hover { background: var(--surface); }
   .link:hover:not(:disabled) { background: rgb(from currentColor r g b / 0.1); }
 }
+
+/* how many things wait behind a menu item */
+.count { min-width: 22px; margin-inline-start: auto; padding-inline: 6px; border-radius: var(--round-control); background: var(--accent); color: var(--ink); font-size: var(--size-s); font-weight: 700; line-height: 22px; text-align: center; }

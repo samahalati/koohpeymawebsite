@@ -2,7 +2,8 @@
 import { STOPS } from '~/three/journey'
 
 const track = useTemplateRef<HTMLElement>('track'), canvas = useTemplateRef<HTMLCanvasElement>('canvas')
-const progress = useScrollProgress(track)
+const view = useTemplateRef<HTMLElement>('view')
+const progress = useScrollProgress(track, view)
 const active = computed(() => Math.min(STOPS.length - 1, Math.floor(progress.value * STOPS.length)))
 const stop = computed(() => STOPS[active.value]!)
 const isOpening = computed(() => progress.value < 0.05)
@@ -24,7 +25,7 @@ watch(progress, (value) => { if (stage.value) stage.value.progress = value })
 
 function goTo(index: number) {
   const { top, height } = track.value!.getBoundingClientRect()
-  scrollTo({ top: scrollY + top + (height - innerHeight) * (index + 0.4) / STOPS.length, behavior: 'smooth' })
+  scrollTo({ top: scrollY + top + (height - view.value!.offsetHeight) * (index + 0.4) / STOPS.length, behavior: 'smooth' })
 }
 function skip() {
   document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })
@@ -33,7 +34,7 @@ function skip() {
 
 <template>
   <section id="journey" ref="track" class="track" aria-label="مسیر سه‌بعدی از دریاچه تا کمپ">
-    <div class="view on-dark" :style="{ '--open': opening }">
+    <div ref="view" class="view on-dark" :style="{ '--open': opening }">
       <div class="window">
         <template v-if="status !== 'ready'">
           <img v-for="({ id }, i) in STOPS" :key="id" class="still" :class="{ shown: i === active }" :src="assetUrl(`/journey/${id}/still.webp`)" alt="" loading="lazy">
@@ -63,8 +64,10 @@ function skip() {
 </template>
 
 <style scoped>
-.track { position: relative; height: 750vh; margin-top: var(--gap-section); }
-.view { --edge: calc((1 - var(--open)) * 7vh); --side: calc((1 - var(--open)) * 5vw); position: sticky; top: 0; height: 100vh; height: 100dvh; z-index: 21; background: var(--paper); }
+/* 100vh, not dvh: on a phone the browser's bar comes and goes while scrolling, and nothing may grow or shrink with it.
+   --under is what that bar can cover */
+.track { --under: calc(100vh - 100svh); position: relative; height: 750vh; margin-top: var(--gap-section); }
+.view { --edge: calc((1 - var(--open)) * 7vh); --side: calc((1 - var(--open)) * 5vw); position: sticky; top: 0; height: 100vh; z-index: 21; background: var(--paper); }
 .window { position: absolute; inset: 0; overflow: hidden; background: var(--tint); color: #fff; clip-path: inset(var(--edge) var(--side) round calc((1 - var(--open)) * 56px)); }
 canvas, .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 canvas { opacity: 0; transition: opacity 0.8s; cursor: grab; touch-action: pan-y; }
@@ -81,10 +84,10 @@ h2 { font-size: clamp(38px, 5.4vw, 82px); font-weight: 700; line-height: 1.4; }
 .story { width: min(400px, 78vw); }
 h3 { font-size: clamp(27px, 3vw, 44px); font-weight: 700; }
 .story p { margin-top: 10px; font-size: var(--size-l); }
-.clock { position: absolute; left: calc(clamp(20px, 5vw, 76px) + var(--side)); bottom: calc(clamp(24px, 5vh, 52px) + var(--edge)); line-height: 1; }
+.clock { position: absolute; left: calc(clamp(20px, 5vw, 76px) + var(--side)); bottom: calc(clamp(24px, 5vh, 52px) + var(--edge) + var(--under)); line-height: 1; }
 .clock b { display: block; font: 300 clamp(50px, 7vw, 104px)/1 var(--display); }
 .clock span { display: block; margin-top: 12px; font-size: var(--size-m); }
-.stops { position: absolute; right: clamp(20px, 7vw, 110px); bottom: calc(clamp(24px, 5vh, 52px) + var(--edge)); display: flex; }
+.stops { position: absolute; right: clamp(20px, 7vw, 110px); bottom: calc(clamp(24px, 5vh, 52px) + var(--edge) + var(--under)); display: flex; }
 .stops button { min-height: 44px; padding: 0 16px; border-top: 2px solid rgb(255 255 255 / 0.4); font-size: var(--size-m); font-weight: 500; text-shadow: inherit; transition: border-color 0.3s; }
 @media (hover: hover) { .stops button:hover { border-color: #fff; } }
 .stops [aria-current] { border-color: var(--accent); color: #fff; font-weight: 700; }
@@ -95,8 +98,8 @@ h3 { font-size: clamp(27px, 3vw, 44px); font-weight: 700; }
 .rise-leave-to { opacity: 0; transform: translateY(-18px); }
 @media (max-width: 820px) {
   .opening, .story { right: calc(20px + var(--side)); top: calc(88px + var(--edge)); translate: none; }
-  .stops { right: calc(8px + var(--side)); left: calc(8px + var(--side)); bottom: calc(16px + var(--edge)); justify-content: space-between; }
+  .stops { right: calc(8px + var(--side)); left: calc(8px + var(--side)); bottom: calc(16px + var(--edge) + var(--under)); justify-content: space-between; }
   .stops button { padding: 0 3px; font-size: var(--size-s); }
-  .clock { left: auto; right: calc(20px + var(--side)); bottom: calc(82px + var(--edge)); }
+  .clock { left: auto; right: calc(20px + var(--side)); bottom: calc(82px + var(--edge) + var(--under)); }
 }
 </style>

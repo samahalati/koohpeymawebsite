@@ -3,7 +3,7 @@ import re
 from rest_framework import serializers
 
 from apps.catalog.serializers import FirstImageField, ProductCardSerializer
-from apps.common.fields import MobileField, PersianCharField
+from apps.common.fields import CodeField, MobileField, PersianModelSerializer, PersianTextField
 
 from .models import Order, OrderItem
 
@@ -34,12 +34,11 @@ class QuoteSerializer(serializers.Serializer):
     total = serializers.IntegerField()
 
 
-class CheckoutSerializer(serializers.ModelSerializer):
+class CheckoutSerializer(PersianModelSerializer):
     lines = LineSerializer(many=True, allow_empty=False, max_length=50, write_only=True)
     phone = MobileField()
-    full_name = PersianCharField(max_length=120)
-    address = PersianCharField(min_length=8, max_length=300)
-    postal_code = PersianCharField()
+    address = PersianTextField(min_length=8, max_length=300)
+    postal_code = CodeField()
 
     class Meta:
         model = Order
@@ -79,5 +78,5 @@ class OrderSerializer(serializers.ModelSerializer):
 
 
 class TrackSerializer(serializers.Serializer):
-    code = PersianCharField()
+    code = CodeField()
     phone = MobileField()

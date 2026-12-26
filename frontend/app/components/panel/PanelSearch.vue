@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { value } = defineProps<{ value?: string, label: string }>()
 const emit = defineEmits<{ search: [text: string] }>()
-const text = ref(value ?? '')
+const text = ref(toPersian(value ?? ''))
 let timer: ReturnType<typeof setTimeout> | undefined
 
 function type() {

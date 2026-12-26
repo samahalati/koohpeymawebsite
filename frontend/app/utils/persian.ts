@@ -7,6 +7,22 @@ export function normalize(text: string) {
     .replace(/\s+/g, ' ').trim()
 }
 
+const PERSIAN = '۰۱۲۳۴۵۶۷۸۹'
+
+/** For codes and phone numbers, where every digit stays in its place. */
+export const formatDigits = (text: string) => text.replace(/\d/g, digit => PERSIAN[Number(digit)]!)
+
+/**
+ * Text as it is shown and stored: Persian letters and Persian digits, one for one, so the cursor stays where it was.
+ * A word with Latin letters (an address on the web, «A4») keeps its own digits. `to_persian` on the server does the same.
+ */
+export function toPersian(text: string) {
+  return text
+    .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک')
+    .replace(/[٠-٩]/g, digit => PERSIAN[digit.charCodeAt(0) & 0xF]!)
+    .replace(/\S+/g, word => (/[a-z@]/i.test(word) ? word : formatDigits(word)))
+}
+
 /** Any usual spelling of an Iranian mobile number as 09xxxxxxxxx, or null. */
 export function toMobile(input: string) {
   const digits = normalize(input).replace(/\D/g, '').replace(/^(?:0098|98)?0?(?=9\d{9}$)/, '0')
@@ -20,9 +36,6 @@ const dates = new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', 
 export const formatNumber = (value: number) => numbers.format(value)
 export const formatCount = (value: number, digits = 1) => plain.format(value).padStart(digits, '۰')
 export const formatDate = (iso: string) => dates.format(new Date(iso))
-
-/** For codes and phone numbers, where every digit stays in its place. */
-export const formatDigits = (text: string) => text.replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]!)
 
 const clock = new Intl.DateTimeFormat('fa-IR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Asia/Tehran' })
 const shortDates = new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', timeZone: 'Asia/Tehran' })

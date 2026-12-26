@@ -30,7 +30,7 @@ function submit() {
 <template>
   <form ref="host" class="search" role="search" @submit.prevent="submit">
     <input v-model="text" type="search" placeholder="جستجوی محصولات" aria-label="جستجوی محصولات" autocomplete="off" enterkeyhint="search">
-    <button type="submit" aria-label="جستجو"><UiIcon name="search" :size="24" /></button>
+    <button type="submit" aria-label="جستجو"><UiIcon name="search" :size="20" /></button>
     <div v-if="isOpen" class="results" aria-live="polite">
       <ul v-if="found.length">
         <li v-for="product in found" :key="product.slug"><ProductMini :product="product" /></li>

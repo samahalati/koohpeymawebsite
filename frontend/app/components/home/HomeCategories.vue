@@ -15,7 +15,7 @@ const photoOf = (index: number) => categories.value[index]?.stories[0]?.image ??
       <ul>
         <li v-for="(category, i) in categories" :key="category.slug">
           <NuxtLink :to="`/shop?category=${category.slug}`" :class="{ on: i === at }" @mouseenter="at = i" @focus="at = i">
-            <UiIcon :name="gearIcon(category.slug)" :size="34" />{{ category.name }}<small>{{ formatNumber(category.product_count) }}<span class="visually-hidden"> کالا</span></small>
+            <UiIcon :name="gearIcon(category.slug)" :size="24" />{{ category.name }}<small>{{ formatNumber(category.product_count) }}<span class="visually-hidden"> کالا</span></small>
           </NuxtLink>
         </li>
       </ul>

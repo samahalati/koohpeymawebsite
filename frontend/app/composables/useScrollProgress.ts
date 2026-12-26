@@ -1,14 +1,25 @@
 import type { ShallowRef } from 'vue'
 
-/** How far a tall section has been scrolled through: 0 when its top meets the screen's, 1 when it ends. */
-export function useScrollProgress(target: Readonly<ShallowRef<HTMLElement | null>>) {
+type Target = Readonly<ShallowRef<HTMLElement | null>>
+
+/**
+ * How far a tall section has been scrolled through while its `view` sticks to the screen: 0 when it starts to stick,
+ * 1 when it lets go. A window that changes its size keeps the visitor at the same point of it.
+ */
+export function useScrollProgress(target: Target, view: Target) {
   const progress = ref(0)
-  let frame = 0
-  const measure = () => {
+  let frame = 0, size = ''
+
+  function measure() {
     frame = 0
-    if (!target.value) return
-    const { top, height } = target.value.getBoundingClientRect()
-    progress.value = Math.min(1, Math.max(0, -top / (height - innerHeight)))
+    if (!target.value || !view.value) return
+    const { top, width, height } = target.value.getBoundingClientRect()
+    const way = height - view.value.offsetHeight, now = `${width} ${height}`
+    const isResized = size !== '' && size !== now
+    size = now
+    if (isResized && progress.value > 0 && progress.value < 1)
+      return scrollTo({ top: scrollY + top + way * progress.value, behavior: 'instant' })
+    progress.value = Math.min(1, Math.max(0, -top / way))
   }
   const schedule = () => { frame ||= requestAnimationFrame(measure) }
 

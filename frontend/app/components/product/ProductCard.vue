@@ -21,7 +21,7 @@ const choose = computed(() => choiceLabel(product))
     </p>
     <footer>
       <UiPrice :price="product.price" :final-price="product.final_price" />
-      <button type="button" class="add" :disabled="!product.stock" :aria-label="choose ? `${choose} برای ${product.name}` : `افزودن ${product.name} به سبد`" :title="choose || 'افزودن به سبد'" @click="buy()"><UiIcon name="cart" :size="22" /></button>
+      <button type="button" class="add" :disabled="!product.stock" :aria-label="choose ? `${choose} برای ${product.name}` : `افزودن ${product.name} به سبد`" :title="choose || 'افزودن به سبد'" @click="buy()"><UiIcon name="cart" :size="19" /></button>
     </footer>
   </article>
 </template>

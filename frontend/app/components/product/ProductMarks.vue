@@ -7,8 +7,8 @@ const { isSaved, isCompared, toggleSaved, toggleCompare } = useProductActions(()
 
 <template>
   <div class="marks">
-    <button type="button" :aria-pressed="isSaved" :aria-label="`نشان کردن ${product.name}`" title="نشان کردن" @click="toggleSaved"><UiIcon name="heart" :size="21" :filled="isSaved" /></button>
-    <button type="button" :aria-pressed="isCompared" :aria-label="`مقایسهٔ ${product.name}`" title="مقایسه" @click="toggleCompare"><UiIcon name="compare" :size="21" :filled="isCompared" /></button>
+    <button type="button" :aria-pressed="isSaved" :aria-label="`نشان کردن ${product.name}`" title="نشان کردن" @click="toggleSaved"><UiIcon name="heart" :size="18" :filled="isSaved" /></button>
+    <button type="button" :aria-pressed="isCompared" :aria-label="`مقایسهٔ ${product.name}`" title="مقایسه" @click="toggleCompare"><UiIcon name="compare" :size="18" :filled="isCompared" /></button>
   </div>
 </template>
 

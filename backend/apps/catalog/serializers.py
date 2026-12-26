@@ -1,6 +1,8 @@
 from django.core.files.storage import default_storage
 from rest_framework import serializers
 
+from apps.common.fields import PersianModelSerializer
+
 from .models import Category, CategoryStory, Product, ProductFact, ProductImage, ProductOption, Review, SpinFrame
 
 
@@ -55,13 +57,18 @@ class ProductImageSerializer(serializers.ModelSerializer):
         fields = ["url", "is_cutout"]
 
 
-class ProductFactSerializer(serializers.ModelSerializer):
+class ProductFactSerializer(PersianModelSerializer):
     class Meta:
         model = ProductFact
         fields = ["label", "value"]
 
 
-class ProductOptionSerializer(serializers.ModelSerializer):
+class ProductOptionSerializer(PersianModelSerializer):
+    # a colour such as #1c82b3 is not text
+    swatch = serializers.CharField(
+        required=False, allow_blank=True, validators=ProductOption._meta.get_field("swatch").validators
+    )
+
     class Meta:
         model = ProductOption
         fields = ["kind", "label", "swatch", "in_stock"]
@@ -104,7 +111,7 @@ class ProductDetailSerializer(ProductCardSerializer):
         fields = [*ProductCardSerializer.Meta.fields, "description", "facts", "spin"]
 
 
-class ReviewSerializer(serializers.ModelSerializer):
+class ReviewSerializer(PersianModelSerializer):
     author = serializers.CharField(source="user.full_name", read_only=True)
 
     class Meta:

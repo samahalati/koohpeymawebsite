@@ -1,11 +1,14 @@
 <script setup lang="ts">
+import type { PanelIconName } from '~/utils/panel-icons'
+
 const { $panel } = useNuxtApp(), { demo } = useRuntimeConfig().public
 const session = useSessionStore(), route = useRoute()
 const isOpen = ref(false)
 const main = useTemplateRef<HTMLElement>('main')
 const { data: todo } = useAsyncData('panel-todo', async () => (await $panel.dashboard(7)).todo)
 
-const GROUPS = [
+interface Section { to: string, icon: PanelIconName, label: string, todo?: 'to_ship' | 'messages' }
+const GROUPS: { title: string, links: Section[] }[] = [
   { title: 'فروش', links: [
     { to: '/panel', icon: 'today', label: 'امروز' },
     { to: '/panel/orders', icon: 'orders', label: 'سفارش‌ها', todo: 'to_ship' },
@@ -20,12 +23,14 @@ const GROUPS = [
     { to: '/panel/messages', icon: 'messages', label: 'پیام‌ها', todo: 'messages' },
     { to: '/panel/reviews', icon: 'reviews', label: 'نظرها' },
   ] },
-] as const
+]
 const signOut = useSignOut()
 const isHere = (to: string) => (to === '/panel' ? route.path === to : route.path.startsWith(to))
-/** What waits for the staff, on the closed menu too. */
-const waiting = computed(() => (todo.value ? todo.value.to_ship + todo.value.messages : 0))
-const here = computed(() => GROUPS.flatMap<{ to: string, label: string }>(({ links }) => [...links]).find(({ to }) => isHere(to)))
+/** What waits for the staff, on a folded part and on the closed menu too. */
+const waitingIn = (links: Section[]) => links.reduce((sum, { todo: kind }) => sum + (kind && todo.value ? todo.value[kind] : 0), 0)
+const sections = GROUPS.flatMap(({ links }) => links)
+const waiting = computed(() => waitingIn(sections))
+const here = computed(() => sections.find(({ to }) => isHere(to)))
 
 useHead({ title: () => `${here.value?.label ?? 'پنل'} | پنل سامیت تریل`, meta: [{ name: 'robots', content: 'noindex' }] })
 </script>
@@ -34,18 +39,17 @@ useHead({ title: () => `${here.value?.label ?? 'پنل'} | پنل سامیت ت�
   <div class="panel">
     <a href="#main" class="skip" @click.prevent="main?.focus()">رفتن به محتوا</a>
     <header class="edge">
-      <button type="button" class="opener" :aria-expanded="isOpen" :aria-label="waiting ? `منوی پنل، ${formatNumber(waiting)} مورد باز` : 'منوی پنل'" @click="isOpen = true"><UiIcon name="menu" :size="24" /><span v-if="waiting" class="count">{{ formatNumber(waiting) }}</span></button>
+      <button type="button" class="opener" :aria-expanded="isOpen" :aria-label="waiting ? `منوی پنل، ${formatNumber(waiting)} مورد باز` : 'منوی پنل'" @click="isOpen = true"><UiIcon name="grid" :size="22" /><span v-if="waiting" class="count">{{ formatNumber(waiting) }}</span></button>
       <b class="narrow-only">{{ here?.label }}</b>
       <BrandLogo class="narrow-only" />
       <button v-if="session.user" type="button" class="exit" @click="signOut"><PanelIcon name="exit" />خروج</button>
     </header>
     <UiMenu v-model:open="isOpen" label="منوی پنل">
-      <template v-for="{ title, links } in GROUPS" :key="title">
-        <p class="group">{{ title }}</p>
+      <UiMenuGroup v-for="{ title, links } in GROUPS" :key="title" :title="title" :waiting="waitingIn(links)">
         <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="nav-link" :aria-current="isHere(link.to) ? 'page' : undefined">
-          <PanelIcon :name="link.icon" />{{ link.label }}<span v-if="'todo' in link && todo?.[link.todo]" class="count">{{ formatNumber(todo[link.todo]) }}<span class="visually-hidden"> مورد باز</span></span>
+          <PanelIcon :name="link.icon" :size="24" />{{ link.label }}<span v-if="link.todo && todo?.[link.todo]" class="count">{{ formatNumber(todo[link.todo]) }}<span class="visually-hidden"> مورد باز</span></span>
         </NuxtLink>
-      </template>
+      </UiMenuGroup>
       <template #foot>
         <NuxtLink to="/" class="nav-link"><PanelIcon name="shop" />دیدن فروشگاه</NuxtLink>
         <button v-if="session.user" type="button" class="nav-link" @click="signOut"><PanelIcon name="exit" />خروج<small>{{ session.user.full_name }}</small></button>
@@ -72,7 +76,6 @@ useHead({ title: () => `${here.value?.label ?? 'پنل'} | پنل سامیت ت�
 @media (hover: hover) { .exit:hover { background: var(--surface); } }
 .opener { position: relative; flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--brand); color: #fff; }
 @media (hover: hover) { .opener:hover { background: var(--brand-deep); } }
-.count { min-width: 22px; margin-inline-start: auto; padding-inline: 6px; border-radius: var(--round-control); background: var(--accent); color: var(--ink); font-size: var(--size-s); font-weight: 700; line-height: 22px; text-align: center; }
 .opener .count { position: absolute; top: -6px; left: -6px; }
 .narrow-only { display: none; }
 small { margin-inline-start: auto; font-size: var(--size-s); font-weight: 400; color: var(--muted); }

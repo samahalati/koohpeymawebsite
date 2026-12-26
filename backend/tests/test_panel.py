@@ -127,6 +127,11 @@ def test_colours_and_sizes_are_set_with_the_product(staff, api, make_product):
     saved = staff.patch(f"{address}/{product.pk}", {"options": options}, format="json")
     assert saved.status_code == 200 and saved.data["options"] == options
     assert api.get(f"/api/products/{product.slug}").data["options"] == options
+    # typed with another keyboard, stored in one form; the colour's code is not text
+    typed = [{**options[0], "label": "آبي", "swatch": "#123456"}, {**options[1], "label": "42"}]
+    stored = staff.patch(f"{address}/{product.pk}", {"options": typed}, format="json").data["options"]
+    assert [(each["label"], each["swatch"]) for each in stored] == [("آبی", "#123456"), ("۴۲", "")]
+    staff.patch(f"{address}/{product.pk}", {"options": options}, format="json")
     # another field alone leaves them be
     assert staff.patch(f"{address}/{product.pk}", {"stock": 1}, format="json").data["options"] == options
     assert staff.patch(f"{address}/{product.pk}", {"options": options * 2}, format="json").status_code == 400

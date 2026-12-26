@@ -33,7 +33,13 @@ export default defineNuxtConfig({
   runtimeConfig: {
     /** Where Django listens, as seen from the Node server. Override with NUXT_API_ORIGIN. */
     apiOrigin: 'http://127.0.0.1:8000',
-    public: { demo },
+    public: {
+      demo,
+      /** How to reach the shop, for the footer. Each has its own variable, such as NUXT_PUBLIC_SHOP_PHONE; what is empty is not shown. */
+      shop: demo
+        ? { phone: '021 12345678', email: 'info@example.com', hours: 'شنبه تا پنجشنبه، ۹ تا ۱۸', map: 'https://www.openstreetmap.org/#map=13/35.8840/51.4190', instagram: '', telegram: '', enamad: '', samandehi: '' }
+        : { phone: '', email: '', hours: '', map: '', instagram: '', telegram: '', enamad: '', samandehi: '' },
+    },
   },
   // the panel is for signed-in staff only, so rendering it on the server gains nothing
   routeRules: { '/panel/**': { ssr: false } },

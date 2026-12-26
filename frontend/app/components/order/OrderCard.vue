@@ -7,7 +7,7 @@ defineProps<{ order: Order }>()
 <template>
   <article class="order">
     <header>
-      <div><h3><bdi>{{ order.code }}</bdi></h3><time :datetime="order.created_at">{{ formatDate(order.created_at) }}</time></div>
+      <div><h3><bdi>{{ formatDigits(order.code) }}</bdi></h3><time :datetime="order.created_at">{{ formatDate(order.created_at) }}</time></div>
       <OrderStatusBadge :status="order.status" :label="order.status_label" />
     </header>
     <ul>

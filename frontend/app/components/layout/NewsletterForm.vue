@@ -22,9 +22,9 @@ async function subscribe() {
 </template>
 
 <style scoped>
-label { font-size: var(--size-m); }
-.field { display: flex; margin-top: 8px; padding: 5px; border-radius: var(--round-control); background: rgb(255 255 255 / 0.08); }
-input { flex: 1; min-width: 0; border: 0; background: none; padding-inline: 18px; color: #fff; text-align: start; }
+label { font-size: var(--size-s); color: var(--on-ink-2); }
+.field { display: flex; gap: 8px; margin-top: 8px; }
+input { flex: 1; min-width: 0; height: 44px; border: 0; border-radius: var(--round-control); background: var(--ink-2); padding-inline: 18px; color: #fff; text-align: start; }
 input::placeholder { color: rgb(255 255 255 / 0.6); }
 button { min-width: 88px; min-height: 44px; border-radius: var(--round-control); background: #fff; color: var(--ink); font-weight: 600; }
 @media (hover: hover) { button:hover:enabled { background: var(--tint); } }

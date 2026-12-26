@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatCount, formatNumber, formatWait, normalize, toMobile } from '~/utils/persian'
+import { formatCount, formatNumber, formatWait, normalize, toMobile, toPersian } from '~/utils/persian'
 
 describe('toMobile', () => {
   it.each(['09121234567', '۰۹۱۲۱۲۳۴۵۶۷', '٠٩١٢١٢٣٤٥٦٧', '+98 912 123 4567', '00989121234567', '9121234567'])('reads %s', (input) => {
@@ -25,5 +25,16 @@ describe('formatWait', () => {
     expect(formatWait(ago(0.5), now)).toBe('تازه رسیده')
     expect(formatWait(ago(23.5), now)).toBe('۲۳ ساعت')
     expect(formatWait(ago(49), now)).toBe('۲ روز')
+  })
+})
+
+describe('toPersian', () => {
+  it('turns Arabic letters and every digit into Persian ones, one for one', () => {
+    const typed = 'كوله پشتي 65 ليتر، ٤٠٪'
+    expect(toPersian(typed)).toBe('کوله پشتی ۶۵ لیتر، ۴۰٪')
+    expect(toPersian(typed)).toHaveLength(typed.length)
+  })
+  it('leaves words with Latin letters alone', () => {
+    expect(toPersian('قمقمه A4 در example.com/2024')).toBe('قمقمه A4 در example.com/2024')
   })
 })

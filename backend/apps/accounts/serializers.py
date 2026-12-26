@@ -1,12 +1,12 @@
 from django.contrib.auth.password_validation import validate_password
 from rest_framework import serializers
 
-from apps.common.fields import MobileField, PersianCharField
+from apps.common.fields import MobileField, PersianModelSerializer, PersianTextField
 
 from .models import User
 
 
-class UserSerializer(serializers.ModelSerializer):
+class UserSerializer(PersianModelSerializer):
     is_staff = serializers.BooleanField(source="runs_shop", read_only=True)
 
     class Meta:
@@ -26,7 +26,7 @@ class LoginSerializer(serializers.Serializer):
 
 
 class RegisterSerializer(LoginSerializer):
-    full_name = PersianCharField(max_length=120)
+    full_name = PersianTextField(max_length=120)
 
     def validate_phone(self, phone):
         if User.objects.filter(phone=phone).exists():

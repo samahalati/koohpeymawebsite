@@ -33,7 +33,7 @@ const print = () => window.print()
 <template>
   <div>
     <PanelHeading :title="`سفارش ${order.full_name}`" :back="{ to: '/panel/orders', label: 'سفارش‌ها' }">
-      <bdi class="code">{{ order.code }}</bdi><OrderStatusBadge :status="order.status" :label="order.status_label" />
+      <bdi class="code">{{ formatDigits(order.code) }}</bdi><OrderStatusBadge :status="order.status" :label="order.status_label" />
     </PanelHeading>
     <div class="layout">
       <div class="main">

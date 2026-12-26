@@ -48,7 +48,7 @@ async function rename() {
           <div class="inside">
             <ul><li v-for="item in current.items" :key="[item.slug, item.color, item.size].join()"><ProductThumb :image="item.image" :size="76" /><span>{{ item.name }}<small v-if="describeChoice(item)">{{ describeChoice(item) }}</small></span></li></ul>
             <dl>
-              <div><dt>سفارش</dt><dd><bdi>{{ current.code }}</bdi></dd></div>
+              <div><dt>سفارش</dt><dd><bdi>{{ formatDigits(current.code) }}</bdi></dd></div>
               <div v-if="current.tracking_code"><dt>کد رهگیری پست</dt><dd><bdi>{{ formatDigits(current.tracking_code) }}</bdi></dd></div>
               <div><dt>مبلغ</dt><dd>{{ formatNumber(current.total) }} تومان</dd></div>
             </dl>

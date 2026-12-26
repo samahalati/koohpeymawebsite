@@ -34,6 +34,13 @@ def test_search_accepts_arabic_letters(api, make_product):
     assert slugs(api.get("/api/products", {"search": "چرمي"})) == ["boot"]
 
 
+def test_search_finds_a_number_typed_with_any_digits(api, make_product):
+    make_product("day", kind="کولهٔ ۶۵ لیتری")
+    make_product("old", kind="کولهٔ 65 لیتری")
+    for typed in ("65", "۶۵", "٦٥"):
+        assert sorted(slugs(api.get("/api/products", {"search": typed}))) == ["day", "old"]
+
+
 def test_hidden_products_stay_hidden(api, make_product):
     make_product("gone", is_active=False)
     assert api.get("/api/products/gone").status_code == 404

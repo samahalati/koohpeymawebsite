@@ -16,16 +16,16 @@ const isHere = (path: string, category?: string) => (route.path === path && rout
   <header class="bar">
     <!-- the first in the row stands on the right: what the visitor does, then where they can go, and the name of the shop on the left -->
     <div class="page row">
-      <button type="button" class="tool burger" :aria-expanded="isMenuOpen" aria-label="منو" @click="isMenuOpen = true"><UiIcon name="menu" :size="24" /></button>
-      <NuxtLink :to="session.home" class="tool account" :aria-label="account"><UiIcon name="user" :size="24" /><span>{{ account }}</span></NuxtLink>
-      <button type="button" class="tool" :aria-label="`سبد خرید، ${formatNumber(cart.count)} کالا`" @click="cart.isOpen = true"><UiIcon name="cart" :size="24" /><b v-if="cart.count">{{ formatNumber(cart.count) }}</b></button>
+      <button type="button" class="tool burger" :aria-expanded="isMenuOpen" aria-label="منو" @click="isMenuOpen = true"><UiIcon name="menu" :size="20" /></button>
+      <NuxtLink :to="session.home" class="tool account" :aria-label="account"><UiIcon name="user" :size="20" /><span>{{ account }}</span></NuxtLink>
+      <button type="button" class="tool" :aria-label="`سبد خرید، ${formatNumber(cart.count)} کالا`" @click="cart.isOpen = true"><UiIcon name="cart" :size="20" /><b v-if="cart.count">{{ formatNumber(cart.count) }}</b></button>
       <SearchBox class="find" />
       <nav class="wide" aria-label="منوی اصلی">
         <div ref="host" class="categories">
           <button type="button" class="nav-link" :aria-expanded="isListOpen" @click="isListOpen = !isListOpen">دسته‌ها<UiIcon name="down" :size="14" class="turn" /></button>
           <ul v-show="isListOpen" class="list">
             <li v-for="category in categories" :key="category.slug">
-              <NuxtLink :to="{ path: '/shop', query: { category: category.slug } }" class="nav-link" :aria-current="isHere('/shop', category.slug)"><UiIcon :name="gearIcon(category.slug)" :size="28" />{{ category.name }}<small>{{ formatNumber(category.product_count) }}</small></NuxtLink>
+              <NuxtLink :to="{ path: '/shop', query: { category: category.slug } }" class="nav-link" :aria-current="isHere('/shop', category.slug)"><UiIcon :name="gearIcon(category.slug)" :size="20" />{{ category.name }}<small>{{ formatNumber(category.product_count) }}</small></NuxtLink>
             </li>
           </ul>
         </div>
@@ -35,11 +35,12 @@ const isHere = (path: string, category?: string) => (route.path === path && rout
     </div>
     <UiMenu v-model:open="isMenuOpen" label="منوی فروشگاه">
       <NuxtLink v-for="page in PAGES" :key="page.to" :to="page.to" class="nav-link" :aria-current="isHere(page.to)">{{ page.label }}</NuxtLink>
-      <p class="group">دسته‌ها</p>
-      <NuxtLink v-for="category in categories" :key="category.slug" :to="{ path: '/shop', query: { category: category.slug } }" class="nav-link" :aria-current="isHere('/shop', category.slug)"><UiIcon :name="gearIcon(category.slug)" :size="28" />{{ category.name }}</NuxtLink>
+      <UiMenuGroup title="دسته‌ها">
+        <NuxtLink v-for="category in categories" :key="category.slug" :to="{ path: '/shop', query: { category: category.slug } }" class="nav-link" :aria-current="isHere('/shop', category.slug)"><UiIcon :name="gearIcon(category.slug)" />{{ category.name }}</NuxtLink>
+      </UiMenuGroup>
       <template #foot>
-        <NuxtLink :to="session.home" class="nav-link"><UiIcon name="user" :size="24" />{{ account }}</NuxtLink>
-        <button v-if="session.user" type="button" class="nav-link" @click="signOut"><UiIcon name="exit" :size="24" />خروج از حساب</button>
+        <NuxtLink :to="session.home" class="nav-link"><UiIcon name="user" :size="20" />{{ account }}</NuxtLink>
+        <button v-if="session.user" type="button" class="nav-link" @click="signOut"><UiIcon name="exit" :size="20" />خروج از حساب</button>
       </template>
     </UiMenu>
   </header>

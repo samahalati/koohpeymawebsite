@@ -22,7 +22,7 @@ const { status, key } = useStage(canvas, async (element) => {
         <UiButton to="/about" tone="soft">دربارهٔ ما</UiButton>
       </div>
     </div>
-    <UiStepped class="panel" lower="45%" :drop="236" :from="900" />
+    <UiStepped class="panel" lower="45%" :drop="236" />
     <div class="mountain" :class="status">
       <canvas :key="key" ref="canvas" role="img" aria-label="کوه برفی سه‌بعدی که با کشیدن زاویه‌اش عوض می‌شود" />
       <img v-if="status !== 'ready'" :src="assetUrl('/journey/peak/0-small.webp')" alt="">
@@ -39,10 +39,11 @@ const { status, key } = useStage(canvas, async (element) => {
 
 <style scoped>
 /* the hiker and the peak stand in front of one big stepped shape, and the new goods lie at their feet.
-   Nothing fades out: the peak ends where the shape does, and its left end is behind the hiker */
-.hero { --top: 176px; position: relative; height: 770px; margin-top: 4px; isolation: isolate; }
+   Nothing fades out: the peak ends where the shape does, and its left end is behind the hiker.
+   --unit is one pixel of the full layout: on a smaller window the whole picture shrinks together, so the peak never slips behind the hiker */
+.hero { --unit: min(1px, 92vw / 1257); --top: calc(176 * var(--unit)); position: relative; height: calc(770 * var(--unit)); margin-top: 4px; isolation: isolate; }
 .panel { inset: var(--top) 0 0; }
-.intro { position: absolute; top: 66px; right: 0; width: 42%; }
+.intro { position: absolute; top: calc(66 * var(--unit)); right: 0; width: 42%; }
 h1 { font-size: var(--size-hero); font-weight: 700; line-height: 1.7; }
 .intro p { margin: 10px 0 22px; max-width: 46ch; color: var(--muted); font-size: var(--size-l); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px 18px; }
@@ -51,18 +52,18 @@ h1 { font-size: var(--size-hero); font-weight: 700; line-height: 1.7; }
 .mountain canvas:active { cursor: grabbing; }
 .mountain.ready canvas { opacity: 1; }
 .mountain img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.hiker { position: absolute; left: 1%; bottom: 0; height: 712px; width: auto; max-width: none; pointer-events: none; }
+.hiker { position: absolute; left: 1%; bottom: 0; height: calc(712 * var(--unit)); width: auto; max-width: none; pointer-events: none; }
 .fresh { position: absolute; inset: auto 22px 10px; }
 .fresh h2 { margin-bottom: 14px; font: 700 var(--size-l)/1.6 var(--text); }
 .fresh > ul { --item: calc((100% - 48px) / 4); --item-gap: 16px; }
 
 @media (max-width: 1180px) { .fresh > ul { --item: minmax(250px, 1fr); } }
 /* on a narrow screen the scene is a picture of its own, with the goods below it */
-@media (max-width: 960px) {
+@media (max-width: 1100px) {
   .hero { height: auto; display: grid; grid-template: auto auto auto / minmax(0, 1fr); }
   .intro { position: static; width: auto; padding-block: 18px 0; }
   .panel, .hiker { grid-area: 2 / 1 / 3 / 2; }
-  .panel { inset: 60px 0 0; border-radius: 34px; }
+  .panel { inset: 60px 0 0; border-radius: 34px; clip-path: none !important; }
   .mountain { position: relative; grid-area: 2 / 1; width: min(100%, 640px); height: 480px; clip-path: inset(0 0 0 28% round 0 0 34px); }
   .hiker { left: max(2%, 100% - 620px); height: 440px; }
   .fresh { position: relative; inset: auto; margin-top: 26px; min-width: 0; --mini: var(--surface); }

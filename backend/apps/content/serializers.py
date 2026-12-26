@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from apps.catalog.serializers import RelativeFileField
-from apps.common.fields import MobileField, PersianCharField
+from apps.common.fields import MobileField, PersianModelSerializer
 
 from .models import Article, ContactMessage
 
@@ -23,8 +23,7 @@ class SubscribeSerializer(serializers.Serializer):
     phone = MobileField()
 
 
-class ContactSerializer(serializers.ModelSerializer):
-    name = PersianCharField(max_length=120)
+class ContactSerializer(PersianModelSerializer):
     phone = MobileField()
 
     class Meta:

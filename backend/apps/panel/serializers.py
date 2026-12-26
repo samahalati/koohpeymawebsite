@@ -10,7 +10,7 @@ from apps.catalog.serializers import (
     RelativeFileField,
     SpinSerializer,
 )
-from apps.common.fields import PersianCharField
+from apps.common.fields import CodeField, PersianModelSerializer, PersianTextField
 from apps.content.models import Article, ContactMessage
 from apps.orders.models import Order, OrderItem
 from apps.orders.serializers import OrderItemSerializer, OrderSerializer
@@ -41,7 +41,7 @@ class PanelImageSerializer(serializers.ModelSerializer):
         fields = ["id", "url", "is_cutout"]
 
 
-class ProductFormSerializer(serializers.ModelSerializer):
+class ProductFormSerializer(PersianModelSerializer):
     LISTS = {"facts": ProductFact, "options": ProductOption}
 
     category = serializers.SlugRelatedField(slug_field="slug", queryset=Category.objects.all())
@@ -110,7 +110,7 @@ class ImageEntrySerializer(LayoutEntrySerializer):
 
 
 class StoryEntrySerializer(LayoutEntrySerializer):
-    caption = serializers.CharField(max_length=80, allow_blank=True, default="")
+    caption = PersianTextField(max_length=80, allow_blank=True, default="")
 
 
 class PanelStorySerializer(serializers.ModelSerializer):
@@ -121,7 +121,7 @@ class PanelStorySerializer(serializers.ModelSerializer):
         fields = ["id", "url", "caption"]
 
 
-class CategoryFormSerializer(serializers.ModelSerializer):
+class CategoryFormSerializer(PersianModelSerializer):
     image = RelativeFileField(read_only=True)
     stories = PanelStorySerializer(many=True, read_only=True)
     product_count = serializers.IntegerField(read_only=True)
@@ -161,7 +161,7 @@ class MoveSerializer(serializers.Serializer):
     """The steps staff may take. Payment itself is only ever confirmed by the bank."""
 
     status = serializers.ChoiceField([Order.Status.SHIPPED, Order.Status.DELIVERED, Order.Status.CANCELLED])
-    tracking_code = PersianCharField(max_length=40, required=False, allow_blank=True, default="")
+    tracking_code = CodeField(max_length=40, required=False, allow_blank=True, default="")
 
 
 class CustomerSerializer(serializers.Serializer):
@@ -173,7 +173,7 @@ class CustomerSerializer(serializers.Serializer):
     last_order_at = serializers.DateTimeField()
 
 
-class ArticleFormSerializer(serializers.ModelSerializer):
+class ArticleFormSerializer(PersianModelSerializer):
     cover = RelativeFileField(read_only=True)
 
     class Meta:
