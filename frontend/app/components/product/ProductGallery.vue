@@ -44,18 +44,18 @@ watch(() => [model.value?.stage, color] as const, ([stage, wanted], [, before]) 
 </template>
 
 <style scoped>
-.gallery { display: grid; gap: 16px; min-width: 0; }
+.gallery { display: flex; flex-direction: column; min-width: 0; background: var(--tint); }
 /* the height follows the width of the window alone: a window made lower must not change the picture */
-.frame { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); position: relative; height: clamp(230px, 154px + 19.5vw, 420px); border-radius: var(--round-l); background: var(--surface); overflow: hidden; }
+.frame { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); position: relative; flex: 1; min-height: clamp(230px, 134px + 24.5vw, 470px); overflow: hidden; }
 .still { min-height: 0; }
 .viewer { min-height: 0; }
 .viewer :deep(.poster), .still { padding: clamp(10px, 2.6vw, 36px); }
 .tools { position: absolute; inset: auto auto calc(14 * var(--u)) calc(14 * var(--u)); display: grid; gap: calc(8 * var(--u)); }
 .tools button { width: var(--control); height: var(--control); display: grid; place-items: center; border-radius: var(--round-control); background: #fff; }
 @media (hover: hover) { .tools button:hover { background: var(--tint); } }
-.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.row { padding: 0 max(10px, 16 * var(--u)) max(10px, 16 * var(--u)); }
 .thumbs { display: flex; flex-wrap: wrap; gap: max(6px, 10 * var(--u)); }
-.thumbs button { width: max(46px, 76 * var(--u)); height: max(46px, 76 * var(--u)); display: grid; place-items: center; padding: calc(8 * var(--f)); border-radius: var(--round-l); background: var(--surface); }
-@media (hover: hover) { .thumbs button:hover { background: var(--tint); } }
-.thumbs [aria-pressed='true'], .thumbs [aria-pressed='true']:hover { background: var(--tint-deep); }
+.thumbs button { width: max(44px, 62 * var(--u)); height: max(44px, 62 * var(--u)); display: grid; place-items: center; padding: calc(8 * var(--f)); border-radius: var(--round-l); background: var(--tint-deep); }
+@media (hover: hover) { .thumbs button:hover { background: var(--surface); } }
+.thumbs [aria-pressed='true'], .thumbs [aria-pressed='true']:hover { background: #fff; }
 </style>

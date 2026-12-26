@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { STOPS } from '~/three/journey'
+import type { ProductCard } from '~/types/shop'
+
+const { products } = defineProps<{ products: ProductCard[] }>()
 
 const track = useTemplateRef<HTMLElement>('track'), canvas = useTemplateRef<HTMLCanvasElement>('canvas')
 const view = useTemplateRef<HTMLElement>('view')
 const progress = useScrollProgress(track, view)
 const active = computed(() => Math.min(STOPS.length - 1, Math.floor(progress.value * STOPS.length)))
 const stop = computed(() => STOPS[active.value]!)
+const product = computed(() => products.find(({ slug }) => slug === stop.value.product))
 const isOpening = computed(() => progress.value < 0.05)
 /** The view opens out of a rounded card and closes back into one. */
 const opening = computed(() => Math.min(1, progress.value / 0.04, (1 - progress.value) / 0.03))
@@ -53,12 +57,12 @@ function skip() {
           <div v-else :key="stop.id" class="story">
             <h3>{{ stop.title }}</h3>
             <p>{{ stop.text }}</p>
+            <div v-if="product" class="gear"><span>{{ product.kind }} {{ product.name }}<b>{{ formatNumber(product.final_price) }} تومان</b></span><UiButton :to="`/product/${product.slug}`" tone="white">دیدن کالا</UiButton></div>
           </div>
         </Transition>
-        <p class="clock"><b>{{ stop.time }}</b><span>{{ stop.place }}</span></p>
         <ol class="stops">
-          <li v-for="({ id, place }, i) in STOPS" :key="id">
-            <button type="button" :aria-current="i === active ? 'step' : undefined" @click="goTo(i)">{{ place }}</button>
+          <li v-for="({ id, place, time }, i) in STOPS" :key="id">
+            <button type="button" :aria-current="i === active ? 'step' : undefined" @click="goTo(i)"><b>{{ time }}</b>{{ place }}</button>
           </li>
         </ol>
         <button type="button" class="skip" @click="skip">رد شدن به فروشگاه</button>
@@ -82,20 +86,24 @@ canvas.ready { opacity: 1; }
 /* the words move with the edge by `translate`, which does not lay the page out again */
 /* an even veil, the same all over: the words get their ground from the shadow around the letters */
 .shade { position: absolute; inset: 0; pointer-events: none; background: rgb(0 0 0 / 0.44); }
-.opening, .story, .clock, .stops { text-shadow: 0 1px 3px rgb(0 0 0 / 0.9); }
-.opening, .story { position: absolute; right: clamp(20px, 7vw, 110px); top: 46%; translate: calc(-1 * var(--side)) -50%; pointer-events: none; }
-h2 { font: 700 var(--size-hero)/1.5 var(--display); }
+.opening, .story, .stops { text-shadow: 0 1px 3px rgb(0 0 0 / 0.9); }
+.opening, .story { position: absolute; right: clamp(20px, 7vw, 110px); bottom: calc(clamp(28px, 8vh, 76px) + var(--under)); translate: calc(-1 * var(--side)) calc(-1 * var(--edge)); }
+.opening { pointer-events: none; }
+h2, h3 { font: 300 var(--size-hero)/1.5 var(--display); }
 .opening p { margin-top: 4px; font-size: var(--size-l); }
-.story { width: min(400px, 62vw); }
-h3 { font-size: clamp(18px, 15px + 0.8vw, 26px); font-weight: 700; }
+.story { width: min(440px, 58vw); }
 .story p { margin-top: 4px; font-size: var(--size-l); }
-.clock { position: absolute; left: clamp(12px, 5vw, 76px); bottom: calc(clamp(24px, 5vh, 52px) + var(--under)); translate: var(--side) calc(-1 * var(--edge)); line-height: 1; }
-.clock b { display: block; font: 300 clamp(26px, 19px + 1.9vw, 45px)/1 var(--display); }
-.clock span { display: block; margin-top: 6px; font-size: var(--size-m); }
-.stops { position: absolute; right: clamp(8px, 9.5vw - 29px, 110px); bottom: calc(clamp(24px, 5vh, 52px) + var(--under)); translate: calc(-0.4 * var(--side)) calc(-1 * var(--edge)); display: flex; }
-.stops button { min-height: 44px; padding: 0 clamp(4px, 1.24vw, 16px); border-top: 2px solid rgb(255 255 255 / 0.4); font-size: clamp(12px, 11.2px + 0.21vw, 14px); font-weight: 500; white-space: nowrap; text-shadow: inherit; transition: border-color 0.3s; }
-@media (hover: hover) { .stops button:hover { border-color: #fff; } }
-.stops [aria-current] { border-color: var(--accent); color: #fff; font-weight: 700; }
+.gear { display: flex; flex-wrap: wrap; align-items: center; gap: 10px max(14px, 24 * var(--u)); margin-top: 16px; font-size: var(--size-m); }
+.gear b { display: block; font-size: var(--size-l); }
+.gear .button { text-shadow: none; }
+/* the day as a scale: where you are is larger */
+.stops { position: absolute; left: clamp(12px, 5vw, 76px); top: 50%; translate: var(--side) -50%; border-inline-end: 1px solid rgb(255 255 255 / 0.5); }
+.stops button { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 10px; width: 100%; min-height: max(44px, 58 * var(--u)); padding-inline-end: 16px; font-size: var(--size-s); white-space: nowrap; text-shadow: inherit; }
+.stops button::after { content: ''; position: absolute; left: -4px; top: calc(50% - 3px); width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.stops b { font: 300 var(--size-m)/1 var(--display); transition: font-size 0.3s; }
+.stops [aria-current] b { font-size: clamp(20px, 15px + 1.1vw, 30px); }
+.stops [aria-current]::after { scale: 1.8; }
+@media (hover: hover) { .stops button:hover b { font-weight: 500; } }
 .skip { position: absolute; top: 18px; left: clamp(12px, 5vw, 76px); translate: var(--side) var(--edge); min-height: 36px; padding: 0 16px; border-radius: var(--round-control); background: rgb(0 0 0 / 0.55); font-size: var(--size-m); }
 @media (hover: hover) { .skip:hover { background: var(--ink); } }
 .rise-enter-active, .rise-leave-active { transition: opacity 0.3s, transform 0.3s; }

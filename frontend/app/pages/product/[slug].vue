@@ -35,7 +35,6 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
       <NuxtLink :to="`/shop?category=${product.category.slug}`">{{ product.category.name }}</NuxtLink>
     </nav>
     <div class="top">
-      <ProductGallery :product="product" :color="place" />
       <div class="info">
         <h1>{{ product.kind }} {{ product.name }}</h1>
         <p class="summary">{{ product.summary }}</p>
@@ -59,6 +58,7 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
         </div>
         <p class="shipping"><UiIcon name="truck" :size="20" />هزینهٔ ارسال و جمع نهایی را پیش از پرداخت می‌بینی.</p>
       </div>
+      <ProductGallery :product="product" :color="place" />
     </div>
 
     <div class="details">
@@ -83,9 +83,12 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
 .crumbs { display: flex; align-items: center; gap: 10px; padding-block: 8px; font-size: var(--size-s); color: var(--muted); }
 .crumbs a { display: inline-flex; align-items: center; min-height: 36px; }
 @media (hover: hover) { .crumbs a:hover { color: var(--brand); } }
-.top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(12px, 3vw, 44px); align-items: start; }
-.info { display: grid; gap: calc(12 * var(--f)); justify-items: start; }
-h1 { font-size: var(--size-title); }
+/* one block in two parts, as on the home page: the panel with what is chosen and paid, and the picture beside it */
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.info { display: grid; align-content: center; gap: calc(12 * var(--f)); justify-items: start; padding: max(14px, 32 * var(--u)); }
+/* what can be pressed here stands on the panel, so it is white instead of the panel's own colour */
+.info > * { --surface: var(--paper); }
+h1 { font: 300 var(--size-hero)/1.45 var(--display); }
 h2 { font-size: var(--size-l); margin-bottom: 8px; }
 .summary, .details p { color: var(--muted); max-width: 64ch; }
 .rating { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--size-m); }

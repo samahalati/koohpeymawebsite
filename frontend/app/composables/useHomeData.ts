@@ -1,3 +1,4 @@
+import { STOPS } from '~/three/journey'
 import type { Product, ProductQuery } from '~/types/shop'
 
 /** Compared with each other on the home page. One that the shop no longer sells is left out. */
@@ -5,7 +6,8 @@ const PACKS = ['pack', 'haul', 'day']
 
 /** Every shelf of the home page, asked for at once and rendered on the server. */
 const SHELVES = {
-  newest: { ordering: '-newest', page_size: 8 },
+  /** What the top of the page and the stops of the walk point at. */
+  gear: { slugs: [...new Set([...PLACES.map(({ product }) => product), ...STOPS.map(({ product }) => product)])].join(','), page_size: 12 },
   popular: { ordering: '-popular', page_size: 10 },
   weekly: { weekly_offer: true, page_size: 8 },
   sale: { on_sale: true, page_size: 8 },

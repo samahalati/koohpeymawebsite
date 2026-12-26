@@ -7,8 +7,8 @@ const shelves = computed(() => data.value?.shelves)
   <div>
     <HomeCategoryRail :models="shelves?.models ?? []" :sale="shelves?.sale ?? []" />
     <template v-if="data && shelves">
-      <HomeHero :products="shelves.newest" />
-      <HomeJourney />
+      <HomeHero :products="shelves.gear" />
+      <HomeJourney :products="shelves.gear" />
       <HomeShelf id="shop" title="پرفروش‌ها" :products="shelves.popular" more="/shop?ordering=-popular" />
       <HomeOffer :products="shelves.weekly" />
       <HomeCategories />
