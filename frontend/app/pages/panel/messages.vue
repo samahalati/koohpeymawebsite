@@ -41,14 +41,14 @@ async function remove({ id, name }: Message) {
 
 <style scoped>
 ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 14px; }
-li { display: flex; flex-direction: column; padding: 18px 20px 10px; border-radius: var(--round-m); background: var(--accent-tint); }
+li { display: flex; flex-direction: column; padding: 18px 20px 10px; border-radius: var(--round-l); background: var(--accent-tint); }
 .answered { background: var(--surface); }
 li header { display: flex; justify-content: space-between; gap: 16px; }
-li header b { font-size: 17px; }
-time { font-size: 14px; color: var(--muted); }
-li p { flex: 1; margin-block: 8px 12px; font-size: 16px; white-space: pre-line; overflow-wrap: anywhere; }
+li header b { font-size: var(--size-l); }
+time { font-size: var(--size-s); color: var(--muted); }
+li p { flex: 1; margin-block: 8px 12px; font-size: var(--size-m); white-space: pre-line; overflow-wrap: anywhere; }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.tools > * { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding-inline: clamp(8px, 3vw, 14px); border-radius: var(--round-control); background: #fff; font-weight: 700; font-size: 14px; }
+.tools > * { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding-inline: clamp(8px, 3vw, 14px); border-radius: var(--round-control); background: #fff; font-weight: 700; font-size: var(--size-s); }
 .tools > :hover { background: var(--ink); color: #fff; }
 .tools .gone { margin-inline-start: auto; padding: 0; background: none; }
 .tools .gone:hover { background: var(--danger-tint); color: var(--danger); }

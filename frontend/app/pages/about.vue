@@ -15,7 +15,7 @@
 <style scoped>
 .body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
 img { width: 100%; height: clamp(260px, 40vw, 520px); object-fit: cover; border-radius: var(--round-l); }
-p { font-size: 18px; line-height: 2.1; }
+p { font-size: var(--size-l); line-height: 2.1; }
 p + p { margin-top: 14px; }
 a { color: var(--brand); font-weight: 700; }
 a:hover { color: var(--accent-ink); }

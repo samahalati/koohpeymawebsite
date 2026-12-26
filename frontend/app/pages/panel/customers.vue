@@ -23,12 +23,12 @@ const { query, data, isBusy, error, refresh, change } = usePanelList<Customer>('
 </template>
 
 <style scoped>
-article { position: relative; padding: 18px 20px; border-radius: var(--round-m); background: var(--surface); }
+article { position: relative; padding: 18px 20px; border-radius: var(--round-l); background: var(--surface); }
 /* who came back more than twice */
 .regular { background: var(--tint); }
 article:hover { outline: 2px solid var(--ink); }
-h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round-m); }
-p, footer { font-size: 14px; color: var(--muted); }
-b { display: block; margin-top: 14px; font: 700 23px/1.4 var(--display); }
+h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round-l); }
+p, footer { font-size: var(--size-s); color: var(--muted); }
+b { display: block; margin-top: 14px; font: 700 var(--size-xl)/1.4 var(--display); }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
 </style>

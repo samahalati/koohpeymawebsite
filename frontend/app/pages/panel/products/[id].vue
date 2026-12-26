@@ -139,13 +139,13 @@ form { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; al
 .main > .card, aside > .card { display: grid; gap: 18px; }
 .card :deep(header) { margin-bottom: 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.state { font-size: 14px; color: var(--muted); }
+.state { font-size: var(--size-s); color: var(--muted); }
 .state.error { color: var(--danger); }
-.select { display: grid; gap: 6px; align-content: start; font-weight: 600; font-size: 15px; }
-.select select { min-height: var(--control); border: 1px solid var(--edge-field); border-radius: var(--round-s); font-weight: 400; font-size: 16px; }
+.select { display: grid; gap: 6px; align-content: start; font-weight: 600; font-size: var(--size-m); }
+.select select { min-height: var(--control); border: 1px solid var(--edge-field); border-radius: var(--round-s); font-weight: 400; font-size: var(--size-m); }
 /* the card keeps the shapes it has in the shop */
-.preview { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: var(--round-m); }
-.preview h2 { font: 600 14px var(--text); color: var(--muted); }
+.preview { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: var(--round-l); }
+.preview h2 { font: 600 var(--size-s) var(--text); color: var(--muted); }
 .remove { --link: var(--danger); justify-self: start; }
 @media (max-width: 1100px) { form { grid-template-columns: minmax(0, 1fr); } .preview { max-width: 330px; } }
 @media (max-width: 560px) { .pair { grid-template-columns: minmax(0, 1fr); } }

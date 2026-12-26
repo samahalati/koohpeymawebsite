@@ -17,7 +17,7 @@ const { icon = 'campfire' } = defineProps<{ title: string, text?: string, icon?:
 <style scoped>
 .notice { display: grid; justify-items: start; gap: 8px; padding-block: 24px clamp(40px, 6vw, 80px); }
 .icon { color: var(--brand); }
-.title { font-size: clamp(21px, 2.2vw, 28px); }
+.title { font-size: var(--size-title); }
 p { color: var(--muted); max-width: 52ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
 .page.notice { padding-top: clamp(40px, 6vw, 88px); }

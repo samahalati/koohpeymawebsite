@@ -49,7 +49,7 @@ async function buy(product: Product) {
 
 <style scoped>
 .scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; }
+table { border-collapse: collapse; width: 100%; font-size: var(--size-m); }
 th, td { padding: 14px 18px; text-align: start; vertical-align: top; min-width: 190px; }
 tbody tr { border-top: 1px solid var(--line); }
 tbody th, thead td { position: sticky; right: 0; min-width: 104px; width: 130px; background: var(--paper); font-weight: 600; }

@@ -120,7 +120,7 @@ defineExpose({ open })
 /* a wide screen: the open story in the middle, the others small on both sides */
 @media (min-width: 700px) {
   .stage { width: auto; height: min(100dvh - 40px, 900px); aspect-ratio: 9 / 16; perspective: none; }
-  .side { visibility: visible; border-radius: 12px; overflow: hidden; transform: translateX(calc(-1 * var(--side) * (70% + 84px + (var(--far) - 1) * (40% + 30px)))) scale(0.4); }
+  .side { visibility: visible; border-radius: var(--round-l); overflow: hidden; transform: translateX(calc(-1 * var(--side) * (70% + 84px + (var(--far) - 1) * (40% + 30px)))) scale(0.4); }
   .side.front { z-index: 1; transform: translateX(0) scale(1); }
   .jump { display: block; position: absolute; inset: 0; background: rgb(from var(--ink) r g b / 0.5); transition: background 0.2s; }
   .jump:hover { background: rgb(from var(--ink) r g b / 0.25); }

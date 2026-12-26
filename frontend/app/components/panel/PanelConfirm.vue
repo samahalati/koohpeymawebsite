@@ -25,10 +25,10 @@ watch(question, (next) => {
 </template>
 
 <style scoped>
-dialog { width: min(440px, 100% - 32px); padding: 0; border: 0; border-radius: var(--round-m); color: var(--ink); }
+dialog { width: min(440px, 100% - 32px); padding: 0; border: 0; border-radius: var(--round-l); color: var(--ink); }
 dialog::backdrop { background: rgb(from var(--ink) r g b / 0.55); }
 dialog > div { padding: 28px; }
-h2 { font-size: 19px; }
+h2 { font-size: var(--size-l); }
 p { margin-top: 8px; color: var(--muted); }
 .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 button { min-height: var(--control); padding: 6px 22px; border-radius: var(--round-control); background: var(--surface); font-weight: 600; }

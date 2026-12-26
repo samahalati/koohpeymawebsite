@@ -25,20 +25,20 @@ const photoOf = (index: number) => categories.value[index]?.stories[0]?.image ??
 
 <style scoped>
 .index { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: center; scroll-margin-top: 90px; }
-.photo { order: 1; position: relative; aspect-ratio: 4 / 5; max-height: 560px; border-radius: var(--round-m); overflow: hidden; background: var(--tint); }
+.photo { order: 1; position: relative; aspect-ratio: 4 / 5; max-height: 560px; border-radius: var(--round-l); overflow: hidden; background: var(--tint); }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.2s; }
 .photo .shown { opacity: 1; }
-h2 { margin-bottom: 10px; font-size: 17px; color: var(--muted); }
+h2 { margin-bottom: 10px; font-size: var(--size-l); color: var(--muted); }
 ul { columns: 2; column-gap: 40px; }
-a { display: flex; align-items: center; gap: 14px; min-height: 68px; padding-block: 8px; font: 700 clamp(22px, 2.3vw, 34px)/1.5 var(--display); break-inside: avoid; }
+a { display: flex; align-items: center; gap: 14px; min-height: 68px; padding-block: 8px; font: 700 var(--size-title)/1.5 var(--display); break-inside: avoid; }
 a:hover { color: var(--brand); }
 @media (min-width: 861px) { .on { color: var(--brand); } }
-small { font: 400 15px var(--text); color: var(--muted); }
+small { font: 400 var(--size-m) var(--text); color: var(--muted); }
 @media (max-width: 860px) {
   .index { grid-template-columns: minmax(0, 1fr); }
   .photo { display: none; }
   ul { column-gap: 18px; }
-  a { gap: 12px; min-height: 66px; font-size: 17px; }
+  a { gap: 12px; min-height: 66px; font-size: var(--size-l); }
   small { display: none; }
 }
 </style>

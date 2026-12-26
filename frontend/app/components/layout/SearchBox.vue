@@ -41,16 +41,16 @@ function submit() {
 </template>
 
 <style scoped>
-.search { position: relative; display: flex; align-items: center; height: 48px; border: 1px solid var(--edge-field); border-radius: var(--round-control); background: var(--paper); }
-input { flex: 1; min-width: 0; height: 100%; padding: 0 4px; border: 0; background: none; font-size: 15px; outline: 0; }
+.search { position: relative; display: flex; align-items: center; height: var(--control); border: 1px solid var(--edge-field); border-radius: var(--round-control); background: var(--paper); }
+input { flex: 1; min-width: 0; height: 100%; padding: 0 4px; border: 0; background: none; font-size: var(--size-m); outline: 0; }
 .search:focus-within { outline: 3px solid var(--brand); }
 input::placeholder { color: var(--muted); }
 input::-webkit-search-cancel-button { display: none; }
-button { order: -1; width: 50px; height: 48px; display: grid; place-items: center; }
+button { order: -1; width: var(--control); height: var(--control); display: grid; place-items: center; }
 button:hover { color: var(--brand); }
-.results { position: absolute; z-index: 5; inset: calc(100% + 10px) 0 auto; min-width: 280px; padding: 10px; background: #fff; border-radius: var(--round-m); border: 1px solid var(--line); box-shadow: var(--lift); }
+.results { position: absolute; z-index: 5; inset: calc(100% + 10px) 0 auto; min-width: 280px; padding: 10px; background: #fff; border-radius: var(--round-l); border: 1px solid var(--line); box-shadow: var(--lift); }
 .results :deep(.mini) { padding: 6px 10px; border-radius: var(--round-s); }
 .results :deep(.mini:hover) { background: var(--surface); }
 .results :deep(.picture) { flex-basis: 56px; height: 60px; }
-p { padding: 12px; font-size: 15px; color: var(--muted); }
+p { padding: 12px; font-size: var(--size-m); color: var(--muted); }
 </style>

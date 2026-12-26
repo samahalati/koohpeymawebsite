@@ -41,14 +41,14 @@ const lines = computed(() => cart.quote?.lines ?? [])
 <style scoped>
 .sheet { height: 100%; display: flex; flex-direction: column; padding: 22px clamp(18px, 5vw, 28px); }
 header { display: flex; justify-content: space-between; align-items: center; }
-h2 { font-size: 21px; }
+h2 { font-size: var(--size-xl); }
 .icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
 .icon:hover:enabled { background: var(--tint); }
 ul { flex: 1; overflow-y: auto; margin-block: 10px; }
 li { display: flex; gap: 16px; padding-block: 12px; }
 .picture { flex: 0 0 92px; height: 100px; padding: 8px; background: var(--surface); border-radius: var(--round-s); }
 .choice { color: var(--muted); }
-li > div { flex: 1; display: grid; gap: 4px; font-size: 15px; }
+li > div { flex: 1; display: grid; gap: 4px; font-size: var(--size-m); }
 .empty { flex: 1; display: grid; place-content: center; justify-items: center; gap: 18px; }
 .note { margin-top: 10px; padding: 8px 16px; border-radius: var(--round-s); background: var(--accent-tint); }
 .note button { margin-inline: 0; }

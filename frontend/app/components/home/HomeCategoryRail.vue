@@ -33,7 +33,7 @@ const circles = computed(() => stories.value.map(story => ({ ...story, isSeen: s
 <style scoped>
 .rail { margin-top: 16px; }
 .rail > ul { --item: minmax(88px, 1fr); --item-gap: 8px; scrollbar-width: none; padding-bottom: 4px; }
-.circle { display: grid; justify-items: center; align-content: start; gap: 8px; font-size: 14px; white-space: nowrap; border-radius: 14px; }
+.circle { display: grid; justify-items: center; align-content: start; gap: 8px; font-size: var(--size-s); white-space: nowrap; border-radius: var(--round-l); }
 .circle span { width: 82px; height: 82px; padding: 4px; border: 3px solid var(--accent); border-radius: 50%; }
 .seen span { border-color: var(--line); }
 .circle img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--tint); }

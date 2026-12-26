@@ -31,13 +31,13 @@ const CREDITS = [
 <style scoped>
 .footer { margin-top: var(--gap-section); padding-block: 56px 26px; background: var(--ink); color: #fff; }
 .top { display: grid; grid-template-columns: repeat(3, auto) minmax(250px, 340px) auto; justify-content: space-between; gap: 36px; align-items: start; }
-h2 { margin-bottom: 8px; font: 700 17px/1.6 var(--text); }
+h2 { margin-bottom: 8px; font: 700 var(--size-l)/1.6 var(--text); }
 nav { display: grid; }
 nav a { min-height: 42px; display: flex; align-items: center; color: var(--on-ink-2); white-space: nowrap; }
 nav a:hover, .credits a:hover { color: var(--accent); }
 /* the logo's dark green needs a light ground */
 .logo { --logo: 84px; justify-self: end; padding: 12px 16px; border-radius: var(--round-s); background: #fff; }
-.credits { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--ink-2); font-size: 13px; color: var(--on-ink-2); }
+.credits { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--ink-2); font-size: var(--size-s); color: var(--on-ink-2); }
 .credits a { display: inline-block; padding-block: 6px; }
 @media (max-width: 1000px) { .top { grid-template-columns: repeat(3, 1fr); } .news { grid-column: span 2; } }
 @media (max-width: 620px) { .top { grid-template-columns: 1fr 1fr; } .news, .logo { grid-column: 1 / -1; } }

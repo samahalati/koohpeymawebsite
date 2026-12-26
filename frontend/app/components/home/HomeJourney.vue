@@ -72,30 +72,31 @@ canvas:active { cursor: grabbing; }
 canvas.ready { opacity: 1; }
 .still { opacity: 0; transition: opacity 0.7s; }
 .still.shown { opacity: 1; }
-.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to left, rgb(from var(--ink) r g b / 0.74), rgb(from var(--ink) r g b / 0.42) 24%, transparent 48%), linear-gradient(to top, rgb(from var(--ink) r g b / 0.62), transparent 32%); }
-.opening, .story { position: absolute; right: clamp(20px, 7vw, 110px); top: 46%; translate: 0 -50%; pointer-events: none; text-shadow: 0 2px 24px rgb(from var(--ink) r g b / 0.5); }
+/* an even veil, the same all over: the words get their ground from the shadow around the letters */
+.shade { position: absolute; inset: 0; pointer-events: none; background: rgb(from var(--ink) r g b / 0.4); }
+.opening, .story, .clock, .stops { text-shadow: 0 0 2px rgb(from var(--ink) r g b / 0.8), 0 0 8px rgb(from var(--ink) r g b / 0.8), 0 0 16px rgb(from var(--ink) r g b / 0.8), 0 0 32px rgb(from var(--ink) r g b / 0.7); }
+.opening, .story { position: absolute; right: clamp(20px, 7vw, 110px); top: 46%; translate: 0 -50%; pointer-events: none; }
 h2 { font-size: clamp(38px, 5.4vw, 82px); font-weight: 700; line-height: 1.4; }
-.opening p { margin-top: 14px; font-size: 18px; }
+.opening p { margin-top: 14px; font-size: var(--size-l); }
 .story { width: min(400px, 78vw); }
 h3 { font-size: clamp(27px, 3vw, 44px); font-weight: 700; }
-.story p { margin-top: 10px; font-size: clamp(16px, 1.3vw, 19px); }
+.story p { margin-top: 10px; font-size: var(--size-l); }
 .clock { position: absolute; left: calc(clamp(20px, 5vw, 76px) + var(--side)); bottom: calc(clamp(24px, 5vh, 52px) + var(--edge)); line-height: 1; }
 .clock b { display: block; font: 300 clamp(50px, 7vw, 104px)/1 var(--display); }
-.clock span { display: block; margin-top: 12px; font-size: 16px; }
+.clock span { display: block; margin-top: 12px; font-size: var(--size-m); }
 .stops { position: absolute; right: clamp(20px, 7vw, 110px); bottom: calc(clamp(24px, 5vh, 52px) + var(--edge)); display: flex; }
-.stops button { min-height: 44px; padding: 0 16px; border-top: 2px solid rgb(255 255 255 / 0.4); font-size: 15px; color: rgb(255 255 255 / 0.88); transition: border-color 0.3s; }
+.stops button { min-height: 44px; padding: 0 16px; border-top: 2px solid rgb(255 255 255 / 0.4); font-size: var(--size-m); font-weight: 500; text-shadow: inherit; transition: border-color 0.3s; }
 .stops button:hover { border-color: #fff; }
 .stops [aria-current] { border-color: var(--accent); color: #fff; font-weight: 700; }
-.skip { position: absolute; top: calc(18px + var(--edge)); left: calc(clamp(20px, 5vw, 76px) + var(--side)); min-height: 44px; padding: 0 20px; border-radius: 99px; background: rgb(from var(--ink) r g b / 0.6); font-size: 14px; }
+.skip { position: absolute; top: calc(18px + var(--edge)); left: calc(clamp(20px, 5vw, 76px) + var(--side)); min-height: 44px; padding: 0 20px; border-radius: var(--round-control); background: rgb(from var(--ink) r g b / 0.6); font-size: var(--size-m); }
 .skip:hover { background: var(--brand); }
 .rise-enter-active, .rise-leave-active { transition: opacity 0.3s, transform 0.3s; }
 .rise-enter-from { opacity: 0; transform: translateY(26px); }
 .rise-leave-to { opacity: 0; transform: translateY(-18px); }
 @media (max-width: 820px) {
-  .shade { background: linear-gradient(rgb(from var(--ink) r g b / 0.76), rgb(from var(--ink) r g b / 0.5) 26%, transparent 46%), linear-gradient(to top, rgb(from var(--ink) r g b / 0.8), transparent 34%); }
   .opening, .story { right: calc(20px + var(--side)); top: calc(88px + var(--edge)); translate: none; }
   .stops { right: calc(8px + var(--side)); left: calc(8px + var(--side)); bottom: calc(16px + var(--edge)); justify-content: space-between; }
-  .stops button { padding: 0 5px; font-size: 13px; }
+  .stops button { padding: 0 3px; font-size: var(--size-s); }
   .clock { left: auto; right: calc(20px + var(--side)); bottom: calc(82px + var(--edge)); }
 }
 </style>

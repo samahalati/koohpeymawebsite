@@ -29,11 +29,11 @@ const { isBusy, refusal, fields, submit } = useSubmit(async () => {
 <style scoped>
 .narrow { max-width: 480px; }
 .switch { display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: var(--round-control); background: var(--tint); margin-bottom: 24px; }
-.switch button { min-height: 46px; border-radius: var(--round-control); }
+.switch button { min-height: var(--control); border-radius: var(--round-control); }
 .switch [aria-pressed='true'] { background: #fff; font-weight: 700; }
 form { display: grid; gap: 18px; }
-form > button { min-height: 54px; border-radius: var(--round-control); background: var(--ink); color: #fff; font-weight: 700; }
+form > button { min-height: var(--control); border-radius: var(--round-control); background: var(--ink); color: #fff; font-weight: 700; }
 form > button:hover:enabled { background: var(--brand); }
 .error { color: var(--danger); }
-.demo { padding: 12px 18px; border-radius: var(--round-s); background: var(--accent-tint); font-size: 14px; }
+.demo { padding: 12px 18px; border-radius: var(--round-s); background: var(--accent-tint); font-size: var(--size-s); }
 </style>

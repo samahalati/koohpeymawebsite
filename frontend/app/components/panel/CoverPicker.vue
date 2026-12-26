@@ -21,9 +21,9 @@ function take([chosen]: File[]) {
 
 <style scoped>
 .cover { display: grid; gap: 10px; align-content: start; }
-b { font-weight: 600; font-size: 15px; }
+b { font-weight: 600; font-size: var(--size-m); }
 img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--round-s); }
 .round img { width: 150px; aspect-ratio: 1; border-radius: 50%; justify-self: center; }
 .cover :deep(.drop) { min-height: 96px; }
-p { font-size: 14px; color: var(--danger); }
+p { font-size: var(--size-s); color: var(--danger); }
 </style>

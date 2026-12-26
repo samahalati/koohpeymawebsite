@@ -22,12 +22,12 @@ function type(event: Event) {
 
 <style scoped>
 .number { display: grid; gap: 6px; align-content: start; min-width: 0; }
-label { font-weight: 600; font-size: 15px; }
+label { font-weight: 600; font-size: var(--size-m); }
 span { position: relative; }
-input { width: 100%; min-height: var(--control); padding: 10px 18px; border: 1px solid var(--edge-field); border-radius: var(--round-s); background: #fff; font-size: 16px; }
+input { width: 100%; min-height: var(--control); padding: 10px 18px; border: 1px solid var(--edge-field); border-radius: var(--round-s); background: #fff; font-size: var(--size-m); }
 input:hover { border-color: var(--muted); }
-small { position: absolute; inset-block: 0; inset-inline-end: 16px; display: grid; place-items: center; color: var(--muted); font-size: 14px; pointer-events: none; }
-p { font-size: 14px; line-height: 1.7; color: var(--muted); }
+small { position: absolute; inset-block: 0; inset-inline-end: 16px; display: grid; place-items: center; color: var(--muted); font-size: var(--size-s); pointer-events: none; }
+p { font-size: var(--size-s); line-height: 1.7; color: var(--muted); }
 .invalid input { border-color: var(--danger); }
 .invalid p { color: var(--danger); }
 </style>

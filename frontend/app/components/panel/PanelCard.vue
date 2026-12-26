@@ -16,14 +16,14 @@ const { tone = 'surface' } = defineProps<{ title?: string, icon?: PanelIconName,
 </template>
 
 <style scoped>
-.card { min-width: 0; padding: 22px 24px 24px; border-radius: var(--round-m); }
+.card { min-width: 0; padding: 22px 24px 24px; border-radius: var(--round-l); }
 .surface { background: var(--surface); }
 .tint { background: var(--tint); }
 .accent { background: var(--accent); --icon-fill: #fff; --link: currentColor; }
 .ink { background: var(--ink); --link: currentColor; color: #fff; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 h2 { display: flex; align-items: center; gap: 10px; }
-p { font-size: 14px; }
+p { font-size: var(--size-s); }
 .surface p, .tint p { color: var(--muted); }
 @media (max-width: 560px) { .card { padding: 18px 16px; } }
 </style>

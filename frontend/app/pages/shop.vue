@@ -81,23 +81,23 @@ async function goTo(page: number) {
 .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 44px; align-items: start; }
 aside { display: grid; gap: 26px; }
 aside section { display: grid; gap: 2px; }
-h2 { margin-bottom: 4px; font: 700 16px/1.6 var(--text); }
+h2 { margin-bottom: 4px; font: 700 var(--size-m)/1.6 var(--text); }
 aside h2 { padding-inline: 14px; }
 aside button { width: 100%; justify-content: space-between; }
 aside button span { display: inline-flex; align-items: center; gap: 10px; }
-small { font-size: 13px; opacity: 0.8; }
+small { font-size: var(--size-s); opacity: 0.8; }
 .bar { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .bar p { color: var(--muted); }
-.bar label { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; font-size: 15px; }
-select { min-height: 46px; border: 1px solid var(--edge-field); border-radius: var(--round-control); font-size: 16px; }
-.toggle { display: none; align-items: center; gap: 8px; min-height: 46px; padding-inline: 18px; border-radius: var(--round-control); background: var(--tint); font-weight: 600; }
+.bar label { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; font-size: var(--size-m); }
+select { min-height: var(--control); border: 1px solid var(--edge-field); border-radius: var(--round-control); font-size: var(--size-m); }
+.toggle { display: none; align-items: center; gap: 8px; min-height: var(--control); padding-inline: 18px; border-radius: var(--round-control); background: var(--tint); font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-.chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 16px 12px; border-radius: var(--round-control); background: var(--tint); font-size: 14px; }
+.chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 16px 12px; border-radius: var(--round-control); background: var(--tint); font-size: var(--size-s); }
 .chips button:hover { background: var(--accent); }
-.chips a { margin-inline: 0; font-size: 14px; }
+.chips a { margin-inline: 0; font-size: var(--size-s); }
 .busy { opacity: 0.5; }
 .pages { display: flex; justify-content: center; gap: 8px; margin-top: 34px; }
-.pages button { width: 46px; height: 46px; border-radius: var(--round-control); background: var(--surface); }
+.pages button { width: var(--control); height: var(--control); border-radius: var(--round-control); background: var(--surface); }
 .pages button:hover { background: var(--tint); }
 .pages [aria-current] { background: var(--ink); color: #fff; }
 @media (max-width: 900px) {

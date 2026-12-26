@@ -43,8 +43,8 @@ const { status, key } = useStage(canvas, async (element) => {
 .hero { --top: 176px; position: relative; height: 770px; margin-top: 4px; isolation: isolate; }
 .panel { inset: var(--top) 0 0; }
 .intro { position: absolute; top: 66px; right: 0; width: 42%; }
-h1 { font-size: clamp(29px, 3.2vw, 46px); font-weight: 700; line-height: 1.7; }
-.intro p { margin: 10px 0 22px; max-width: 46ch; color: var(--muted); font-size: 17px; }
+h1 { font-size: var(--size-hero); font-weight: 700; line-height: 1.7; }
+.intro p { margin: 10px 0 22px; max-width: 46ch; color: var(--muted); font-size: var(--size-l); }
 .actions { display: flex; flex-wrap: wrap; gap: 10px 18px; }
 .mountain { position: absolute; left: 0; top: 0; width: 55%; height: 100%; clip-path: inset(0 0 0 28%); }
 .mountain canvas { width: 100%; height: 100%; cursor: grab; opacity: 0; transition: opacity 0.8s; touch-action: pan-y; }
@@ -53,7 +53,7 @@ h1 { font-size: clamp(29px, 3.2vw, 46px); font-weight: 700; line-height: 1.7; }
 .mountain img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .hiker { position: absolute; left: 1%; bottom: 0; height: 712px; width: auto; max-width: none; pointer-events: none; }
 .fresh { position: absolute; inset: auto 22px 10px; }
-.fresh h2 { margin-bottom: 14px; font: 700 18px/1.6 var(--text); }
+.fresh h2 { margin-bottom: 14px; font: 700 var(--size-l)/1.6 var(--text); }
 .fresh > ul { --item: calc((100% - 48px) / 4); --item-gap: 16px; }
 
 @media (max-width: 1180px) { .fresh > ul { --item: minmax(250px, 1fr); } }

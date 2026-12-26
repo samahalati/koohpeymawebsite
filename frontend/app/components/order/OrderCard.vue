@@ -24,18 +24,18 @@ defineProps<{ order: Order }>()
 </template>
 
 <style scoped>
-.order { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: var(--round-m); background: var(--surface); }
+.order { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: var(--round-l); background: var(--surface); }
 header, footer { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
-h3 { font: 700 17px/1.6 var(--text); }
-time, footer span, small { color: var(--muted); font-size: 14px; }
+h3 { font: 700 var(--size-l)/1.6 var(--text); }
+time, footer span, small { color: var(--muted); font-size: var(--size-s); }
 ul { flex: 1; display: grid; align-content: start; gap: 8px; }
 li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
 li a { line-height: 1.6; font-weight: 600; }
 li a:hover { color: var(--brand); }
 li small { display: block; font-weight: 400; }
-li b { font-size: 14px; }
-.parcel { padding: 10px 14px; border-radius: var(--round-s); background: #fff; font-size: 15px; }
+li b { font-size: var(--size-s); }
+.parcel { padding: 10px 14px; border-radius: var(--round-s); background: #fff; font-size: var(--size-m); }
 .parcel bdi { font-weight: 700; }
 footer { align-items: baseline; }
-footer b { font-size: 19px; white-space: nowrap; }
+footer b { font-size: var(--size-l); white-space: nowrap; }
 </style>

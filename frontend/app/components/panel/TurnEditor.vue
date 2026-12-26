@@ -81,16 +81,16 @@ const dropModel = () => { turn.value = { ...turn.value, model: null, modelUrl: n
 .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; width: 100%; }
 .view { display: grid; align-content: start; gap: 8px; min-width: 0; }
 .stage { height: 300px; border-radius: var(--round-s); background: var(--tint); }
-.view p { font-size: 14px; color: var(--muted); }
+.view p { font-size: var(--size-s); color: var(--muted); }
 .view .error { color: var(--danger); }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; }
-.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: #fff; font-size: 14px; font-weight: 600; }
+.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: #fff; font-size: var(--size-s); font-weight: 600; }
 .tools button:hover { background: var(--tint); }
 .gone { color: var(--danger); }
 progress { width: 100%; height: 8px; accent-color: var(--brand); }
-.guide { display: grid; align-content: start; gap: 12px; counter-reset: step; font-size: 15px; }
+.guide { display: grid; align-content: start; gap: 12px; counter-reset: step; font-size: var(--size-m); }
 .guide li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; counter-increment: step; }
-.guide li::before { content: counter(step, persian); height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--tint); font-size: 14px; font-weight: 700; }
-.both { padding: 8px 16px; border-radius: var(--round-s); background: var(--accent-tint); font-size: 14px; }
+.guide li::before { content: counter(step, persian); height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--tint); font-size: var(--size-s); font-weight: 700; }
+.both { padding: 8px 16px; border-radius: var(--round-s); background: var(--accent-tint); font-size: var(--size-s); }
 @media (max-width: 760px) { .columns { grid-template-columns: minmax(0, 1fr); } }
 </style>

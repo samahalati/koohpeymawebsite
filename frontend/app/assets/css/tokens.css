@@ -24,10 +24,17 @@
   --text: 'Vazirmatn Variable', sans-serif;
 
   --page: min(1300px, 100% - 2 * clamp(16px, 4vw, 56px));
-  --round-l: 12px;        /* large pictures and blocks */
-  --round-m: 10px;
-  --round-s: 6px;
-  --round-control: 8px;   /* buttons; the panel sets its own in layouts/panel.vue */
+  /* six sizes of type, one height for what can be pressed, three corners: nothing in between */
+  --size-s: 14px;         /* labels and side notes; nothing is smaller */
+  --size-m: 16px;         /* text, fields, buttons, menus */
+  --size-l: 18px;         /* names of cards, first lines */
+  --size-xl: 22px;        /* headings of blocks */
+  --size-title: clamp(26px, 2.6vw, 34px); /* pages and sections */
+  --size-hero: clamp(32px, 3.6vw, 50px);  /* once on a screen */
+  --control: 48px;        /* the panel is denser: 44px and 15px text, set in layouts/panel.vue */
+  --round-l: 12px;        /* pictures, cards and blocks */
+  --round-control: 8px;   /* buttons and fields */
+  --round-s: 6px;         /* badges, small photos */
   --gap-section: clamp(64px, 8vw, 112px);
   --lift: 0 18px 40px -22px rgb(from var(--ink) r g b / 0.28); /* only for what floats over the page */
 }

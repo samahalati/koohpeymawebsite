@@ -105,24 +105,24 @@ form.next button { margin-top: 32px; }
 .note { margin-top: 22px; color: var(--on-ink); }
 .items { display: grid; gap: 10px; }
 .items li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 7em; align-items: center; gap: 16px; padding: 10px 18px 10px 10px; padding-inline: 10px 18px; border-radius: var(--round-s); background: #fff; }
-.items small { display: block; font-size: 14px; font-weight: 700; color: var(--accent-ink); }
+.items small { display: block; font-size: var(--size-s); font-weight: 700; color: var(--accent-ink); }
 .items :deep(img) { background: var(--surface); }
 .items li > b, dd { text-align: end; }
-.quantity { color: var(--muted); font-size: 14px; }
+.quantity { color: var(--muted); font-size: var(--size-s); }
 dl { display: grid; gap: 6px; margin-top: 16px; padding-inline: 10px 18px; }
 dl div { display: flex; justify-content: space-between; }
 dt { color: var(--muted); }
-.total { font-size: 18px; font-weight: 700; }
+.total { font-size: var(--size-l); font-weight: 700; }
 .total dt { color: inherit; }
 address { display: grid; gap: 4px; font-style: normal; }
 address a { width: max-content; color: var(--brand); }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: #fff; font-size: 14px; font-weight: 600; }
+.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: #fff; font-size: var(--size-s); font-weight: 600; }
 .tools button:hover { background: var(--ink); color: #fff; }
-.times { font-size: 14px; color: var(--muted); }
+.times { font-size: var(--size-s); color: var(--muted); }
 .cancel { --link: var(--danger); justify-self: start; }
 @media (max-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .next { flex-direction: column; align-items: stretch; } form.next button { margin-top: 0; } .items li { grid-template-columns: auto minmax(0, 1fr); } .quantity { grid-column: 2; } .items li > b { grid-column: 2; text-align: start; } }
 /* only the parcel's label goes on paper */
-@media print { .main, .times, .cancel, .tools, :deep(header) { display: none !important; } .layout { display: block; } address { font-size: 20px; } }
+@media print { .main, .times, .cancel, .tools, :deep(header) { display: none !important; } .layout { display: block; } address { font-size: var(--size-xl); } }
 </style>

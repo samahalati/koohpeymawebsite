@@ -11,7 +11,7 @@ defineProps<{ price: number, finalPrice: number }>()
 
 <style scoped>
 .price { display: inline-flex; flex-direction: column; line-height: 1.35; white-space: nowrap; }
-s { font-size: 13px; color: var(--muted); }
-b { font-weight: 700; font-size: 16px; }
-small { font-size: 13px; font-weight: 400; color: var(--muted); margin-inline-start: 5px; }
+s { font-size: var(--size-s); color: var(--muted); }
+b { font-weight: 700; font-size: var(--size-m); }
+small { font-size: var(--size-s); font-weight: 400; color: var(--muted); margin-inline-start: 5px; }
 </style>

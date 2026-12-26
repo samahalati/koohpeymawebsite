@@ -20,5 +20,5 @@ defineProps<{ product: ProductCard }>()
 .mini:hover b { color: var(--brand); }
 .picture { flex: 0 0 76px; height: 84px; }
 .text { display: grid; min-width: 0; line-height: 1.6; }
-.kind { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kind { font-size: var(--size-s); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

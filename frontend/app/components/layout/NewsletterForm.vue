@@ -22,11 +22,11 @@ async function subscribe() {
 </template>
 
 <style scoped>
-label { font-size: 15px; }
+label { font-size: var(--size-m); }
 .field { display: flex; margin-top: 8px; padding: 5px; border-radius: var(--round-control); background: rgb(255 255 255 / 0.08); }
 input { flex: 1; min-width: 0; border: 0; background: none; padding-inline: 18px; color: #fff; text-align: start; }
 input::placeholder { color: rgb(255 255 255 / 0.6); }
 button { min-width: 88px; min-height: 44px; border-radius: var(--round-control); background: #fff; color: var(--ink); font-weight: 600; }
 button:hover:enabled { background: var(--accent); }
-p { color: var(--accent); font-size: 14px; }
+p { color: var(--accent); font-size: var(--size-s); }
 </style>

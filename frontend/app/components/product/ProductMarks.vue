@@ -15,7 +15,7 @@ const { isSaved, isCompared, toggleSaved, toggleCompare } = useProductActions(()
 <style scoped>
 .marks { display: grid; }
 /* a small plate, so the sign is seen over a dark photo too; the button around it stays easy to hit */
-button { width: 44px; height: 44px; padding: 5px; display: grid; place-items: center; border-radius: 13px; background: var(--surface) content-box; }
+button { width: 44px; height: 44px; padding: 5px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface) content-box; }
 button:hover { background-color: #fff; }
 button[aria-pressed='true'] { color: var(--brand); }
 </style>

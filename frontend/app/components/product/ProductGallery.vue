@@ -51,7 +51,7 @@ watch(() => [model.value?.stage, color] as const, ([stage, wanted], [, before]) 
 .viewer { min-height: 0; }
 .viewer :deep(.poster), .still { padding: clamp(12px, 3vw, 36px); }
 .tools { position: absolute; inset: auto auto 14px 14px; display: grid; gap: 8px; }
-.tools button { width: 46px; height: 46px; display: grid; place-items: center; border-radius: var(--round-control); background: #fff; }
+.tools button { width: var(--control); height: var(--control); display: grid; place-items: center; border-radius: var(--round-control); background: #fff; }
 .tools button:hover { background: var(--accent); }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .thumbs { display: flex; flex-wrap: wrap; gap: 10px; }

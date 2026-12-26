@@ -17,8 +17,8 @@ const attributes = computed(() => (to ? { to } : href ? { href } : { type }))
 <style scoped>
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: var(--control, 50px); padding: 6px 24px; border-radius: var(--round-control);
-  font-weight: 700; font-size: 15px; white-space: nowrap; transition: background 0.15s, color 0.15s, border-color 0.15s, scale 0.12s;
+  min-height: var(--control); padding: 6px 24px; border-radius: var(--round-control);
+  font-weight: 700; font-size: var(--size-m); white-space: nowrap; transition: background 0.15s, color 0.15s, border-color 0.15s, scale 0.12s;
 }
 .ink { background: var(--ink); color: #fff; }
 .ink:hover { background: var(--brand); }

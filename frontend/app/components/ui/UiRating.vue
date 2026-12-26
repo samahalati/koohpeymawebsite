@@ -11,7 +11,7 @@ defineProps<{ rating: number | null }>()
 </template>
 
 <style scoped>
-.rating { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; white-space: nowrap; }
+.rating { display: inline-flex; align-items: center; gap: 4px; font-size: var(--size-s); white-space: nowrap; }
 svg { color: var(--accent-deep); }
-.empty { color: var(--muted); font-size: 13px; }
+.empty { color: var(--muted); font-size: var(--size-s); }
 </style>

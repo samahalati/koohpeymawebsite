@@ -17,14 +17,14 @@ defineProps<{ title: string, text?: string, back?: { to: string, label: string }
 <style scoped>
 header { margin-bottom: 20px; }
 .pinned { position: sticky; z-index: 6; top: var(--bar); margin-bottom: 14px; padding-block: 10px 12px; background: var(--paper); }
-.back { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; color: var(--muted); }
+.back { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: var(--size-s); color: var(--muted); }
 .back:hover { color: var(--brand); }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
-h1 { font-size: 24px; }
-.pinned h1 { font-size: 21px; }
+h1 { font-size: var(--size-xl); }
+.pinned h1 { font-size: var(--size-xl); }
 @media (max-width: 640px) {
   .pinned .row { flex-wrap: nowrap; }
-  .pinned h1 { font-size: 17px; }
+  .pinned h1 { font-size: var(--size-l); }
   .pinned .tools { flex: none; }
   .pinned .tools :deep(a) { display: none; }
 }

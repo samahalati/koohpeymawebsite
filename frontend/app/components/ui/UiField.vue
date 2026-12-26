@@ -27,11 +27,11 @@ function type(event: Event) {
 
 <style scoped>
 .field { display: grid; gap: 6px; align-content: start; min-width: 0; }
-label { font-weight: 600; font-size: 15px; }
-input, textarea { width: 100%; min-height: var(--control, 52px); padding: 10px 18px; border: 1px solid var(--edge-field); border-radius: var(--round-s); background: #fff; font-size: 16px; transition: border-color 0.2s; }
+label { font-weight: 600; font-size: var(--size-m); }
+input, textarea { width: 100%; min-height: var(--control, 52px); padding: 10px 18px; border: 1px solid var(--edge-field); border-radius: var(--round-s); background: #fff; font-size: var(--size-m); transition: border-color 0.2s; }
 input:hover, textarea:hover { border-color: var(--muted); }
 textarea { resize: vertical; }
-p { font-size: 14px; line-height: 1.7; color: var(--muted); }
+p { font-size: var(--size-s); line-height: 1.7; color: var(--muted); }
 .invalid input, .invalid textarea { border-color: var(--danger); }
 .invalid p { color: var(--danger); }
 </style>

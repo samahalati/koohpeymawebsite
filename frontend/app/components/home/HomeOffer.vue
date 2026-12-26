@@ -23,7 +23,7 @@ const endsAt = computed(() => products[0]?.offer_ends_at)
 <style scoped>
 .offer { padding-block: 44px 30px; background: var(--accent); }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-bottom: 24px; }
-h2 { font-size: clamp(25px, 2.8vw, 40px); }
+h2 { font-size: var(--size-title); }
 .link { --link: currentColor; margin-inline: auto -12px; }
 ul { --card-pad: 12px 12px 16px; --item: max(236px, (100% - 60px) / 4); }
 </style>

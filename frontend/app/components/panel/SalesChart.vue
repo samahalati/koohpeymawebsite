@@ -96,27 +96,27 @@ function walk(event: KeyboardEvent) {
 </template>
 
 <style scoped>
-.legend { display: flex; gap: 20px; margin-block: 8px 4px; font-size: 13px; color: var(--on-ink-2); }
+.legend { display: flex; gap: 20px; margin-block: 8px 4px; font-size: var(--size-s); color: var(--on-ink-2); }
 .legend li::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-inline-end: 7px; vertical-align: -1px; background: #37626b; border: 1.5px solid #9fc3c8; }
 .legend .now::before { background: var(--accent); border-color: var(--accent); }
 .chart { position: relative; min-height: 230px; }
 line { stroke: #1f4a53; }
 .cursor { stroke: #fff; }
-text { direction: rtl; font: 12px var(--text); fill: #b5cdd0; }
+text { direction: rtl; font: 13px var(--text); fill: #b5cdd0; }
 path.before { fill: #37626b; }
 path.now { fill: var(--accent); }
 .edge { fill: none; stroke: #9fc3c8; stroke-width: 1.5; }
 circle { stroke: var(--ink); stroke-width: 2; }
 circle.now { fill: #fff; }
 circle.before { fill: #9fc3c8; }
-.tip { position: absolute; top: 0; translate: -50% 0; width: 200px; display: grid; gap: 2px; padding: 10px 14px; border-radius: 10px; background: #fff; color: var(--muted); font-size: 13px; pointer-events: none; }
+.tip { position: absolute; top: 0; translate: -50% 0; width: 200px; display: grid; gap: 2px; padding: 10px 14px; border-radius: var(--round-l); background: #fff; color: var(--muted); font-size: var(--size-s); pointer-events: none; }
 .tip div { display: flex; justify-content: space-between; gap: 10px; }
 .tip .day, .tip dd { color: var(--ink); font-weight: 700; }
 details { margin-top: 4px; }
-summary { width: max-content; min-height: 44px; margin-inline: -12px; padding: 9px 12px; border-radius: var(--round-control); font-size: 14px; font-weight: 700; cursor: pointer; }
+summary { width: max-content; min-height: 44px; margin-inline: -12px; padding: 9px 12px; border-radius: var(--round-control); font-size: var(--size-s); font-weight: 700; cursor: pointer; }
 summary:hover { background: var(--ink-2); }
-.table { max-height: 240px; padding-inline: 14px; overflow-y: auto; border-radius: 10px; background: #fff; color: var(--ink); }
+.table { max-height: 240px; padding-inline: 14px; overflow-y: auto; border-radius: var(--round-l); background: #fff; color: var(--ink); }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 6px 0; text-align: start; font-weight: 400; }
-thead th { position: sticky; top: 0; background: #fff; color: var(--muted); font-size: 13px; }
+thead th { position: sticky; top: 0; background: #fff; color: var(--muted); font-size: var(--size-s); }
 </style>

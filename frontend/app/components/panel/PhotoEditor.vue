@@ -50,12 +50,12 @@ figure { position: relative; aspect-ratio: 1; border-radius: var(--round-s); bac
 .tall figure { aspect-ratio: 9 / 16; }
 img { width: 100%; height: 100%; object-fit: cover; }
 .whole { object-fit: contain; }
-figcaption { position: absolute; inset: auto 10px 10px auto; padding: 1px 12px; border-radius: var(--round-control); background: var(--ink); color: #fff; font-size: 13px; }
+figcaption { position: absolute; inset: auto 10px 10px auto; padding: 1px 12px; border-radius: var(--round-control); background: var(--ink); color: #fff; font-size: var(--size-s); }
 .tools { display: flex; justify-content: center; }
 .tools button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
 .tools button:hover:enabled { background: var(--surface); }
 .gone { color: var(--danger); }
-input { width: 100%; min-height: 44px; padding: 4px 12px; border: 1px solid var(--edge-field); border-radius: var(--round-s); font-size: 14px; }
+input { width: 100%; min-height: 44px; padding: 4px 12px; border: 1px solid var(--edge-field); border-radius: var(--round-s); font-size: var(--size-s); }
 .add { display: grid; align-content: start; }
 .add :deep(.drop) { aspect-ratio: 1; }
 .tall .add :deep(.drop) { aspect-ratio: 9 / 16; }

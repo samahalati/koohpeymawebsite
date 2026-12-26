@@ -59,9 +59,9 @@ form button { min-height: 56px; border-radius: var(--round-control); background:
 form button:hover:enabled { background: var(--ink); }
 .error { padding: 12px 18px; border-radius: var(--round-s); background: var(--danger-tint); color: var(--danger); }
 aside { padding: 26px; border-radius: var(--round-l); background: var(--tint); display: grid; gap: 14px; }
-h2 { font-size: 20px; }
+h2 { font-size: var(--size-xl); }
 li { display: flex; justify-content: space-between; gap: 14px; padding-block: 8px; }
-small { display: block; font-size: 14px; color: var(--muted); }
+small { display: block; font-size: var(--size-s); color: var(--muted); }
 dl { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
 .edit { justify-self: start; }
 @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }

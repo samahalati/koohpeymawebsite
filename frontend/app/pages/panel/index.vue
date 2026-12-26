@@ -77,7 +77,7 @@ async function answer({ id }: Message) {
 </template>
 
 <style scoped>
-h1 { margin-bottom: 16px; font-size: 24px; }
+h1 { margin-bottom: 16px; font-size: var(--size-xl); }
 .desk { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
 .busy { opacity: 0.55; }
 .sales { grid-column: span 7; }
@@ -85,7 +85,7 @@ h1 { margin-bottom: 16px; font-size: 24px; }
 .parcels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 10px; }
 .aside { grid-column: span 5; display: grid; gap: 14px; align-content: stretch; }
 .low ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 16px 12px; }
-.low a { display: grid; justify-items: center; text-align: center; font-size: 14px; }
+.low a { display: grid; justify-items: center; text-align: center; font-size: var(--size-s); }
 .low a :deep(img) { width: 100% !important; }
 .low b, .top b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .low a:hover b, .top a:hover b { color: var(--brand); }
@@ -98,15 +98,15 @@ ol { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-auto-rows: minmax(2
 .top, .waiting { display: flex; flex-direction: column; }
 .waiting .parcels { flex: 1; }
 ol li:first-child { grid-row: span 2; }
-ol a { display: flex; flex-direction: column; height: 100%; padding: 12px; border-radius: var(--round-s); background: #fff; font-size: 13px; }
+ol a { display: flex; flex-direction: column; height: 100%; padding: 12px; border-radius: var(--round-s); background: #fff; font-size: var(--size-s); }
 ol img { flex: 1; min-height: 0; width: 100%; margin-bottom: 8px; object-fit: contain; }
-ol b { font-size: 14px; }
-ol li:first-child b { font-size: 20px; }
+ol b { font-size: var(--size-s); }
+ol li:first-child b { font-size: var(--size-xl); }
 ol span { color: var(--muted); }
 .messages article { padding: 14px 16px; border-radius: var(--round-s); background: #fff; }
 .messages article + article { margin-top: 10px; }
-.messages article p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; font-size: 15px; }
-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 8px; font-size: 14px; }
+.messages article p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; font-size: var(--size-m); }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 8px; font-size: var(--size-s); }
 footer b { flex-basis: 100%; }
 footer a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; }
 .latest { grid-column: 1 / -1; margin-top: 22px; }

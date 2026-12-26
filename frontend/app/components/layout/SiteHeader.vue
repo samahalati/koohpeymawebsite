@@ -3,7 +3,7 @@ const PAGES = [
   { to: '/shop', label: 'فروشگاه' }, { to: '/blog', label: 'وبلاگ' }, { to: '/about', label: 'درباره ما' }, { to: '/contact', label: 'تماس با ما' },
 ]
 const cart = useCartStore(), session = useSessionStore(), route = useRoute()
-const { data: categories } = useCategories()
+const { data: categories } = useCategories(), signOut = useSignOut()
 const host = useTemplateRef<HTMLElement>('host')
 const isListOpen = ref(false), isMenuOpen = ref(false)
 useDismiss(isListOpen, host)
@@ -37,7 +37,10 @@ const isHere = (path: string, category?: string) => (route.path === path && rout
       <NuxtLink v-for="page in PAGES" :key="page.to" :to="page.to" class="nav-link" :aria-current="isHere(page.to)">{{ page.label }}</NuxtLink>
       <p class="group">دسته‌ها</p>
       <NuxtLink v-for="category in categories" :key="category.slug" :to="{ path: '/shop', query: { category: category.slug } }" class="nav-link" :aria-current="isHere('/shop', category.slug)"><UiIcon :name="gearIcon(category.slug)" :size="28" />{{ category.name }}</NuxtLink>
-      <template #foot><NuxtLink :to="session.home" class="nav-link"><UiIcon name="user" :size="24" />{{ account }}</NuxtLink></template>
+      <template #foot>
+        <NuxtLink :to="session.home" class="nav-link"><UiIcon name="user" :size="24" />{{ account }}</NuxtLink>
+        <button v-if="session.user" type="button" class="nav-link" @click="signOut"><UiIcon name="exit" :size="24" />خروج از حساب</button>
+      </template>
     </UiMenu>
   </header>
 </template>
@@ -45,18 +48,18 @@ const isHere = (path: string, category?: string) => (route.path === path && rout
 <style scoped>
 .bar { position: sticky; top: 0; z-index: 20; background: #fff; }
 .row { display: flex; align-items: center; gap: 8px; min-height: 76px; }
-.tool { position: relative; flex: none; min-width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; gap: 9px; border-radius: var(--round-control); background: var(--surface); font-weight: 700; font-size: 15px; transition: background 0.15s, scale 0.12s; }
+.tool { position: relative; flex: none; min-width: var(--control); height: var(--control); display: flex; align-items: center; justify-content: center; gap: 9px; border-radius: var(--round-control); background: var(--surface); font-weight: 700; font-size: var(--size-m); transition: background 0.15s, scale 0.12s; }
 .tool:hover { background: var(--tint); }
 .account { padding-inline: 14px 16px; }
-.tool b { position: absolute; top: -6px; left: -6px; min-width: 22px; height: 22px; padding-inline: 5px; border-radius: 4px; background: var(--accent); font-size: 13px; line-height: 22px; text-align: center; }
+.tool b { position: absolute; top: -6px; left: -6px; min-width: 22px; height: 22px; padding-inline: 5px; border-radius: var(--round-s); background: var(--accent); font-size: var(--size-s); line-height: 22px; text-align: center; }
 .find { flex: 0 1 330px; min-width: 0; }
 .wide { display: flex; align-items: center; gap: 4px; margin-inline: auto 18px; }
 .categories { position: relative; }
 .turn { transition: rotate 0.2s; }
 [aria-expanded='true'] .turn { rotate: 180deg; }
 .list { position: absolute; top: calc(100% + 12px); left: -120px; width: 480px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: var(--round-l); box-shadow: var(--lift); }
-.list .nav-link { min-height: 50px; }
-small { margin-inline-start: auto; font-size: 13px; font-weight: 400; color: var(--muted); }
+.list .nav-link { min-height: var(--control); }
+small { margin-inline-start: auto; font-size: var(--size-s); font-weight: 400; color: var(--muted); }
 .burger { display: none; }
 
 @media (max-width: 1160px) {

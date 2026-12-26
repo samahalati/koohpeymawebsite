@@ -30,7 +30,7 @@ svg { width: 100%; overflow: visible; }
 .flag.done { fill: var(--accent); stroke: var(--accent); }
 rect { fill: var(--ink); stroke: #7fa3a9; stroke-width: 4; }
 rect.done { fill: var(--accent); stroke: var(--accent); }
-ol { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 10px; text-align: center; font-size: 15px; color: var(--on-ink-2); }
+ol { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 10px; text-align: center; font-size: var(--size-m); color: var(--on-ink-2); }
 .done { color: #fff; }
 .now { font-weight: 700; }
 </style>
