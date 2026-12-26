@@ -1,20 +1,19 @@
 <script setup lang="ts">
 const { data, error, refresh } = useHomeData()
 const shelves = computed(() => data.value?.shelves)
-const shoe = computed(() => shelves.value?.models.find(({ slug, model_url }) => slug === 'shoe' && model_url))
 </script>
 
 <template>
   <div>
     <HomeCategoryRail :models="shelves?.models ?? []" :sale="shelves?.sale ?? []" />
     <template v-if="data && shelves">
-      <HomeHero />
-      <HomeShelf title="پرفروش‌ها" :products="shelves.popular" more="/shop?ordering=-popular" />
-      <HomeJourney :products="shelves.path" />
+      <HomeHero :products="shelves.newest" />
+      <HomeJourney />
+      <HomeShelf id="shop" title="پرفروش‌ها" :products="shelves.popular" more="/shop?ordering=-popular" />
       <HomeCategories />
       <HomeOffer :products="shelves.weekly" />
       <HomeCompare :products="data.packs" />
-      <HomeShoeBanner v-if="shoe" :product="shoe" />
+      <HomeShoeBanner v-if="shelves.shoe[0]" :product="shelves.shoe[0]" />
       <HomeAbout />
       <HomeBlog :articles="data.articles" />
     </template>

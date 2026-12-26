@@ -5,11 +5,12 @@ const PACKS = ['pack', 'haul', 'day']
 
 /** Every shelf of the home page, asked for at once and rendered on the server. */
 const SHELVES = {
+  newest: { ordering: '-newest', page_size: 8 },
   popular: { ordering: '-popular', page_size: 10 },
   weekly: { weekly_offer: true, page_size: 8 },
   sale: { on_sale: true, page_size: 8 },
   models: { has_3d: true, ordering: '-popular', page_size: 8 },
-  path: { slugs: STOPS.map(({ product }) => product).join(), page_size: STOPS.length },
+  shoe: { slugs: 'shoe', page_size: 1 },
 } satisfies Record<string, ProductQuery>
 
 export function useHomeData() {

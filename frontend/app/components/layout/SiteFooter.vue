@@ -6,9 +6,8 @@ const columns = computed(() => [
   { title: 'سامیت تریل', links: [['درباره ما', '/about'], ['وبلاگ', '/blog'], ['تماس با ما', '/contact']] },
 ])
 const CREDITS = [
-  ['عکس‌ها و فیلم‌های کوه: Pexels', 'https://www.pexels.com/license/'],
-  ['مدل‌ها و عکس‌های چرخان: Amazon Berkeley Objects (CC BY 4.0، پس‌زمینه حذف و حجم کم شده)', 'https://amazon-berkeley-objects.s3.amazonaws.com/index.html'],
-  ['کفش: © 2021 Shopify، CC BY 4.0', 'https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe'],
+  ['عکس‌های کوه و طبیعت: Pexels', 'https://www.pexels.com/license/'],
+  ['مدل‌ها و عکس کالاها: Amazon Berkeley Objects (CC BY 4.0، پس‌زمینه حذف و حجم کم شده)', 'https://amazon-berkeley-objects.s3.amazonaws.com/index.html'],
   ['آیکون‌ها: Phosphor و Game Icons (CC BY 3.0)', 'https://game-icons.net'],
 ] as const
 </script>

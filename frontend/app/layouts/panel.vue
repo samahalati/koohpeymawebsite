@@ -6,14 +6,14 @@ const main = useTemplateRef<HTMLElement>('main')
 const { data: todo } = useAsyncData('panel-todo', async () => (await $panel.dashboard(7)).todo)
 
 const LINKS = [
-  { to: '/panel', icon: 'grid', label: 'امروز' },
+  { to: '/panel', icon: 'today', label: 'امروز' },
   { to: '/panel/orders', icon: 'orders', label: 'سفارش‌ها', todo: 'to_ship' },
-  { to: '/panel/products', icon: 'packs', label: 'کالاها' },
-  { to: '/panel/categories', icon: 'tag', label: 'دسته‌ها' },
-  { to: '/panel/customers', icon: 'people', label: 'مشتری‌ها' },
-  { to: '/panel/messages', icon: 'message', label: 'پیام‌ها', todo: 'messages' },
-  { to: '/panel/reviews', icon: 'star', label: 'نظرها' },
-  { to: '/panel/articles', icon: 'book', label: 'وبلاگ' },
+  { to: '/panel/products', icon: 'goods', label: 'کالاها' },
+  { to: '/panel/categories', icon: 'sections', label: 'دسته‌ها' },
+  { to: '/panel/customers', icon: 'customers', label: 'مشتری‌ها' },
+  { to: '/panel/messages', icon: 'messages', label: 'پیام‌ها', todo: 'messages' },
+  { to: '/panel/reviews', icon: 'reviews', label: 'نظرها' },
+  { to: '/panel/articles', icon: 'blog', label: 'وبلاگ' },
 ] as const
 const isHere = (to: string) => (to === '/panel' ? route.path === to : route.path.startsWith(to))
 const here = computed(() => LINKS.find(({ to }) => isHere(to)))
@@ -39,12 +39,12 @@ async function leave() {
       <BrandLogo class="logo" />
       <nav aria-label="بخش‌های پنل">
         <NuxtLink v-for="link in LINKS" :key="link.to" :to="link.to" :class="{ here: isHere(link.to) }" :aria-current="isHere(link.to) ? 'page' : undefined">
-          <UiIcon :name="link.icon" :size="21" />{{ link.label }}<span v-if="'todo' in link && todo?.[link.todo]" class="count">{{ formatNumber(todo[link.todo]) }}<span class="visually-hidden"> مورد باز</span></span>
+          <PanelIcon :name="link.icon" />{{ link.label }}<span v-if="'todo' in link && todo?.[link.todo]" class="count">{{ formatNumber(todo[link.todo]) }}<span class="visually-hidden"> مورد باز</span></span>
         </NuxtLink>
       </nav>
       <div class="foot">
-        <NuxtLink to="/"><UiIcon name="shop" :size="21" />دیدن فروشگاه</NuxtLink>
-        <button v-if="session.user" type="button" @click="leave"><UiIcon name="exit" :size="21" />خروج</button>
+        <NuxtLink to="/"><PanelIcon name="shop" />دیدن فروشگاه</NuxtLink>
+        <button v-if="session.user" type="button" @click="leave"><PanelIcon name="exit" />خروج</button>
       </div>
     </aside>
     <div class="content">
@@ -68,7 +68,7 @@ async function leave() {
 .bar :deep(.logo), .side :deep(svg) { flex: none; }
 nav, .foot { display: grid; gap: 2px; }
 .foot { margin-top: auto; padding-top: 20px; }
-nav a, .foot > * { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding-inline: 12px; border-radius: var(--round-control); color: var(--on-ink-2); font-size: 15px; text-align: start; }
+nav a, .foot > * { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 48px; padding-inline: 12px; border-radius: var(--round-control); color: var(--on-ink-2); font-size: 15px; text-align: start; }
 nav a:hover, .foot > *:hover { background: var(--ink-2); color: #fff; }
 nav .here, nav .here:hover { background: #fff; color: var(--ink); font-weight: 700; }
 .count { min-width: 22px; margin-inline-start: auto; padding-inline: 6px; border-radius: 4px; background: var(--accent); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 22px; text-align: center; }

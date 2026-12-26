@@ -6,8 +6,8 @@ A Persian, right-to-left shop for hiking gear: Django 5.2 + DRF in `backend`, Nu
 ## Decisions already made
 
 - Talk to the owner in Persian, in plain words.
-- **Real photos only.** No rendered or invented pictures of products or mountains. The mountains need not be Damavand.
-- The journey on the home page plays scenes of the shop's own film while you scroll (`HomeJourney.vue`, `utils/journey.ts`, files in `public/journey`), one product per scene. It used to be a 3D scene made from photos; the owner preferred the film.
+- **Real photos only.** No rendered or invented pictures of products or mountains; a picture taken of a 3D model counts as rendered. A model may stand beside the photos only when it is the same product. The mountains need not be Damavand.
+- The top of the home page is fixed by the owner: the stories, the hiker in front of a 3D peak that turns when dragged (`HomeHero`, `three/PeakScene`), then a day's walk in 3D that moves with the scroll (`HomeJourney`, `three/JourneyScene`, `three/journey.ts`, built from real photos by `tools/photo-to-3d`). It is the look of the shop's first version, chosen by the owner over a flat block and over film clips; do not restyle it. What stays out of it: arrow buttons, a "3D mountain" button, a "drag to turn" hint and stock phrases. Everything below it is approved as it is.
 - The layout follows the "کوهپیما" reference; the palette is glacier teal with a coral accent, all in `frontend/app/assets/css/tokens.css`.
 - The circles at the top of the home page are stories that open like Instagram's.
 - **It must not look machine-made.** No decorative gradients, sparkles, glass, pills, arrows on buttons, cards inside cards, three equal columns of points, or a lift on every card. One photo or one product leads a section, small corners (6 to 12 pixels), and at most nine sections on the home page.

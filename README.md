@@ -2,7 +2,7 @@
 
 # سامیت تریل
 
-فروشگاه لوازم کوهنوردی، با فیلم مسیر در صفحهٔ اصلی و کالاهایی که می‌شود چرخاند.
+فروشگاه لوازم کوهنوردی، با مسیر سه‌بعدی در صفحهٔ اصلی و کالاهایی که می‌شود چرخاند.
 بک‌اند جنگو (`backend`) و فرانت Nuxt با Vue (`frontend`).
 
 ## اجرا روی کامپیوتر خودت
@@ -80,8 +80,8 @@ cd frontend && npm test && npm run typecheck && npm run lint
 | `backend/apps/panel` | API پنل مدیریت: آمار، سفارش، کالا، عکس و سه‌بعدی |
 | `frontend/app/services` | تنها راه حرف زدن با فروشگاه (`ShopGateway`): یکی برای جنگو و یکی برای دموی بدون سرور |
 | `frontend/app/pages/panel` و `frontend/app/panel` | صفحه‌های پنل و آماده کردن عکس‌ها در مرورگر |
-| `frontend/app/three` | نمای سه‌بعدی کالا |
-| `frontend/public/journey` | فیلم‌های بخش مسیر، هر کدام یک نسخهٔ پهن و یک نسخهٔ موبایل (`-m`) |
+| `frontend/app/three` | صحنه‌های سه‌بعدی: مسیر صفحهٔ اصلی و نمای کالا |
+| `tools/photo-to-3d` | ساختن صحنهٔ سه‌بعدی از یک عکس |
 | `frontend/app/components/home` | بخش‌های صفحهٔ اصلی |
 
 مرورگر فقط با Nuxt حرف می‌زند و Nuxt درخواست‌های `/api` و `/media` را به جنگو می‌رساند؛ پس CORS لازم نیست و کوکی‌ها روی همان دامنه می‌مانند.
@@ -136,6 +136,22 @@ cd frontend && npm run build:demo  # خروجی: frontend/.output/public
 
 <div dir="rtl">
 
+## صحنهٔ سه‌بعدی از عکس خودت
+
+`tools/photo-to-3d` عمق عکس را حساب می‌کند، آن را به چند لایه می‌بُرد و پشت لایه‌ها را پر می‌کند. دو فایل مدل را باید خودت بگیری: Depth Anything V2 (نسخهٔ ONNX) و LaMa (نسخهٔ TorchScript).
+
+</div>
+
+```bash
+pip install -r requirements.txt
+python photo_to_3d.py lake.jpg ../../frontend/public/journey/lake --cuts .02 .18 .70 \
+  --depth-model depth_anything_v2.onnx --fill-model lama.pt
+```
+
+<div dir="rtl">
+
+عددهای `--cuts` جای برش‌ها هستند؛ صفر دورترین نقطه و یک نزدیک‌ترین است. لایه‌های صحنهٔ کمپ بعد از این مرحله کمی دستی روتوش شده‌اند.
+
 ## اسکیل‌های طراحی برای Claude Code
 
 `ui-ux-pro-max` داخل همین ریپو است و نصب نمی‌خواهد. فهرست و نسخهٔ دقیق بقیه در `skills-lock.json` است؛ فایل‌هایشان بیش از ۱۳۰ مگابایت است و در گیت نیستند. برای نصب:
@@ -150,11 +166,9 @@ npx skills install
 
 ## منابع
 
-- عکس‌ها و فیلم‌های کوه و طبیعت: Pexels
-- مدل‌ها، عکس‌های چرخان گاری و عکس بیشتر کالاها: Amazon Berkeley Objects، مجوز CC BY 4.0. پس‌زمینه حذف و حجم کم شده است.
-- کفش: © 2021 Shopify، مجوز CC BY 4.0
-- قمقمه: Khronos، مجوز CC0
-- آیکون دکمه‌ها: Phosphor Icons، مجوز MIT
+- عکس‌های کوه و طبیعت: Pexels
+- مدل‌ها، عکس‌های چرخان گاری و عکس بیشتر کالاها، از جمله کفش و فلاسک: Amazon Berkeley Objects، مجوز CC BY 4.0. پس‌زمینه حذف و حجم کم شده است.
+- آیکون دکمه‌ها و پنل: Phosphor Icons، مجوز MIT
 - آیکون دسته‌ها: Game Icons، کار Delapouite و Lorc، مجوز CC BY 3.0
 
 </div>

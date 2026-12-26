@@ -24,13 +24,13 @@ async function answer({ id }: Message) {
     <div v-else class="desk" :class="{ busy: status === 'pending' }">
       <SalesBlock v-model="days" class="sales" :data="data" />
 
-      <PanelCard tone="accent" class="waiting" :title="data.todo.to_ship ? `${formatNumber(data.todo.to_ship)} سفارش آمادهٔ ارسال` : 'سفارشی برای ارسال نیست'">
+      <PanelCard tone="accent" class="waiting" icon="waiting" :title="data.todo.to_ship ? `${formatNumber(data.todo.to_ship)} سفارش آمادهٔ ارسال` : 'سفارشی برای ارسال نیست'">
         <template #tools><NuxtLink v-if="data.todo.to_ship > data.waiting.length" to="/panel/orders?status=paid">همه</NuxtLink></template>
         <div v-if="data.waiting.length" class="parcels"><ParcelTile v-for="order in data.waiting" :key="order.code" :order="order" :when="formatWait(order.paid_at)" :is-late="isLate(order)" /></div>
         <p v-else>همهٔ سفارش‌های پرداخت‌شده فرستاده شده‌اند.</p>
       </PanelCard>
 
-      <PanelCard class="top" :title="`پرفروش‌های ${formatNumber(data.days)} روز`">
+      <PanelCard class="top" icon="best" :title="`پرفروش‌های ${formatNumber(data.days)} روز`">
         <ol v-if="data.top_products.length">
           <li v-for="product in data.top_products" :key="product.id">
             <NuxtLink :to="productPage(product)">
@@ -43,7 +43,7 @@ async function answer({ id }: Message) {
       </PanelCard>
 
       <div class="aside">
-        <PanelCard class="low" title="رو به اتمام">
+        <PanelCard class="low" icon="low" title="رو به اتمام">
           <template #tools><NuxtLink v-if="data.todo.low_stock > data.low_stock.length" to="/panel/products?state=low">هر {{ formatNumber(data.todo.low_stock) }} کالا</NuxtLink></template>
           <ul v-if="data.low_stock.length">
             <li v-for="product in data.low_stock" :key="product.id">
@@ -57,7 +57,7 @@ async function answer({ id }: Message) {
           <p v-else>از هر کالا بیشتر از پنج عدد داری.</p>
         </PanelCard>
 
-        <PanelCard class="messages" title="پیام‌های بی‌جواب">
+        <PanelCard class="messages" icon="messages" title="پیام‌های بی‌جواب">
           <template #tools><NuxtLink to="/panel/messages">همه</NuxtLink></template>
           <article v-for="message in data.messages" :key="message.id">
             <p>{{ message.message }}</p>
@@ -68,7 +68,7 @@ async function answer({ id }: Message) {
       </div>
 
       <section class="latest">
-        <header><h2>آخرین سفارش‌ها</h2><NuxtLink to="/panel/orders">همه</NuxtLink></header>
+        <header><h2><PanelIcon name="orders" :size="30" />آخرین سفارش‌ها</h2><NuxtLink to="/panel/orders">همه</NuxtLink></header>
         <div v-if="data.latest_orders.length" class="parcels"><ParcelTile v-for="order in data.latest_orders" :key="order.code" :order="order" :when="formatMoment(order.created_at)" /></div>
         <p v-else>هنوز سفارشی ثبت نشده است.</p>
       </section>
@@ -111,7 +111,8 @@ footer b { flex-basis: 100%; }
 footer a, footer button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; }
 footer button { text-decoration: underline; text-underline-offset: 6px; }
 .latest { grid-column: 1 / -1; margin-top: 22px; }
-.latest header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.latest header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.latest h2 { display: flex; align-items: center; gap: 10px; }
 .latest header a { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 @media (max-width: 1240px) {
   .sales, .waiting, .top, .aside { grid-column: 1 / -1; }

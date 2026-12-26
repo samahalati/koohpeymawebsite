@@ -59,17 +59,17 @@ describe('orders', () => {
 describe('colours and sizes', () => {
   const line = (color: string, size: string, quantity = 1) => ({ slug: 'shoe', color, size, quantity })
   it('refuses a product without its choice, with a made-up one, or with one that is sold out', async () => {
-    expect((await shop.quote([line('', ''), line('آبی', ''), line('سبز', '۴۲'), line('آبی', '۴۵')])).lines).toEqual([])
+    expect((await shop.quote([line('', ''), line('زیتونی', ''), line('سبز', '۴۲'), line('زیتونی', '۴۵')])).lines).toEqual([])
     expect((await shop.quote([{ slug: 'pack', color: 'آبی', size: '', quantity: 1 }])).lines).toEqual([])
   })
   it('keeps two sizes as two lines that share one stock', async () => {
     const { stock } = await shop.product('shoe')
-    const { lines } = await shop.quote([line('آبی', '۴۲', stock - 1), line('مشکی', '۴۳', 5)])
+    const { lines } = await shop.quote([line('زیتونی', '۴۲', stock - 1), line('زیتونی', '۴۳', 5)])
     expect(lines.map(({ size, quantity }) => [size, quantity])).toEqual([['۴۲', stock - 1], ['۴۳', 1]])
   })
   it('writes the choice on the order', async () => {
-    const { code } = await shop.placeOrder([line('صورتی', '۳۹')], CUSTOMER)
-    expect((await shop.trackOrder(code, CUSTOMER.phone)).items[0]).toMatchObject({ color: 'صورتی', size: '۳۹', image: expect.any(String) })
+    const { code } = await shop.placeOrder([line('زیتونی', '۳۹')], CUSTOMER)
+    expect((await shop.trackOrder(code, CUSTOMER.phone)).items[0]).toMatchObject({ color: 'زیتونی', size: '۳۹', image: expect.any(String) })
   })
 })
 
