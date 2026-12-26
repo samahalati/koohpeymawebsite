@@ -29,7 +29,7 @@ const choose = computed(() => choiceLabel(product))
 <style scoped>
 .card { container-type: inline-size; position: relative; display: flex; flex-direction: column; min-width: 0; padding: var(--card-pad, 0px); border-radius: var(--round-l); background: #fff; }
 .stand { position: relative; height: 236px; margin-bottom: 14px; padding: 30px 22px 22px; border-radius: var(--round-l); background: var(--surface); transition: background 0.15s; }
-.card:hover .stand { background: var(--tint); }
+@media (hover: hover) { .card:hover .stand { background: var(--tint); } }
 .discount { position: absolute; top: 12px; right: 12px; padding: 0 8px; border-radius: var(--round-s); background: var(--accent); font-weight: 700; font-size: var(--size-s); line-height: 26px; }
 .marks { position: absolute; top: 6px; left: 6px; }
 h3 { font: 700 var(--size-l)/1.6 var(--text); }
@@ -39,15 +39,15 @@ h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit;
 .marks, .add { z-index: 1; }
 /* one sign on a card at rest; comparing shows when the pointer is on it, or when it is on */
 @media (hover: hover) {
-  .marks :deep(button:last-child:not([aria-pressed='true'])) { opacity: 0; transition: opacity 0.15s, scale 0.12s; }
+  .marks :deep(button:last-child:not([aria-pressed='true'])) { opacity: 0; transition: opacity 0.15s; }
   .card:is(:hover, :focus-within) .marks :deep(button) { opacity: 1; }
 }
 .choice { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: var(--size-s); color: var(--muted); }
 .dots { display: flex; gap: 4px; }
 i { width: 16px; height: 16px; border-radius: var(--round-s); }
 footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; }
-.add { position: relative; flex: none; width: var(--control); height: var(--control); display: grid; place-items: center; border-radius: var(--round-control); background: var(--ink); color: #fff; transition: background 0.15s; }
-.add:hover:enabled { background: var(--brand); }
+.add { position: relative; flex: none; width: var(--control); height: var(--control); display: grid; place-items: center; border-radius: var(--round-control); background: var(--brand); color: #fff; }
+@media (hover: hover) { .add:hover:enabled { background: var(--brand-deep); } }
 /* two in a row on a phone: the basket button moves onto the picture and the price gets the whole width; comparing is on the product's own page */
 @container (max-width: 200px) {
   .stand { height: 176px; padding: 26px 14px 34px; }

@@ -50,7 +50,7 @@ input[type='color'] { flex: none; width: 48px; padding: 4px; cursor: pointer; }
 li button { flex: none; min-width: 44px; height: 44px; padding-inline: 12px; border-radius: var(--round-control); background: var(--tint); font-size: var(--size-s); }
 li [aria-pressed='false'] { background: var(--danger-tint); color: var(--danger); }
 li .gone { display: grid; place-items: center; padding: 0; background: none; color: var(--muted); }
-.gone:hover { color: var(--danger); }
+@media (hover: hover) { .gone:hover { color: var(--danger); } }
 .add { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; font-weight: 600; font-size: var(--size-m); color: var(--brand); }
 .note, .error { grid-column: 1 / -1; font-size: var(--size-s); color: var(--muted); }
 .error { color: var(--danger); }

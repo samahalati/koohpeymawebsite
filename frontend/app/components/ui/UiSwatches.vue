@@ -16,7 +16,7 @@ const chosen = defineModel<string>({ required: true })
 <style scoped>
 .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
 button { width: var(--control); height: var(--control); padding: 4px; border: 2px solid transparent; border-radius: var(--round-control); }
-i { display: block; height: 100%; border-radius: var(--round-s); border: 1px solid rgb(from var(--ink) r g b / 0.16); }
+i { display: block; height: 100%; border-radius: 50%; border: 1px solid rgb(from var(--ink) r g b / 0.16); }
 [aria-pressed='true'] { border-color: currentColor; }
-button:hover:enabled:not([aria-pressed='true']) { border-color: rgb(from currentColor r g b / 0.35); }
+@media (hover: hover) { button:hover:enabled:not([aria-pressed='true']) { border-color: rgb(from currentColor r g b / 0.35); } }
 </style>

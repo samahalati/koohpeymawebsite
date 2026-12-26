@@ -16,7 +16,7 @@ const stockOf = ({ stock }: ProductRow) => (stock ? `${formatNumber(stock)} در
 
 <template>
   <div>
-    <PanelHeading title="کالاها"><UiButton to="/panel/products/new" tone="accent"><UiIcon name="plus" :size="18" />کالای تازه</UiButton></PanelHeading>
+    <PanelHeading title="کالاها"><UiButton to="/panel/products/new"><UiIcon name="plus" :size="18" />کالای تازه</UiButton></PanelHeading>
     <div class="filters">
       <PanelSegments v-model="state" :options="STATES" label="وضعیت کالا" />
       <select :value="query.category ?? ''" aria-label="دسته" @change="change({ category: ($event.target as HTMLSelectElement).value })">
@@ -51,7 +51,7 @@ const stockOf = ({ stock }: ProductRow) => (stock ? `${formatNumber(stock)} در
 .filters .search { margin-inline-start: auto; }
 select { min-height: 44px; border: 1px solid var(--edge-field); border-radius: var(--round-control); font-size: var(--size-m); }
 article { position: relative; min-width: 0; padding: 10px 10px 14px; border-radius: var(--round-l); background: var(--surface); }
-article:hover { outline: 2px solid var(--ink); }
+@media (hover: hover) { article:hover { background: var(--tint); } }
 .stand { position: relative; height: 172px; padding: 16px; border-radius: var(--round-s); background: #fff; }
 .stand img { width: 100%; height: 100%; object-fit: contain; }
 .hidden .stand img { opacity: 0.35; }

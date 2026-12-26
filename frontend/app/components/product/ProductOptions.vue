@@ -29,9 +29,9 @@ const color = computed({ get: () => choice.value.color, set: value => (choice.va
 h2 { margin-bottom: 8px; font: 700 var(--size-m)/1.6 var(--text); }
 h2 span { margin-inline-start: 6px; font-weight: 400; color: var(--muted); }
 .sizes { display: flex; flex-wrap: wrap; gap: 8px; }
-.sizes button { min-width: 52px; height: var(--control); padding-inline: 12px; border: 2px solid var(--line); border-radius: var(--round-control); font-weight: 700; }
-.sizes button:hover:enabled { border-color: var(--ink); }
-.sizes [aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.sizes button { min-width: 52px; height: var(--control); padding-inline: 12px; border-radius: var(--round-control); background: var(--tint); font-weight: 600; }
+@media (hover: hover) { .sizes button:hover:enabled:not([aria-pressed='true']) { background: var(--tint-deep); } }
+.sizes [aria-pressed='true'] { background: var(--brand); color: #fff; }
 .sizes button:disabled { opacity: 1; background: var(--surface); color: var(--muted); font-weight: 400; text-decoration: line-through; }
 p { margin-top: 8px; color: var(--danger); font-weight: 600; font-size: var(--size-m); }
 </style>

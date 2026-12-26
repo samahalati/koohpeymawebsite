@@ -50,7 +50,7 @@ const prepare = async (chosen: File) => ({ file: chosen, caption: '' })
       </fieldset>
       <p v-if="message" class="error" role="alert">{{ message }}</p>
       <div class="row">
-        <UiButton type="submit" tone="brand" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : category ? 'ذخیره' : 'ساختن دسته' }}</UiButton>
+        <UiButton type="submit" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : category ? 'ذخیره' : 'ساختن دسته' }}</UiButton>
         <button type="button" @click="close">بستن</button>
         <button v-if="category" type="button" class="remove" @click="remove"><UiIcon name="trash" :size="17" />پاک کردن دسته</button>
       </div>

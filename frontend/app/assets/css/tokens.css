@@ -3,16 +3,17 @@
 :root {
   --paper: #ffffff;
   --surface: #eff7f7;     /* quiet panels */
-  --tint: #d6eaeb;        /* the big soft shapes */
+  --tint: #d6eaeb;        /* the big soft shapes, second buttons, what is chosen */
+  --tint-deep: #c1dcde;   /* the same under the pointer */
   --line: #d3e5e6;
   --edge-field: #7d989d;  /* around what can be filled in; 3:1 on white */
-  --ink: #06272e;         /* text, dark sections, main buttons */
+  --ink: #06272e;         /* text, dark sections */
   --ink-2: #0d3a43;
   --on-ink: #dbe8e9;      /* text on the dark sections, and the quieter one */
   --on-ink-2: #b9ced1;
   --muted: #456970;       /* secondary text */
-  --brand: #0a6b79;       /* the weekly offer, links, focus */
-  --brand-deep: #07545f;
+  --brand: #0a6b79;       /* main buttons, the weekly offer, links, focus */
+  --brand-deep: #07545f;  /* the same under the pointer */
   --accent: #ff7f5c;      /* discounts and highlights */
   --accent-deep: #ee5a35; /* stars */
   --accent-tint: #ffe9e1; /* notes */
@@ -33,7 +34,7 @@
   --size-hero: clamp(32px, 3.6vw, 50px);  /* once on a screen */
   --control: 48px;        /* the panel is denser: 44px and 15px text, set in layouts/panel.vue */
   --round-l: 12px;        /* pictures, cards and blocks */
-  --round-control: 8px;   /* buttons and fields */
+  --round-control: 999px; /* what can be pressed, and search */
   --round-s: 6px;         /* badges, small photos */
   --gap-section: clamp(64px, 8vw, 112px);
   --lift: 0 18px 40px -22px rgb(from var(--ink) r g b / 0.28); /* only for what floats over the page */

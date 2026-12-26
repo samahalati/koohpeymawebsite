@@ -123,13 +123,13 @@ defineExpose({ open })
   .side { visibility: visible; border-radius: var(--round-l); overflow: hidden; transform: translateX(calc(-1 * var(--side) * (70% + 84px + (var(--far) - 1) * (40% + 30px)))) scale(0.4); }
   .side.front { z-index: 1; transform: translateX(0) scale(1); }
   .jump { display: block; position: absolute; inset: 0; background: rgb(from var(--ink) r g b / 0.5); transition: background 0.2s; }
-  .jump:hover { background: rgb(from var(--ink) r g b / 0.25); }
+  @media (hover: hover) { .jump:hover { background: rgb(from var(--ink) r g b / 0.25); } }
   .side:not(.front) :deep(.top) { inset: 0; z-index: 1; display: grid; place-content: center; padding: 0; background: none; pointer-events: none; }
   .side:not(.front) :deep(.owner) { flex-direction: column; font-size: 38px; white-space: nowrap; }
   .side:not(.front) :deep(.owner img) { width: 150px; height: 150px; border: 6px solid #fff; }
   .controls { z-index: 2; }
   .arrow { z-index: 2; width: 44px; height: 44px; margin-top: -22px; display: grid; place-items: center; clip-path: none; border-radius: 50%; background: rgb(255 255 255 / 0.85); color: var(--ink); }
-  .arrow:hover { background: #fff; }
+  @media (hover: hover) { .arrow:hover { background: #fff; } }
   .back { right: -62px; }
   .on { left: -62px; }
 }

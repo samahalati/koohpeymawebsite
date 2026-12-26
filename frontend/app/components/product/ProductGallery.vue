@@ -52,10 +52,11 @@ watch(() => [model.value?.stage, color] as const, ([stage, wanted], [, before]) 
 .viewer :deep(.poster), .still { padding: clamp(12px, 3vw, 36px); }
 .tools { position: absolute; inset: auto auto 14px 14px; display: grid; gap: 8px; }
 .tools button { width: var(--control); height: var(--control); display: grid; place-items: center; border-radius: var(--round-control); background: #fff; }
-.tools button:hover { background: var(--accent); }
+@media (hover: hover) { .tools button:hover { background: var(--tint); } }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .thumbs { display: flex; flex-wrap: wrap; gap: 10px; }
-.thumbs button { width: 76px; height: 76px; display: grid; place-items: center; padding: 8px; border: 2px solid transparent; border-radius: var(--round-control); background: var(--surface); }
-.thumbs [aria-pressed='true'] { border-color: var(--ink); }
+.thumbs button { width: 76px; height: 76px; display: grid; place-items: center; padding: 8px; border-radius: var(--round-l); background: var(--surface); }
+@media (hover: hover) { .thumbs button:hover { background: var(--tint); } }
+.thumbs [aria-pressed='true'], .thumbs [aria-pressed='true']:hover { background: var(--tint-deep); }
 @media (max-width: 860px) { .frame { height: clamp(340px, 100svh - 330px, 460px); } }
 </style>

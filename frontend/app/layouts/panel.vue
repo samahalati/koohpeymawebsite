@@ -68,11 +68,11 @@ useHead({ title: () => `${here.value?.label ?? 'پنل'} | پنل سامیت ت�
 }
 .panel :deep(h2) { font: 700 var(--size-l)/1.6 var(--text); }
 .edge { position: sticky; z-index: 20; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 14px 16px; }
-.exit { width: 56px; margin-inline-start: -4px; display: grid; justify-items: center; gap: 2px; padding-block: 8px; border-radius: var(--round-control); font-size: var(--size-s); font-weight: 500; }
-.exit:hover { background: var(--surface); }
-.opener { position: relative; flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--ink); color: #fff; }
-.opener:hover { background: var(--brand); }
-.count { min-width: 22px; margin-inline-start: auto; padding-inline: 6px; border-radius: var(--round-s); background: var(--accent); color: var(--ink); font-size: var(--size-s); font-weight: 700; line-height: 22px; text-align: center; }
+.exit { width: 56px; margin-inline-start: -4px; display: grid; justify-items: center; gap: 2px; padding-block: 8px; border-radius: var(--round-l); font-size: var(--size-s); font-weight: 500; }
+@media (hover: hover) { .exit:hover { background: var(--surface); } }
+.opener { position: relative; flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--brand); color: #fff; }
+@media (hover: hover) { .opener:hover { background: var(--brand-deep); } }
+.count { min-width: 22px; margin-inline-start: auto; padding-inline: 6px; border-radius: var(--round-control); background: var(--accent); color: var(--ink); font-size: var(--size-s); font-weight: 700; line-height: 22px; text-align: center; }
 .opener .count { position: absolute; top: -6px; left: -6px; }
 .narrow-only { display: none; }
 small { margin-inline-start: auto; font-size: var(--size-s); font-weight: 400; color: var(--muted); }

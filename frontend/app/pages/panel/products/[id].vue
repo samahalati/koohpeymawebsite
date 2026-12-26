@@ -86,8 +86,8 @@ const prepare = async (file: File) => {
   <div>
     <PanelHeading :title="id ? `${fields.kind} ${fields.name}` : 'کالای تازه'" :back="{ to: '/panel/products', label: 'کالاها' }" pinned>
       <p role="status" class="state" :class="{ error: message }">{{ notice }}</p>
-      <UiButton v-if="id && stored?.is_active" :to="`/product/${stored.slug}`" tone="outline"><UiIcon name="shop" :size="18" />دیدن در فروشگاه</UiButton>
-      <UiButton type="submit" form="product" tone="brand" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : id ? 'ذخیره' : 'ساختن کالا' }}</UiButton>
+      <UiButton v-if="id && stored?.is_active" :to="`/product/${stored.slug}`" tone="soft"><UiIcon name="shop" :size="18" />دیدن در فروشگاه</UiButton>
+      <UiButton type="submit" form="product" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : id ? 'ذخیره' : 'ساختن کالا' }}</UiButton>
     </PanelHeading>
     <form id="product" novalidate @submit.prevent="save">
       <div class="main">

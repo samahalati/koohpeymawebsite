@@ -11,7 +11,7 @@ const sizes = computed(() => optionsOf(product, 'size'))
       <div class="text">
         <h2>{{ product.kind }} {{ product.name }}</h2>
         <p>{{ product.summary }}<template v-if="sizes.length">، سایز {{ sizes[0]!.label }} تا {{ sizes.at(-1)!.label }}</template></p>
-        <div class="row"><UiPrice :price="product.price" :final-price="product.final_price" /><UiButton :to="`/product/${product.slug}`" tone="brand">{{ choiceLabel(product) || 'خرید' }}</UiButton></div>
+        <div class="row"><UiPrice :price="product.price" :final-price="product.final_price" /><UiButton :to="`/product/${product.slug}`">{{ choiceLabel(product) || 'خرید' }}</UiButton></div>
       </div>
       <NuxtLink :to="`/product/${product.slug}`" class="shoe"><ProductPicture :image="product.images[0]" :alt="`${product.kind} ${product.name}`" /></NuxtLink>
     </div>

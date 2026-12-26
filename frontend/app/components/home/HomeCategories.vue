@@ -31,7 +31,7 @@ const photoOf = (index: number) => categories.value[index]?.stories[0]?.image ??
 h2 { margin-bottom: 10px; font-size: var(--size-l); color: var(--muted); }
 ul { columns: 2; column-gap: 40px; }
 a { display: flex; align-items: center; gap: 14px; min-height: 68px; padding-block: 8px; font: 700 var(--size-title)/1.5 var(--display); break-inside: avoid; }
-a:hover { color: var(--brand); }
+@media (hover: hover) { a:hover { color: var(--brand); } }
 @media (min-width: 861px) { .on { color: var(--brand); } }
 small { font: 400 var(--size-m) var(--text); color: var(--muted); }
 @media (max-width: 860px) {

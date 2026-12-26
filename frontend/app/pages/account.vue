@@ -39,7 +39,7 @@ async function rename() {
     <template v-else>
       <header class="who">
         <div><h1>{{ session.user.full_name }}</h1><p><bdi>{{ formatDigits(session.user.phone) }}</bdi></p></div>
-        <UiButton tone="outline" @click="signOut"><UiIcon name="exit" :size="22" />خروج از حساب</UiButton>
+        <UiButton tone="soft" @click="signOut"><UiIcon name="exit" :size="22" />خروج از حساب</UiButton>
       </header>
       <div class="desk">
         <section v-if="current" class="block now on-dark" aria-label="سفارش جاری">
@@ -53,12 +53,12 @@ async function rename() {
               <div><dt>مبلغ</dt><dd>{{ formatNumber(current.total) }} تومان</dd></div>
             </dl>
           </div>
-          <UiButton v-if="current.status === 'pending'" :to="`/pay/${current.code}`" tone="accent">پرداخت</UiButton>
+          <UiButton v-if="current.status === 'pending'" :to="`/pay/${current.code}`" tone="white">پرداخت</UiButton>
         </section>
         <section v-else-if="status !== 'pending'" class="block now on-dark empty">
           <UiIcon name="packs" :size="64" />
           <h2>{{ status === 'error' ? 'سفارش‌ها بارگذاری نشد' : 'هنوز سفارشی نداری' }}</h2>
-          <UiButton v-if="status === 'error'" tone="accent" @click="execute()">دوباره</UiButton><UiButton v-else to="/shop" tone="accent">دیدن کالاها</UiButton>
+          <UiButton v-if="status === 'error'" tone="white" @click="execute()">دوباره</UiButton><UiButton v-else to="/shop" tone="white">دیدن کالاها</UiButton>
         </section>
         <p v-else class="block now on-dark" role="status">در حال آوردن سفارش‌ها…</p>
 
@@ -83,7 +83,7 @@ async function rename() {
       <section v-if="rest.length" class="rest">
         <h2>سفارش‌های قبلی</h2>
         <div><OrderCard v-for="order in listed" :key="order.code" :order="order" /></div>
-        <UiButton v-if="rest.length > FEW && !isAll" tone="outline" @click="isAll = true">همهٔ {{ formatNumber(rest.length) }} سفارش</UiButton>
+        <UiButton v-if="rest.length > FEW && !isAll" tone="soft" @click="isAll = true">همهٔ {{ formatNumber(rest.length) }} سفارش</UiButton>
       </section>
 
       <section class="block me" aria-label="مشخصات من">

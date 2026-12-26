@@ -27,6 +27,6 @@ label { font-size: var(--size-m); }
 input { flex: 1; min-width: 0; border: 0; background: none; padding-inline: 18px; color: #fff; text-align: start; }
 input::placeholder { color: rgb(255 255 255 / 0.6); }
 button { min-width: 88px; min-height: 44px; border-radius: var(--round-control); background: #fff; color: var(--ink); font-weight: 600; }
-button:hover:enabled { background: var(--accent); }
+@media (hover: hover) { button:hover:enabled { background: var(--tint); } }
 p { color: var(--accent); font-size: var(--size-s); }
 </style>

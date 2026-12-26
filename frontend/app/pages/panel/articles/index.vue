@@ -8,7 +8,7 @@ const isWaiting = (iso: string) => Date.parse(iso) > Date.now()
 
 <template>
   <div>
-    <PanelHeading title="وبلاگ"><UiButton to="/panel/articles/new" tone="accent"><UiIcon name="plus" :size="18" />نوشتهٔ تازه</UiButton></PanelHeading>
+    <PanelHeading title="وبلاگ"><UiButton to="/panel/articles/new"><UiIcon name="plus" :size="18" />نوشتهٔ تازه</UiButton></PanelHeading>
     <ul v-if="articles.length">
       <li v-for="article in articles" :key="article.id">
         <NuxtLink :to="`/panel/articles/${article.id}`">
@@ -25,7 +25,7 @@ const isWaiting = (iso: string) => Date.parse(iso) > Date.now()
 <style scoped>
 ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 14px; }
 li a { display: flex; flex-direction: column; height: 100%; border-radius: var(--round-l); overflow: hidden; background: var(--surface); }
-li a:hover { outline: 2px solid var(--ink); }
+@media (hover: hover) { li a:hover { background: var(--tint); } }
 img { width: 100%; height: 170px; object-fit: cover; }
 span { flex: 1; padding: 14px 18px 4px; }
 b { display: block; font-size: var(--size-l); line-height: 1.7; }

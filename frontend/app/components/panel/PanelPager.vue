@@ -14,5 +14,5 @@ defineEmits<{ turn: [page: number] }>()
 <style scoped>
 nav { display: flex; align-items: center; justify-content: center; gap: 18px; padding-top: 24px; }
 button { min-height: 48px; min-width: 88px; border-radius: var(--round-control); background: var(--tint); font-weight: 700; }
-button:hover:enabled { background: var(--ink); color: #fff; }
+@media (hover: hover) { button:hover:enabled { background: var(--tint-deep); } }
 </style>

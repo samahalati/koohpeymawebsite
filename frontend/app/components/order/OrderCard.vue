@@ -19,7 +19,7 @@ defineProps<{ order: Order }>()
     </ul>
     <p v-if="order.tracking_code" class="parcel">کد رهگیری پست: <bdi>{{ formatDigits(order.tracking_code) }}</bdi></p>
     <footer><span>{{ order.shipping_fee ? `با ${formatNumber(order.shipping_fee)} تومان ارسال به ${order.city}` : `ارسال رایگان به ${order.city}` }}</span><b>{{ formatNumber(order.total) }}<small> تومان</small></b></footer>
-    <UiButton v-if="order.status === 'pending'" :to="`/pay/${order.code}`" tone="brand">پرداخت</UiButton>
+    <UiButton v-if="order.status === 'pending'" :to="`/pay/${order.code}`">پرداخت</UiButton>
   </article>
 </template>
 
@@ -31,7 +31,7 @@ time, footer span, small { color: var(--muted); font-size: var(--size-s); }
 ul { flex: 1; display: grid; align-content: start; gap: 8px; }
 li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
 li a { line-height: 1.6; font-weight: 600; }
-li a:hover { color: var(--brand); }
+@media (hover: hover) { li a:hover { color: var(--brand); } }
 li small { display: block; font-weight: 400; }
 li b { font-size: var(--size-s); }
 .parcel { padding: 10px 14px; border-radius: var(--round-s); background: #fff; font-size: var(--size-m); }

@@ -32,7 +32,7 @@ const lines = computed(() => cart.quote?.lines ?? [])
           <dt>ارسال</dt><dd>{{ cart.quote.shipping_fee ? formatNumber(cart.quote.shipping_fee) : 'رایگان' }}</dd>
           <dt><b>جمع</b></dt><dd><b>{{ formatNumber(cart.quote.total) }} تومان</b></dd>
         </dl>
-        <UiButton to="/checkout" tone="brand">ثبت سفارش</UiButton>
+        <UiButton to="/checkout">ثبت سفارش</UiButton>
       </footer>
     </div>
   </UiDrawer>
@@ -43,7 +43,7 @@ const lines = computed(() => cart.quote?.lines ?? [])
 header { display: flex; justify-content: space-between; align-items: center; }
 h2 { font-size: var(--size-xl); }
 .icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
-.icon:hover:enabled { background: var(--tint); }
+@media (hover: hover) { .icon:hover:enabled { background: var(--tint); } }
 ul { flex: 1; overflow-y: auto; margin-block: 10px; }
 li { display: flex; gap: 16px; padding-block: 12px; }
 .picture { flex: 0 0 92px; height: 100px; padding: 8px; background: var(--surface); border-radius: var(--round-s); }

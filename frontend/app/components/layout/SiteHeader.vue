@@ -48,10 +48,11 @@ const isHere = (path: string, category?: string) => (route.path === path && rout
 <style scoped>
 .bar { position: sticky; top: 0; z-index: 20; background: #fff; }
 .row { display: flex; align-items: center; gap: 8px; min-height: 76px; }
-.tool { position: relative; flex: none; min-width: var(--control); height: var(--control); display: flex; align-items: center; justify-content: center; gap: 9px; border-radius: var(--round-control); background: var(--surface); font-weight: 700; font-size: var(--size-m); transition: background 0.15s, scale 0.12s; }
-.tool:hover { background: var(--tint); }
-.account { padding-inline: 14px 16px; }
-.tool b { position: absolute; top: -6px; left: -6px; min-width: 22px; height: 22px; padding-inline: 5px; border-radius: var(--round-s); background: var(--accent); font-size: var(--size-s); line-height: 22px; text-align: center; }
+.tool { position: relative; flex: none; min-width: var(--control); height: var(--control); display: flex; align-items: center; justify-content: center; gap: 9px; border-radius: var(--round-control); background: var(--surface); font-weight: 700; font-size: var(--size-m); transition: background-color 0.2s, filter 0.3s; }
+.tool:active { filter: brightness(0.86); transition-duration: 0s; }
+@media (hover: hover) { .tool:hover { background: var(--tint); } }
+.account { padding-inline: 16px 20px; }
+.tool b { position: absolute; top: -6px; left: -6px; min-width: 22px; height: 22px; padding-inline: 5px; border-radius: var(--round-control); background: var(--accent); font-size: var(--size-s); line-height: 22px; text-align: center; }
 .find { flex: 0 1 330px; min-width: 0; }
 .wide { display: flex; align-items: center; gap: 4px; margin-inline: auto 18px; }
 .categories { position: relative; }

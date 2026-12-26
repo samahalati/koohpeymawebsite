@@ -86,10 +86,10 @@ h3 { font-size: clamp(27px, 3vw, 44px); font-weight: 700; }
 .clock span { display: block; margin-top: 12px; font-size: var(--size-m); }
 .stops { position: absolute; right: clamp(20px, 7vw, 110px); bottom: calc(clamp(24px, 5vh, 52px) + var(--edge)); display: flex; }
 .stops button { min-height: 44px; padding: 0 16px; border-top: 2px solid rgb(255 255 255 / 0.4); font-size: var(--size-m); font-weight: 500; text-shadow: inherit; transition: border-color 0.3s; }
-.stops button:hover { border-color: #fff; }
+@media (hover: hover) { .stops button:hover { border-color: #fff; } }
 .stops [aria-current] { border-color: var(--accent); color: #fff; font-weight: 700; }
 .skip { position: absolute; top: calc(18px + var(--edge)); left: calc(clamp(20px, 5vw, 76px) + var(--side)); min-height: 44px; padding: 0 20px; border-radius: var(--round-control); background: rgb(from var(--ink) r g b / 0.6); font-size: var(--size-m); }
-.skip:hover { background: var(--brand); }
+@media (hover: hover) { .skip:hover { background: var(--ink); } }
 .rise-enter-active, .rise-leave-active { transition: opacity 0.3s, transform 0.3s; }
 .rise-enter-from { opacity: 0; transform: translateY(26px); }
 .rise-leave-to { opacity: 0; transform: translateY(-18px); }

@@ -93,13 +93,13 @@ select { min-height: var(--control); border: 1px solid var(--edge-field); border
 .toggle { display: none; align-items: center; gap: 8px; min-height: var(--control); padding-inline: 18px; border-radius: var(--round-control); background: var(--tint); font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 16px 12px; border-radius: var(--round-control); background: var(--tint); font-size: var(--size-s); }
-.chips button:hover { background: var(--accent); }
+@media (hover: hover) { .chips button:hover { background: var(--tint-deep); } }
 .chips a { margin-inline: 0; font-size: var(--size-s); }
 .busy { opacity: 0.5; }
 .pages { display: flex; justify-content: center; gap: 8px; margin-top: 34px; }
 .pages button { width: var(--control); height: var(--control); border-radius: var(--round-control); background: var(--surface); }
-.pages button:hover { background: var(--tint); }
-.pages [aria-current] { background: var(--ink); color: #fff; }
+@media (hover: hover) { .pages button:hover { background: var(--tint); } }
+.pages [aria-current], .pages [aria-current]:hover { background: var(--brand); color: #fff; }
 @media (max-width: 900px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   aside { display: none; }

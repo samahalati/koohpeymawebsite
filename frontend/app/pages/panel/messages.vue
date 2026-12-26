@@ -49,7 +49,7 @@ time { font-size: var(--size-s); color: var(--muted); }
 li p { flex: 1; margin-block: 8px 12px; font-size: var(--size-m); white-space: pre-line; overflow-wrap: anywhere; }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tools > * { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding-inline: clamp(8px, 3vw, 14px); border-radius: var(--round-control); background: #fff; font-weight: 700; font-size: var(--size-s); }
-.tools > :hover { background: var(--ink); color: #fff; }
+@media (hover: hover) { .tools > :hover { background: var(--tint); } }
 .tools .gone { margin-inline-start: auto; padding: 0; background: none; }
-.tools .gone:hover { background: var(--danger-tint); color: var(--danger); }
+@media (hover: hover) { .tools .gone:hover { background: var(--danger-tint); color: var(--danger); } }
 </style>

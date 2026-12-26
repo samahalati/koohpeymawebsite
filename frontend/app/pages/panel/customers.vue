@@ -26,7 +26,7 @@ const { query, data, isBusy, error, refresh, change } = usePanelList<Customer>('
 article { position: relative; padding: 18px 20px; border-radius: var(--round-l); background: var(--surface); }
 /* who came back more than twice */
 .regular { background: var(--tint); }
-article:hover { outline: 2px solid var(--ink); }
+@media (hover: hover) { article:hover { background: var(--tint-deep); } }
 h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round-l); }
 p, footer { font-size: var(--size-s); color: var(--muted); }
 b { display: block; margin-top: 14px; font: 700 var(--size-xl)/1.4 var(--display); }

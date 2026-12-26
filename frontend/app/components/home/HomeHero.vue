@@ -19,7 +19,7 @@ const { status, key } = useStage(canvas, async (element) => {
       <p>مشخصات هر کالا در صفحهٔ خودش نوشته شده و بعضی‌ها را می‌شود از هر طرف چرخاند.</p>
       <div class="actions">
         <UiButton to="/shop">دیدن کالاها</UiButton>
-        <UiButton to="/about" tone="outline">دربارهٔ ما</UiButton>
+        <UiButton to="/about" tone="soft">دربارهٔ ما</UiButton>
       </div>
     </div>
     <UiStepped class="panel" lower="45%" :drop="236" :from="900" />

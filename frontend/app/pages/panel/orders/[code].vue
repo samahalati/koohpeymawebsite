@@ -43,11 +43,11 @@ const print = () => window.print()
           </ol>
           <form v-if="order.status === 'paid'" class="next" @submit.prevent="move({ status: 'shipped', tracking_code: tracking }, 'ارسال ثبت شد')">
             <UiField v-model="tracking" label="کد رهگیری پست" hint="اگر بنویسی، خریدار آن را در صفحهٔ پیگیری می‌بیند." inputmode="numeric" autocomplete="off" maxlength="40" />
-            <button type="submit" :disabled="isBusy">ثبت ارسال</button>
+            <UiButton type="submit" tone="white" :disabled="isBusy">ثبت ارسال</UiButton>
           </form>
           <div v-else-if="order.status === 'shipped'" class="next">
             <p>{{ order.tracking_code ? 'کد رهگیری پست:' : 'بدون کد رهگیری فرستاده شده است.' }} <bdi>{{ order.tracking_code }}</bdi></p>
-            <button type="button" :disabled="isBusy" @click="move({ status: 'delivered' }, 'تحویل ثبت شد')">ثبت تحویل</button>
+            <UiButton tone="white" :disabled="isBusy" @click="move({ status: 'delivered' }, 'تحویل ثبت شد')">ثبت تحویل</UiButton>
           </div>
           <p v-else-if="order.status === 'pending'" class="note">هنوز پرداخت نشده است. اگر پرداخت نشود، بعد از مدتی خودکار لغو می‌شود و کالاها به انبار برمی‌گردند.</p>
           <p v-else-if="order.status === 'cancelled'" class="note">این سفارش لغو شده و کالاهایش به انبار برگشته‌اند.</p>
@@ -97,11 +97,10 @@ const print = () => window.print()
 .dead { opacity: 0.45; }
 .next { display: flex; align-items: flex-start; gap: 16px; margin-top: 22px; }
 .next .field { flex: 1; max-width: 380px; }
-.next button { flex: none; min-height: var(--control); padding: 8px 30px; border-radius: var(--round-control); background: var(--accent); color: var(--ink); font-weight: 700; }
+.next button { flex: none; }
 .next :deep(p) { color: #b5cdd0; }
 .next :deep(input) { color: var(--ink); }
 form.next button { margin-top: 32px; }
-.next button:hover:enabled { background: #fff; }
 .note { margin-top: 22px; color: var(--on-ink); }
 .items { display: grid; gap: 10px; }
 .items li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 7em; align-items: center; gap: 16px; padding: 10px 18px 10px 10px; padding-inline: 10px 18px; border-radius: var(--round-s); background: #fff; }
@@ -118,7 +117,7 @@ address { display: grid; gap: 4px; font-style: normal; }
 address a { width: max-content; color: var(--brand); }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: #fff; font-size: var(--size-s); font-weight: 600; }
-.tools button:hover { background: var(--ink); color: #fff; }
+@media (hover: hover) { .tools button:hover { background: var(--tint); } }
 .times { font-size: var(--size-s); color: var(--muted); }
 .cancel { --link: var(--danger); justify-self: start; }
 @media (max-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr); } }

@@ -35,7 +35,7 @@ async function order() {
       <form novalidate @submit.prevent="order">
         <UiField v-for="{ name, ...field } in FIELDS" :key="name" v-model="form[name]" v-bind="field" :error="fields[name]" />
         <p v-if="refusal" class="error" role="alert">{{ refusal }}</p>
-        <button type="submit" :disabled="isBusy">{{ isBusy ? 'در حال ثبت…' : 'ثبت و رفتن به پرداخت' }}</button>
+        <UiButton type="submit" :disabled="isBusy">{{ isBusy ? 'در حال ثبت…' : 'ثبت و رفتن به پرداخت' }}</UiButton>
       </form>
       <aside aria-label="خلاصهٔ سفارش">
         <h2>سفارش تو</h2>
@@ -55,8 +55,6 @@ async function order() {
 .layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .wide, .error, form button { grid-column: 1 / -1; }
-form button { min-height: 56px; border-radius: var(--round-control); background: var(--brand); color: #fff; font-weight: 700; }
-form button:hover:enabled { background: var(--ink); }
 .error { padding: 12px 18px; border-radius: var(--round-s); background: var(--danger-tint); color: var(--danger); }
 aside { padding: 26px; border-radius: var(--round-l); background: var(--tint); display: grid; gap: 14px; }
 h2 { font-size: var(--size-xl); }

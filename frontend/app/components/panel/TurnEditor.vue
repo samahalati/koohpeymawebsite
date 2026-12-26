@@ -85,7 +85,7 @@ const dropModel = () => { turn.value = { ...turn.value, model: null, modelUrl: n
 .view .error { color: var(--danger); }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; }
 .tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: #fff; font-size: var(--size-s); font-weight: 600; }
-.tools button:hover { background: var(--tint); }
+@media (hover: hover) { .tools button:hover { background: var(--tint); } }
 .gone { color: var(--danger); }
 progress { width: 100%; height: 8px; accent-color: var(--brand); }
 .guide { display: grid; align-content: start; gap: 12px; counter-reset: step; font-size: var(--size-m); }

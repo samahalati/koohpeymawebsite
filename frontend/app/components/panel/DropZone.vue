@@ -24,7 +24,8 @@ function take(files: FileList | null | undefined) {
 
 <style scoped>
 .drop { display: grid; place-content: center; justify-items: center; gap: 4px; min-height: 148px; width: 100%; padding: 16px; border: 1.5px dashed #8aa3a8; border-radius: var(--round-s); background: var(--surface); text-align: center; transition: background 0.2s, border-color 0.2s; }
-.drop:hover:enabled, .over { border-color: var(--brand); background: var(--tint); }
+.over { border-color: var(--brand); background: var(--tint); }
+@media (hover: hover) { .drop:hover:enabled { border-color: var(--brand); background: var(--tint); } }
 svg { color: var(--brand); }
 b { font-size: var(--size-m); font-weight: 600; }
 small { font-size: var(--size-s); line-height: 1.7; color: var(--muted); max-width: 46ch; }

@@ -53,7 +53,7 @@ img { width: 100%; height: 100%; object-fit: cover; }
 figcaption { position: absolute; inset: auto 10px 10px auto; padding: 1px 12px; border-radius: var(--round-control); background: var(--ink); color: #fff; font-size: var(--size-s); }
 .tools { display: flex; justify-content: center; }
 .tools button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
-.tools button:hover:enabled { background: var(--surface); }
+@media (hover: hover) { .tools button:hover:enabled { background: var(--surface); } }
 .gone { color: var(--danger); }
 input { width: 100%; min-height: 44px; padding: 4px 12px; border: 1px solid var(--edge-field); border-radius: var(--round-s); font-size: var(--size-s); }
 .add { display: grid; align-content: start; }

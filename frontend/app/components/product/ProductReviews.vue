@@ -84,7 +84,7 @@ fieldset { display: flex; align-items: center; margin: 0; margin-inline-start: -
 legend { padding-inline-start: 8px; font-weight: 700; font-size: var(--size-l); }
 label { width: var(--control); height: var(--control); display: grid; place-items: center; cursor: pointer; }
 label.on { color: var(--accent-deep); }
-label:focus-within { outline: 3px solid var(--brand); border-radius: var(--round-l); }
+label:has(:focus-visible) { outline: var(--frame); border-radius: var(--round-l); }
 .error { color: var(--danger); font-size: var(--size-s); }
 /* each opinion is as tall as its words, so the cards fill columns like stones in a wall */
 ul { columns: 2; column-gap: 16px; }

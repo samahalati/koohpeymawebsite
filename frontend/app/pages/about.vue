@@ -18,6 +18,6 @@ img { width: 100%; height: clamp(260px, 40vw, 520px); object-fit: cover; border-
 p { font-size: var(--size-l); line-height: 2.1; }
 p + p { margin-top: 14px; }
 a { color: var(--brand); font-weight: 700; }
-a:hover { color: var(--accent-ink); }
+@media (hover: hover) { a:hover { color: var(--accent-ink); } }
 @media (max-width: 860px) { .body { grid-template-columns: minmax(0, 1fr); } }
 </style>

@@ -25,7 +25,7 @@ function type(event: Event) {
 label { font-weight: 600; font-size: var(--size-m); }
 span { position: relative; }
 input { width: 100%; min-height: var(--control); padding: 10px 18px; border: 1px solid var(--edge-field); border-radius: var(--round-s); background: #fff; font-size: var(--size-m); }
-input:hover { border-color: var(--muted); }
+@media (hover: hover) { input:hover { border-color: var(--muted); } }
 small { position: absolute; inset-block: 0; inset-inline-end: 16px; display: grid; place-items: center; color: var(--muted); font-size: var(--size-s); pointer-events: none; }
 p { font-size: var(--size-s); line-height: 1.7; color: var(--muted); }
 .invalid input { border-color: var(--danger); }

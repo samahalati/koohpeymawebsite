@@ -19,7 +19,7 @@ async function send() {
       <UiField v-model="form.phone" label="موبایل" type="tel" inputmode="tel" autocomplete="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" :error="fields.phone" />
       <UiField v-model="form.message" class="wide" label="پیام" multiline :error="fields.message" />
       <p v-if="refusal" role="alert">{{ refusal }}</p>
-      <button type="submit" :disabled="isBusy">فرستادن</button>
+      <UiButton type="submit" :disabled="isBusy">فرستادن</UiButton>
     </form>
   </div>
 </template>
@@ -29,7 +29,6 @@ async function send() {
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .wide, form > p, form > button { grid-column: 1 / -1; }
 form > p { color: var(--danger); }
-form > button { justify-self: start; min-height: var(--control); padding-inline: 36px; border-radius: var(--round-control); background: var(--ink); color: #fff; font-weight: 600; }
-form > button:hover:enabled { background: var(--brand); }
+form > button { justify-self: start; }
 @media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } }
 </style>

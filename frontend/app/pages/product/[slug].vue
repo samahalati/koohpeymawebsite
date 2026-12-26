@@ -48,7 +48,7 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
         <div v-if="product.offer_ends_at" class="offer"><span>تا پایان پیشنهاد</span><UiCountdown :until="product.offer_ends_at" /></div>
         <div v-if="product.stock" class="buy">
           <UiQuantity :value="quantity" :max="Math.min(product.stock, 20)" :name="product.name" @change="quantity = $event" />
-          <UiButton tone="brand" @click="put">افزودن به سبد</UiButton>
+          <UiButton @click="put">افزودن به سبد</UiButton>
         </div>
         <p v-else class="gone">فعلاً موجود نیست. نشانش کن تا بعداً راحت پیدایش کنی.</p>
         <p v-if="product.stock && product.stock <= 5" class="few">فقط {{ formatNumber(product.stock) }} عدد مانده</p>
@@ -82,7 +82,7 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
 <style scoped>
 .crumbs { display: flex; align-items: center; gap: 10px; padding-block: 14px; font-size: var(--size-s); color: var(--muted); }
 .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
-.crumbs a:hover { color: var(--brand); }
+@media (hover: hover) { .crumbs a:hover { color: var(--brand); } }
 .top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
 .info { display: grid; gap: 16px; justify-items: start; }
 h1 { font-size: var(--size-title); }
@@ -99,9 +99,9 @@ h2 { font-size: var(--size-title); margin-bottom: 14px; }
 .gone { padding: 14px 20px; border-radius: var(--round-s); background: var(--surface); }
 .marks { display: flex; flex-wrap: wrap; gap: 10px; }
 .marks > * { display: inline-flex; align-items: center; gap: 8px; min-height: var(--control); padding-inline: 16px; border-radius: var(--round-control); background: var(--surface); font-size: var(--size-m); font-weight: 600; }
-.marks > *:hover { background: var(--tint); }
-.marks a { background: var(--ink); color: #fff; }
-.marks a:hover { background: var(--brand); }
+@media (hover: hover) { .marks > *:hover { background: var(--tint); } }
+.marks a { background: var(--brand); color: #fff; }
+@media (hover: hover) { .marks a:hover { background: var(--brand-deep); } }
 .shipping { display: flex; align-items: center; gap: 10px; font-size: var(--size-m); color: var(--muted); }
 .details { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); margin-top: 64px; }
 dl div { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; padding-block: 11px; border-top: 1px solid var(--line); }

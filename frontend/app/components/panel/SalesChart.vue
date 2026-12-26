@@ -114,7 +114,7 @@ circle.before { fill: #9fc3c8; }
 .tip .day, .tip dd { color: var(--ink); font-weight: 700; }
 details { margin-top: 4px; }
 summary { width: max-content; min-height: 44px; margin-inline: -12px; padding: 9px 12px; border-radius: var(--round-control); font-size: var(--size-s); font-weight: 700; cursor: pointer; }
-summary:hover { background: var(--ink-2); }
+@media (hover: hover) { summary:hover { background: var(--ink-2); } }
 .table { max-height: 240px; padding-inline: 14px; overflow-y: auto; border-radius: var(--round-l); background: #fff; color: var(--ink); }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 6px 0; text-align: start; font-weight: 400; }

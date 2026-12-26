@@ -18,5 +18,5 @@ const isLast = computed(() => value <= 1)
 .amount { display: inline-flex; align-items: center; justify-self: start; border-radius: var(--round-control); background: var(--surface); }
 span { min-width: 26px; text-align: center; font-weight: 700; }
 button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
-button:hover:enabled { background: var(--tint); }
+@media (hover: hover) { button:hover:enabled { background: var(--tint); } }
 </style>

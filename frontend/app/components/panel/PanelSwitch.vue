@@ -18,6 +18,6 @@ i { flex: none; width: 48px; height: 28px; padding: 3px; border-radius: 99px; ba
 i::before { content: ''; display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: translate 0.2s; }
 input:checked + i { background: var(--brand); }
 input:checked + i::before { translate: -20px; }
-input:focus-visible + i { outline: 3px solid var(--brand); outline-offset: 3px; }
+input:focus-visible + i { outline: var(--frame); outline-offset: 3px; }
 small { display: block; font-weight: 400; font-size: var(--size-s); line-height: 1.7; color: var(--muted); }
 </style>

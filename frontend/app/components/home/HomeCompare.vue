@@ -41,7 +41,7 @@ th, td { padding: 13px 0 13px 14px; text-align: start; vertical-align: baseline;
 thead td, tbody th { width: 74px; font-weight: 400; color: var(--muted); }
 tbody tr { border-top: 1px solid var(--line); }
 thead th { font-weight: 700; font-size: var(--size-l); vertical-align: bottom; }
-thead a:hover { color: var(--brand); }
+@media (hover: hover) { thead a:hover { color: var(--brand); } }
 thead span { display: block; height: 220px; margin-bottom: 10px; }
 thead span :deep(img) { object-position: 100% 100%; }
 @media (max-width: 900px) { .compare { grid-template-columns: minmax(0, 1fr); } }

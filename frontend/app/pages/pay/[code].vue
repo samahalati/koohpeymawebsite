@@ -15,14 +15,14 @@ const { isBusy, message, submit } = useSubmit(async (outcome: PaymentOutcome) =>
     <template v-if="order">
       <p class="note">{{ order.status === 'paid' ? 'کد سفارش را نگه دار. با همین کد و شمارهٔ موبایلت می‌توانی وضعیتش را ببینی.' : 'سبد خریدت دست نخورده است و هر وقت خواستی می‌توانی دوباره سفارش بدهی.' }}</p>
       <OrderCard :order="order" />
-      <div class="actions"><UiButton to="/track">پیگیری سفارش</UiButton><UiButton to="/shop" tone="outline">برگشت به فروشگاه</UiButton></div>
+      <div class="actions"><UiButton to="/track">پیگیری سفارش</UiButton><UiButton to="/shop" tone="soft">برگشت به فروشگاه</UiButton></div>
     </template>
     <div v-else class="gate">
       <p>این پرداخت واقعی نیست و پولی جابه‌جا نمی‌شود. نتیجه را خودت انتخاب کن.</p>
       <p>سفارش <bdi>{{ code }}</bdi></p>
       <p v-if="message" class="error" role="alert">{{ message }}</p>
       <div class="actions">
-        <UiButton tone="brand" :disabled="isBusy" @click="submit('success')">پرداخت موفق</UiButton>
+        <UiButton :disabled="isBusy" @click="submit('success')">پرداخت موفق</UiButton>
         <UiButton tone="white" :disabled="isBusy" @click="submit('cancel')">لغو پرداخت</UiButton>
       </div>
     </div>

@@ -1,17 +1,36 @@
-/* What can be followed or pressed looks the same everywhere: a filled shape says "you are here", weight and colour say "link". No lines under words. */
-.nav-link {
-  display: flex; align-items: center; gap: 12px; min-height: 44px; padding-inline: 14px; border-radius: var(--round-control);
-  font-size: var(--size-m); font-weight: 500; text-align: start; white-space: nowrap; transition: background 0.15s, color 0.15s, scale 0.12s;
+/* What can be followed or pressed looks the same everywhere: round, flat, without a frame. A tinted ground says "you are here". No lines under words. */
+
+/* one main button in a block; `soft` is the second one, `white` stands on a coloured ground */
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--control); padding: 6px 28px; border-radius: var(--round-control);
+  font-weight: 600; font-size: var(--size-m); white-space: nowrap; background: var(--ground); color: var(--words);
 }
-.nav-link:hover, .nav-link[aria-expanded='true'] { background: var(--surface); }
+.button.main { --ground: var(--brand); --over: var(--brand-deep); --words: #fff; }
+.button.soft { --ground: var(--tint); --over: var(--tint-deep); --words: var(--ink); }
+.button.white { --ground: #fff; --over: var(--tint); --words: var(--ink); }
+
+.nav-link {
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding-inline: 16px; border-radius: var(--round-control);
+  font-size: var(--size-m); font-weight: 500; text-align: start; white-space: nowrap;
+}
+.nav-link[aria-expanded='true'] { background: var(--surface); }
 .nav-link:is([aria-current='page'], [aria-pressed='true']) { background: var(--tint); font-weight: 700; }
 
 /* a quiet link or button; its words stay in line with the text around it. On a coloured ground set `--link: currentColor` */
 .link {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 12px; margin-inline: -12px; border-radius: var(--round-control);
-  color: var(--link, var(--brand)); font-weight: 700; white-space: nowrap; transition: background 0.15s, scale 0.12s;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 14px; margin-inline: -14px; border-radius: var(--round-control);
+  color: var(--link, var(--brand)); font-weight: 600; white-space: nowrap;
 }
-.link:hover:not(:disabled) { background: rgb(from currentColor r g b / 0.1); }
 
-.button, .link, .nav-link, button { -webkit-tap-highlight-color: transparent; }
-:is(.button, .link, .nav-link, button):active:not(:disabled) { scale: 0.96; }
+/* a press only deepens the colour: at once under the finger, softly back. Nothing shrinks, moves or gets a frame */
+:is(.button, .link, .nav-link, button) { -webkit-tap-highlight-color: transparent; transition: background-color 0.2s, color 0.2s, filter 0.3s; }
+:is(.button, .link, .nav-link, button):active:not(:disabled) { filter: brightness(0.86); transition-duration: 0s; }
+:is(.link, .nav-link):active:not(:disabled) { background: var(--tint); }
+
+/* a finger has no hover: without this the last touched button would stay coloured */
+@media (hover: hover) {
+  .button:hover:not(:disabled) { background: var(--over); }
+  .nav-link:not([aria-current='page'], [aria-pressed='true']):hover { background: var(--surface); }
+  .link:hover:not(:disabled) { background: rgb(from currentColor r g b / 0.1); }
+}

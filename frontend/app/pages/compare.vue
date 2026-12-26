@@ -38,7 +38,7 @@ async function buy(product: Product) {
           <tr><th scope="row">قیمت</th><td v-for="product in products" :key="product.slug"><UiPrice :price="product.price" :final-price="product.final_price" /></td></tr>
           <tr><th scope="row">امتیاز</th><td v-for="product in products" :key="product.slug"><UiRating :rating="product.rating" /></td></tr>
           <tr v-for="row in rows" :key="row.label"><th scope="row">{{ row.label }}</th><td v-for="(value, i) in row.values" :key="i">{{ value || 'نوشته نشده' }}</td></tr>
-          <tr><th scope="row"><span class="visually-hidden">خرید</span></th><td v-for="product in products" :key="product.slug"><UiButton tone="brand" :disabled="!product.stock" @click="buy(product)">{{ choiceLabel(product) || 'خرید' }}</UiButton></td></tr>
+          <tr><th scope="row"><span class="visually-hidden">خرید</span></th><td v-for="product in products" :key="product.slug"><UiButton :disabled="!product.stock" @click="buy(product)">{{ choiceLabel(product) || 'خرید' }}</UiButton></td></tr>
         </tbody>
       </table>
     </div>
@@ -57,5 +57,5 @@ thead th { position: relative; font-weight: 700; }
 .picture { display: block; height: 130px; margin-bottom: 10px; }
 .picture :deep(img) { object-position: 100% 100%; }
 .drop { position: absolute; top: 8px; left: 8px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface); }
-.drop:hover { background: var(--accent); }
+@media (hover: hover) { .drop:hover { background: var(--accent); } }
 </style>

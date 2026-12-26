@@ -39,5 +39,5 @@ a { color: var(--brand); font-weight: 700; }
 p { flex: 1; margin-block: 8px; font-size: var(--size-m); overflow-wrap: anywhere; }
 footer { font-size: var(--size-s); color: var(--muted); }
 button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); color: var(--ink); }
-button:hover { background: var(--danger-tint); color: var(--danger); }
+@media (hover: hover) { button:hover { background: var(--danger-tint); color: var(--danger); } }
 </style>

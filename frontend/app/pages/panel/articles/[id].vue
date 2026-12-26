@@ -32,8 +32,8 @@ async function remove() {
 <template>
   <div>
     <PanelHeading :title="id ? 'ویرایش نوشته' : 'نوشتهٔ تازه'" :back="{ to: '/panel/articles', label: 'وبلاگ' }" pinned>
-      <UiButton v-if="isPublic" :to="`/blog/${stored!.slug}`" tone="outline"><UiIcon name="shop" :size="18" />دیدن در وبلاگ</UiButton>
-      <UiButton type="submit" form="article" tone="brand" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : id ? 'ذخیره' : 'ساختن نوشته' }}</UiButton>
+      <UiButton v-if="isPublic" :to="`/blog/${stored!.slug}`" tone="soft"><UiIcon name="shop" :size="18" />دیدن در وبلاگ</UiButton>
+      <UiButton type="submit" form="article" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : id ? 'ذخیره' : 'ساختن نوشته' }}</UiButton>
     </PanelHeading>
     <form id="article" novalidate @submit.prevent="submit()">
       <PanelCard class="texts">

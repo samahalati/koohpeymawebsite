@@ -16,7 +16,7 @@ const clear = () => [...compare.slugs].forEach(compare.toggle)
         </li>
       </ul>
       <p>{{ compare.slugs.length < 2 ? 'یکی دیگر هم انتخاب کن تا کنار هم ببینی.' : `${formatNumber(compare.slugs.length)} کالا انتخاب کرده‌ای.` }}</p>
-      <UiButton v-if="compare.slugs.length > 1" to="/compare" tone="accent">مقایسه کن</UiButton>
+      <UiButton v-if="compare.slugs.length > 1" to="/compare" tone="white">مقایسه کن</UiButton>
       <button type="button" class="link" @click="clear">پاک کردن</button>
     </aside>
   </Transition>
@@ -26,7 +26,7 @@ const clear = () => [...compare.slugs].forEach(compare.toggle)
 .tray { position: fixed; z-index: 30; inset: auto 0 0; display: flex; align-items: center; gap: 18px; padding: 12px max(16px, (100% - 1300px) / 2, 4vw); background: var(--ink); color: #fff; }
 ul { display: flex; gap: 8px; }
 li { position: relative; width: 60px; height: 60px; padding: 5px; border-radius: var(--round-s); background: #fff; }
-li button { position: absolute; top: -10px; left: -10px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: var(--round-s); background: var(--accent); color: var(--ink); }
+li button { position: absolute; top: -10px; left: -10px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--accent); color: var(--ink); }
 li button::after { content: ''; position: absolute; inset: -9px; }
 p { margin-inline-end: auto; font-size: var(--size-m); }
 .link { --link: currentColor; margin-inline: 0; font-size: var(--size-s); }

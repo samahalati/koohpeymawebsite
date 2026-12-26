@@ -88,7 +88,7 @@ h1 { margin-bottom: 16px; font-size: var(--size-xl); }
 .low a { display: grid; justify-items: center; text-align: center; font-size: var(--size-s); }
 .low a :deep(img) { width: 100% !important; }
 .low b, .top b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.low a:hover b, .top a:hover b { color: var(--brand); }
+@media (hover: hover) { .low a:hover b, .top a:hover b { color: var(--brand); } }
 .marks { display: flex; gap: 4px; width: 100%; margin-block: 8px 4px; }
 .marks i { flex: 1; height: 6px; background: var(--line); }
 .marks .left { background: var(--accent-deep); }

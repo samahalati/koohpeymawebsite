@@ -18,7 +18,7 @@ async function saved(category?: PanelCategory) {
 <template>
   <div>
     <PanelHeading title="دسته‌ها و استوری" text="دایره‌های بالای صفحهٔ اصلی همین دسته‌ها هستند. عکس‌های استوری با لمس دایره باز می‌شوند.">
-      <UiButton v-if="open !== 'new'" tone="accent" @click="open = 'new'"><UiIcon name="plus" :size="18" />دستهٔ تازه</UiButton>
+      <UiButton v-if="open !== 'new'" @click="open = 'new'"><UiIcon name="plus" :size="18" />دستهٔ تازه</UiButton>
     </PanelHeading>
     <div class="list">
       <CategoryForm v-if="open === 'new'" :position="categories.length" @saved="saved" @close="open = null" />
@@ -41,5 +41,5 @@ article { display: grid; justify-items: center; padding: 22px 16px 12px; border-
 img { width: 104px; height: 104px; margin-bottom: 12px; border-radius: 50%; object-fit: cover; }
 p { font-size: var(--size-s); color: var(--muted); }
 button:not(.button) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; padding-inline: 18px; border-radius: var(--round-control); background: #fff; font-weight: 700; }
-button:not(.button):hover { background: var(--ink); color: #fff; }
+@media (hover: hover) { button:not(.button):hover { background: var(--tint); } }
 </style>

@@ -28,8 +28,8 @@ const drop = (gone: number) => { facts.value = facts.value.filter((_, i) => i !=
 ul { display: grid; gap: 8px; }
 li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 44px; gap: 8px; }
 input { min-width: 0; min-height: var(--control); padding: 6px 14px; border: 1px solid var(--edge-field); border-radius: var(--round-s); background: #fff; font-size: var(--size-m); }
-input:hover { border-color: var(--muted); }
+@media (hover: hover) { input:hover { border-color: var(--muted); } }
 li button { display: grid; place-items: center; border-radius: var(--round-control); color: var(--muted); }
-li button:hover { background: var(--danger-tint); color: var(--danger); }
+@media (hover: hover) { li button:hover { background: var(--danger-tint); color: var(--danger); } }
 .add { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; font-weight: 600; font-size: var(--size-m); color: var(--brand); }
 </style>
