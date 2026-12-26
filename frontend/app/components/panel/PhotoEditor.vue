@@ -47,16 +47,16 @@ const describe = (i: number, caption?: string) => { photos.value = photos.value.
 
 <style scoped>
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 14px; }
-figure { position: relative; aspect-ratio: 1; border-radius: 18px; background: var(--surface); overflow: hidden; }
+figure { position: relative; aspect-ratio: 1; border-radius: var(--round-s); background: var(--surface); overflow: hidden; }
 .tall figure { aspect-ratio: 9 / 16; }
 img { width: 100%; height: 100%; object-fit: cover; }
 .whole { object-fit: contain; }
-figcaption { position: absolute; inset: auto 10px 10px auto; padding: 1px 12px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 13px; }
+figcaption { position: absolute; inset: auto 10px 10px auto; padding: 1px 12px; border-radius: var(--round-control); background: var(--ink); color: #fff; font-size: 13px; }
 .tools { display: flex; justify-content: center; }
 .tools button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
 .tools button:hover:enabled { background: var(--surface); }
 .gone { color: var(--danger); }
-input { width: 100%; min-height: 44px; padding: 4px 12px; border: 1.5px solid var(--line); border-radius: 12px; font-size: 14px; }
+input { width: 100%; min-height: 44px; padding: 4px 12px; border: 1.5px solid var(--line); border-radius: var(--round-s); font-size: 14px; }
 .add { display: grid; align-content: start; }
 .add :deep(.drop) { aspect-ratio: 1; }
 .tall .add :deep(.drop) { aspect-ratio: 9 / 16; }

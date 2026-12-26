@@ -32,6 +32,7 @@ describe('dashboard', () => {
     expect(series.reduce((sum, day) => sum + day.sales, 0)).toBe(sales.value)
     expect(basket.value).toBe(Math.round(sales.value / orders.value))
     expect(sales.previous).toBeGreaterThan(0)
+    expect(series.reduce((sum, day) => sum + day.before, 0)).toBe(sales.previous)
   })
   it('counts a purchase from the shop at once', async () => {
     const before = await panel.dashboard(7)
@@ -39,6 +40,12 @@ describe('dashboard', () => {
     expect(after.orders.value).toBe(before.orders.value + 1)
     expect(after.todo.to_ship).toBe(before.todo.to_ship + 1)
     expect(after.latest_orders[0]!.code).toBe(code)
+  })
+  it('lists what has to be sent, the longest wait first and with photos', async () => {
+    const { waiting, todo } = await panel.dashboard(7), times = waiting.map(({ paid_at }) => paid_at)
+    expect(waiting).toHaveLength(Math.min(6, todo.to_ship))
+    expect(times).toEqual(times.toSorted())
+    expect(waiting.every(({ items }) => items.length && items.every(({ image }) => image))).toBe(true)
   })
 })
 

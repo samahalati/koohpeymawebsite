@@ -25,7 +25,7 @@ function take(files: FileList | null | undefined) {
 </template>
 
 <style scoped>
-.drop { display: grid; place-content: center; justify-items: center; gap: 4px; min-height: 148px; width: 100%; padding: 16px; border: 1.5px dashed #8aa3a8; border-radius: 18px; background: var(--surface); text-align: center; transition: background 0.2s, border-color 0.2s; }
+.drop { display: grid; place-content: center; justify-items: center; gap: 4px; min-height: 148px; width: 100%; padding: 16px; border: 1.5px dashed #8aa3a8; border-radius: var(--round-s); background: var(--surface); text-align: center; transition: background 0.2s, border-color 0.2s; }
 .drop:hover:enabled, .over { border-color: var(--brand); background: var(--tint); }
 svg { color: var(--brand); }
 b { font-size: 15px; font-weight: 600; }

@@ -24,6 +24,7 @@
   --round-l: clamp(28px, 3.6vw, 48px);
   --round-m: 24px;
   --round-s: 14px;
+  --round-control: 99px;  /* buttons; the panel sets its own in layouts/panel.vue */
   --gap-section: clamp(64px, 8vw, 112px);
   --lift: 0 18px 40px -22px rgb(from var(--ink) r g b / 0.28);
 }

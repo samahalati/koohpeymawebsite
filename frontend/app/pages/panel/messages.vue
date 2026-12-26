@@ -41,15 +41,15 @@ async function remove({ id, name }: Message) {
 </template>
 
 <style scoped>
-ul { display: grid; gap: 12px; }
-li { padding: 20px 24px 14px; border-radius: 22px; background: #fff; }
+ul { border-top: 1px solid var(--ink); }
+li { padding-block: 16px 10px; border-bottom: 1px solid var(--line); }
 .answered b, .answered p { color: var(--muted); }
 li header { display: flex; justify-content: space-between; gap: 16px; }
 time { font-size: 14px; color: var(--muted); }
 li p { margin-block: 6px 10px; max-width: 80ch; white-space: pre-line; overflow-wrap: anywhere; }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.tools > * { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding: 4px 16px; border-radius: 99px; background: var(--surface); font-size: 14px; font-weight: 600; }
-.tools > :hover { background: var(--tint); }
+.tools > * { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; min-height: 44px; padding-inline-end: 18px; color: var(--brand); font-weight: 600; }
+.tools > :hover { text-decoration: underline; }
 .gone { margin-inline-start: auto; padding: 0; color: var(--danger); }
-@media (max-width: 480px) { .tools > * { padding-inline: 11px; } .gone { min-width: 40px; } }
+@media (max-width: 480px) { .tools > * { padding-inline-end: 6px; } }
 </style>

@@ -28,7 +28,7 @@ const drop = (gone: number) => { facts.value = facts.value.filter((_, i) => i !=
 <style scoped>
 ul { display: grid; gap: 8px; }
 li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) 44px; gap: 8px; }
-input { min-width: 0; min-height: 46px; padding: 6px 14px; border: 1.5px solid var(--line); border-radius: 12px; font-size: 15px; }
+input { min-width: 0; min-height: var(--control); padding: 6px 14px; border: 1.5px solid var(--line); border-radius: var(--round-s); font-size: 15px; }
 input:hover { border-color: var(--muted); }
 li button { display: grid; place-items: center; border-radius: 50%; color: var(--muted); }
 li button:hover { background: var(--danger-tint); color: var(--danger); }

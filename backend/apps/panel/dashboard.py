@@ -13,6 +13,8 @@ from apps.orders.models import Order, OrderItem
 
 PERIODS = (7, 30, 90)
 LOW_STOCK = 5
+# how many of the oldest unsent orders the first page lists
+WAITING = 6
 
 
 def _midnight(day):
@@ -31,7 +33,11 @@ def summary(days):
         .annotate(sales=Sum("total"), orders=Count("id"))
     }
     series = [
-        {"day": day, **{key: by_day.get(day, {}).get(key, 0) for key in ("sales", "orders")}}
+        {
+            "day": day,
+            **{key: by_day.get(day, {}).get(key, 0) for key in ("sales", "orders")},
+            "before": by_day.get(day - timedelta(days=days), {}).get("sales", 0),
+        }
         for day in (start + timedelta(days=n) for n in range(days))
     ]
 
@@ -50,6 +56,9 @@ def summary(days):
         "series": series,
         "top_products": _top_products(_midnight(start)),
         "todo": _todo(),
+        "waiting": Order.objects.filter(status=Order.Status.PAID)
+        .prefetch_related("items__product__images")
+        .order_by("paid_at", "id")[:WAITING],
         "low_stock": Product.objects.active()
         .filter(stock__lte=LOW_STOCK)
         .with_everything()
@@ -67,11 +76,13 @@ def _new_customers(start, before):
 
 def _top_products(start):
     items = OrderItem.objects.filter(order__paid_at__gte=start).exclude(order__status=Order.Status.CANCELLED)
-    return (
-        items.values("product_id", "product__name", "product__kind")
+    top = (
+        items.values("product_id")
         .annotate(sales=Sum(F("unit_price") * F("quantity")), pieces=Sum("quantity"))
         .order_by("-sales", "product_id")[:5]
     )
+    products = Product.objects.prefetch_related("images").in_bulk([row["product_id"] for row in top])
+    return [{**row, "product": products[row["product_id"]]} for row in top]
 
 
 def _todo():

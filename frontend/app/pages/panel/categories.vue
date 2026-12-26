@@ -36,11 +36,12 @@ async function saved(category?: PanelCategory) {
 </template>
 
 <style scoped>
-.list { display: grid; gap: 12px; }
-article { display: flex; align-items: center; gap: 18px; padding: 14px 20px; border-radius: 22px; background: #fff; }
-img { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; }
-h2 { font-size: 17px; }
+.list { border-top: 1px solid var(--ink); }
+.list > * { border-bottom: 1px solid var(--line); }
+.list > .card { padding-block: 22px; }
+article { display: flex; align-items: center; gap: 16px; padding-block: 10px; }
+img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
 p { font-size: 14px; color: var(--muted); }
-button:not(.button) { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 18px; border-radius: 99px; background: var(--surface); font-size: 14px; font-weight: 600; }
-button:not(.button):hover { background: var(--tint); }
+button:not(.button) { margin-inline-start: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--brand); font-weight: 600; }
+button:not(.button):hover { text-decoration: underline; }
 </style>

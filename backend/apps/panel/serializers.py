@@ -6,15 +6,23 @@ from apps.catalog.models import Category, CategoryStory, Product, ProductFact, P
 from apps.catalog.serializers import ProductFactSerializer, RelativeFileField, SpinSerializer
 from apps.common.fields import PersianCharField
 from apps.content.models import Article, ContactMessage
-from apps.orders.models import Order
+from apps.orders.models import Order, OrderItem
 from apps.orders.serializers import OrderItemSerializer, OrderSerializer
 
 from .dashboard import PERIODS
 
 
+class FirstImageField(serializers.ReadOnlyField):
+    """The photo that stands for a product in a list. Expects the images to be prefetched."""
+
+    def to_representation(self, product) -> str | None:
+        images = product.images.all()
+        return images[0].image.url if images else None
+
+
 class ProductRowSerializer(serializers.ModelSerializer):
     category = serializers.CharField(source="category.name")
-    image = serializers.SerializerMethodField()
+    image = FirstImageField(source="*")
     has_3d = serializers.BooleanField()
     final_price = serializers.IntegerField()
     discount_percent = serializers.IntegerField(source="active_discount")
@@ -25,10 +33,6 @@ class ProductRowSerializer(serializers.ModelSerializer):
             "id", "slug", "name", "kind", "category", "image", "price", "final_price", "discount_percent", "stock",
             "sold_count", "is_active", "has_3d",
         ]  # fmt: skip
-
-    def get_image(self, product) -> str | None:
-        images = product.images.all()
-        return images[0].image.url if images else None
 
 
 class PanelImageSerializer(serializers.ModelSerializer):
@@ -188,14 +192,32 @@ class DaySerializer(serializers.Serializer):
     day = serializers.DateField()
     sales = serializers.IntegerField()
     orders = serializers.IntegerField()
+    before = serializers.IntegerField(help_text="Sales of the same day in the period before")
 
 
 class TopProductSerializer(serializers.Serializer):
     id = serializers.IntegerField(source="product_id")
-    name = serializers.CharField(source="product__name")
-    kind = serializers.CharField(source="product__kind")
+    name = serializers.CharField(source="product.name")
+    kind = serializers.CharField(source="product.kind")
+    image = FirstImageField(source="product")
     quantity = serializers.IntegerField(source="pieces")
     sales = serializers.IntegerField()
+
+
+class WaitingItemSerializer(serializers.ModelSerializer):
+    image = FirstImageField(source="product")
+
+    class Meta:
+        model = OrderItem
+        fields = ["name", "quantity", "image"]
+
+
+class WaitingOrderSerializer(serializers.ModelSerializer):
+    items = WaitingItemSerializer(many=True)
+
+    class Meta:
+        model = Order
+        fields = ["code", "full_name", "city", "total", "paid_at", "items"]
 
 
 class TodoSerializer(serializers.Serializer):
@@ -213,5 +235,6 @@ class DashboardSerializer(serializers.Serializer):
     series = DaySerializer(many=True)
     top_products = TopProductSerializer(many=True)
     todo = TodoSerializer()
+    waiting = WaitingOrderSerializer(many=True)
     low_stock = ProductRowSerializer(many=True)
     latest_orders = OrderRowSerializer(many=True)

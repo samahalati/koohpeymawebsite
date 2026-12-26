@@ -10,6 +10,8 @@ A Persian, right-to-left shop for hiking gear: Django 5.2 + DRF in `backend`, Nu
 - The home page tells a story in 3D while you scroll, built from real photos (`frontend/app/three`, `tools/photo-to-3d`). It must feel like a 3D site, not like a video.
 - The layout follows the "کوهپیما" reference; the palette is glacier teal with a coral accent, all in `frontend/app/assets/css/tokens.css`.
 - The circles at the top of the home page are stories that open like Instagram's.
+- The admin panel is a tool, not a showcase: today's work first, then the figures. Ruled tables and photos of the goods on one white sheet; no KPI cards, pills, tinted boxes or icons beside every label. It has its own small corners and control heights, set in `layouts/panel.vue`.
+- Use the `ui-ux-pro-max` skill (in `.claude/skills`) for interface work, but judge its output: its automatic design system proposes glass effects and fonts without Persian.
 - Copy is short and concrete, without clichés. No invented reviews, numbers or promises.
 - The payment gateway is a sandbox. Products, prices and shipping costs are samples.
 

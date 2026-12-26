@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Check, Copy, Printer } from '@lucide/vue'
+import { Copy, Printer } from '@lucide/vue'
 import type { OrderMove } from '~/types/panel'
 
 definePageMeta({ layout: 'panel', middleware: 'staff' })
@@ -40,7 +40,7 @@ const print = () => window.print()
       <div class="main">
         <PanelCard class="steps-card">
           <ol class="steps" :class="{ dead: order.status === 'cancelled' }">
-            <li v-for="([status, label], i) in PATH" :key="status" :class="{ done: i <= reached }" :aria-current="i === reached ? 'step' : undefined"><i><Check v-if="i <= reached" :size="16" /></i>{{ label }}</li>
+            <li v-for="([status, label], i) in PATH" :key="status" :class="{ done: i <= reached }" :aria-current="i === reached ? 'step' : undefined">{{ label }}</li>
           </ol>
           <form v-if="order.status === 'paid'" class="next" @submit.prevent="move({ status: 'shipped', tracking_code: tracking }, 'ارسال ثبت شد')">
             <UiField v-model="tracking" label="کد رهگیری پست" hint="اگر بنویسی، خریدار آن را در صفحهٔ پیگیری می‌بیند." inputmode="numeric" autocomplete="off" maxlength="40" />
@@ -88,25 +88,22 @@ const print = () => window.print()
 </template>
 
 <style scoped>
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; align-items: start; }
-.main, aside { display: grid; gap: 18px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 36px clamp(28px, 4vw, 56px); align-items: start; }
+.main, aside { display: grid; gap: 34px; }
 .code { font-weight: 600; color: var(--muted); }
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); }
-.steps li { position: relative; display: grid; justify-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
-.steps li + li::before { content: ''; position: absolute; top: 15px; right: calc(-50% + 22px); width: calc(100% - 44px); height: 2px; background: var(--line); }
-.steps i { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--line); background: #fff; }
-.steps .done { color: var(--ink); font-weight: 600; }
-.steps .done i { border-color: var(--brand); background: var(--brand); color: #fff; }
-.steps li.done + .done::before { background: var(--brand); }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.steps li { padding-top: 8px; border-top: 4px solid var(--line); color: var(--muted); }
+.steps .done { border-color: var(--brand); color: var(--ink); }
+.steps [aria-current] { font-weight: 700; }
 .dead { opacity: 0.45; }
-.next { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--surface); }
+.next { display: flex; align-items: flex-start; gap: 16px; margin-top: 22px; }
 .next .field { flex: 1; max-width: 380px; }
-.next button { flex: none; min-height: 52px; padding: 8px 30px; border-radius: 99px; background: var(--brand); color: #fff; font-weight: 700; }
-form.next button { margin-top: 36px; }
+.next button { flex: none; min-height: var(--control); padding: 8px 30px; border-radius: var(--round-control); background: var(--brand); color: #fff; font-weight: 700; }
+form.next button { margin-top: 32px; }
 .next button:hover:enabled { background: var(--ink); }
 .note { margin-top: 22px; color: var(--muted); }
-.items li { display: grid; grid-template-columns: minmax(0, 1fr) auto 8em; gap: 16px; padding: 11px 0; border-top: 1px solid var(--surface); }
-.items li:first-child { border-top: 0; padding-top: 0; }
+.items li { display: grid; grid-template-columns: minmax(0, 1fr) auto 8em; gap: 16px; padding: 11px 0; border-top: 1px solid var(--line); }
+.items li:first-child { border-color: var(--ink); }
 .items b, dd { text-align: end; }
 .quantity { color: var(--muted); font-size: 14px; }
 dl { display: grid; gap: 6px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -114,13 +111,13 @@ dl div { display: flex; justify-content: space-between; }
 dt { color: var(--muted); }
 .total { font-size: 18px; font-weight: 700; }
 .total dt { color: inherit; }
-address { display: grid; gap: 4px; font-style: normal; }
+address { display: grid; padding-top: 10px; border-top: 1px solid var(--ink); gap: 4px; font-style: normal; }
 address a { width: max-content; color: var(--brand); }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: 99px; background: var(--surface); font-size: 14px; font-weight: 600; }
+.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: var(--surface); font-size: 14px; font-weight: 600; }
 .tools button:hover { background: var(--tint); }
-.times { padding-inline: 8px; font-size: 14px; color: var(--muted); }
-.cancel { justify-self: start; min-height: 44px; padding-inline: 8px; color: var(--danger); font-weight: 600; }
+.times { font-size: 14px; color: var(--muted); }
+.cancel { justify-self: start; min-height: 44px; color: var(--danger); font-weight: 600; }
 .cancel:hover { text-decoration: underline; }
 @media (max-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .next { flex-direction: column; align-items: stretch; } form.next button { margin-top: 0; } .items li { grid-template-columns: minmax(0, 1fr) auto; } .quantity { order: 3; } }

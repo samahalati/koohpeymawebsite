@@ -14,5 +14,7 @@ __pycache__/
 /frontend/public/media/
 /demo/
 # restored from skills-lock.json by `npx skills install`
-/.claude/skills/
+/.claude/skills/*
+# this one is kept in the repository
+!/.claude/skills/ui-ux-pro-max/
 /.agents/

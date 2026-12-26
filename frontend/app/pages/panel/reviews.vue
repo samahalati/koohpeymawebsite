@@ -6,7 +6,7 @@ definePageMeta({ layout: 'panel', middleware: 'staff' })
 
 const { $panel } = useNuxtApp(), { ask } = useConfirm(), { attempt } = useAttempt()
 const { data, isBusy, error, refresh, change } = usePanelList<PanelReview>('reviews', [], query => $panel.reviews(query))
-const COLUMNS = [{ name: 'author', label: 'نویسنده' }, { name: 'product', label: 'کالا' }, { name: 'rating', label: 'امتیاز' }, { name: 'body', label: 'نظر' }, { name: 'tools', label: '', end: true }]
+const COLUMNS = [{ name: 'author', label: 'نویسنده' }, { name: 'product', label: 'کالا' }, { name: 'rating', label: 'امتیاز' }, { name: 'body', label: 'نظر' }, { name: 'tools', label: '', figure: true }]
 
 async function remove({ id, author, slug }: PanelReview) {
   if (!await ask({ title: `نظر ${author} پاک شود؟`, text: 'از صفحهٔ کالا برداشته می‌شود و میانگین امتیاز عوض می‌شود.', action: 'پاک کردن' })) return

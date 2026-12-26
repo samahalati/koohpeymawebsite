@@ -56,10 +56,10 @@ async function remove() {
 </template>
 
 <style scoped>
-form { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 18px; align-items: start; }
+form { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 36px clamp(28px, 4vw, 56px); align-items: start; }
 aside, .texts { display: grid; gap: 18px; }
 .body :deep(textarea) { min-height: 420px; line-height: 2; }
 .error { color: var(--danger); }
-.remove { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 8px; color: var(--danger); font-weight: 600; }
+.remove { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--danger); font-weight: 600; }
 @media (max-width: 1000px) { form { grid-template-columns: minmax(0, 1fr); } }
 </style>

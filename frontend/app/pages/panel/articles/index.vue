@@ -25,10 +25,11 @@ const isWaiting = (iso: string) => Date.parse(iso) > Date.now()
 </template>
 
 <style scoped>
-ul { display: grid; gap: 12px; }
-a { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; align-items: center; gap: 20px; padding: 12px; padding-inline-end: 24px; border-radius: 22px; background: #fff; }
+ul { border-top: 1px solid var(--ink); }
+li { border-bottom: 1px solid var(--line); }
+a { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: center; gap: 18px; padding-block: 10px; }
 a:hover b { color: var(--brand); }
-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 14px; }
+img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--round-s); }
 b { display: block; }
 small { display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; color: var(--muted); }
 time { font-size: 14px; color: var(--muted); }

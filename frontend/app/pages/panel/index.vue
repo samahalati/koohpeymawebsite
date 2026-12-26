@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { MessageSquare, PackageOpen, Truck } from '@lucide/vue'
-import type { Period } from '~/types/panel'
+import type { OrderRow, Period, TopProduct, WaitingOrder } from '~/types/panel'
 
 definePageMeta({ layout: 'panel', middleware: 'staff' })
 
@@ -9,111 +8,122 @@ const PERIODS = [{ value: 7, label: '۷ روز' }, { value: 30, label: '۳۰ ر�
 const days = ref<Period>(30)
 const { data, error, status, refresh } = useAsyncData('panel-dashboard', () => $panel.dashboard(days.value), { watch: [days] })
 
-const todo = computed(() => data.value && [
-  { count: data.value.todo.to_ship, label: 'سفارش آمادهٔ ارسال', to: '/panel/orders?status=paid', icon: Truck },
-  { count: data.value.todo.messages, label: 'پیام بی‌جواب', to: '/panel/messages', icon: MessageSquare },
-  { count: data.value.todo.low_stock, label: 'کالای رو به اتمام', to: '/panel/products?state=low', icon: PackageOpen },
-])
-const most = computed(() => Math.max(1, ...data.value?.top_products.map(({ sales }) => sales) ?? []))
+const today = Date.now(), LATE = 2 * 864e5
+const isLate = ({ paid_at }: WaitingOrder) => today - Date.parse(paid_at) >= LATE
+const open = computed(() => (data.value
+  ? [
+      { count: data.value.todo.to_ship, thing: 'سفارش', state: 'باید فرستاده شود', to: '/panel/orders?status=paid' },
+      { count: data.value.todo.messages, thing: 'پیام', state: 'جواب می‌خواهد', to: '/panel/messages?state=open' },
+      { count: data.value.todo.low_stock, thing: 'کالا', state: 'رو به اتمام است', to: '/panel/products?state=low' },
+    ].filter(({ count }) => count)
+  : []))
+
+const WAITING = [
+  { name: 'who', label: 'خریدار' }, { name: 'items', label: 'کالاها' }, { name: 'wait', label: 'منتظر مانده' }, { name: 'total', label: 'مبلغ (تومان)', figure: true },
+]
+const LATEST = [
+  { name: 'who', label: 'خریدار' }, { name: 'when', label: 'زمان' }, { name: 'status', label: 'وضعیت' }, { name: 'total', label: 'مبلغ (تومان)', figure: true },
+]
+const TOP = [{ name: 'product', label: 'کالا' }, { name: 'quantity', label: 'تعداد', figure: true }, { name: 'sales', label: 'فروش (تومان)', figure: true }]
+const orderPage = ({ code }: OrderRow | WaitingOrder) => `/panel/orders/${code}`
+const productPage = ({ id }: Pick<TopProduct, 'id'>) => `/panel/products/${id}`
+const describe = ({ items }: WaitingOrder) => items.map(({ name, quantity }) => (quantity > 1 ? `${formatNumber(quantity)} × ${name}` : name)).join('، ')
 </script>
 
 <template>
   <div>
-    <PanelHeading title="داشبورد"><PanelSegments v-model="days" :options="PERIODS" label="بازهٔ زمانی" /></PanelHeading>
-    <UiNotice v-if="error" title="داشبورد باز نشد" :text="error.message"><UiButton @click="refresh()">دوباره</UiButton></UiNotice>
+    <header class="today">
+      <h1>{{ formatWeekday(today) }} {{ formatShortDate(today) }}</h1>
+      <p v-if="open.length"><template v-for="(each, i) in open" :key="each.thing"><template v-if="i">{{ i === open.length - 1 ? ' و ' : '، ' }}</template><NuxtLink :to="each.to">{{ formatNumber(each.count) }} {{ each.thing }}</NuxtLink> {{ each.state }}</template>.</p>
+      <p v-else-if="data">کار عقب‌مانده‌ای نداری.</p>
+    </header>
+    <UiNotice v-if="error" title="آمار باز نشد" :text="error.message"><UiButton @click="refresh()">دوباره</UiButton></UiNotice>
     <p v-else-if="!data" role="status">در حال آوردن…</p>
-    <div v-else class="grid" :class="{ busy: status === 'pending' }">
-      <ul class="todo">
-        <li v-for="item in todo" :key="item.label"><NuxtLink :to="item.to" :class="{ none: !item.count }"><component :is="item.icon" :size="22" :stroke-width="1.6" aria-hidden="true" /><b>{{ formatNumber(item.count) }}</b>{{ item.label }}</NuxtLink></li>
-      </ul>
-
-      <PanelCard class="sales">
-        <StatTile label="فروش" :figure="data.sales" :days="data.days" unit="تومان" large />
-        <SalesChart :series="data.series" />
-      </PanelCard>
-      <div class="tiles">
-        <StatTile label="سفارش پرداخت‌شده" :figure="data.orders" :days="data.days" />
-        <StatTile label="میانگین هر سفارش" :figure="data.basket" :days="data.days" unit="تومان" />
-        <StatTile label="مشتری تازه" :figure="data.customers" :days="data.days" />
-      </div>
-
-      <PanelCard class="latest" title="آخرین سفارش‌ها">
-        <template #tools><NuxtLink to="/panel/orders" class="more">همهٔ سفارش‌ها</NuxtLink></template>
-        <ul class="rows">
-          <li v-for="order in data.latest_orders" :key="order.code">
-            <NuxtLink :to="`/panel/orders/${order.code}`">
-              <span><b>{{ order.full_name }}</b><small>{{ formatMoment(order.created_at) }}</small></span>
-              <OrderStatusBadge :status="order.status" :label="order.status_label" />
-              <span class="sum">{{ formatNumber(order.total) }}<small>تومان</small></span>
-            </NuxtLink>
-          </li>
-        </ul>
-        <p v-if="!data.latest_orders.length" class="none">هنوز سفارشی ثبت نشده است.</p>
+    <div v-else class="desk" :class="{ busy: status === 'pending' }">
+      <PanelCard class="wide waiting" title="باید فرستاده شود">
+        <template #tools><NuxtLink v-if="data.todo.to_ship > data.waiting.length" to="/panel/orders?status=paid" class="more">هر {{ formatNumber(data.todo.to_ship) }} سفارش</NuxtLink></template>
+        <PanelRows v-if="data.waiting.length" :columns="WAITING" :rows="data.waiting" :row-key="row => row.code" caption="سفارش‌های پرداخت‌شده‌ای که هنوز فرستاده نشده‌اند، قدیمی‌ترین اول" :to="orderPage">
+          <template #who="{ row }"><NuxtLink :to="orderPage(row)"><b>{{ row.full_name }}</b></NuxtLink> <span class="quiet">{{ row.city }}</span></template>
+          <template #items="{ row }"><span class="goods"><ProductThumb v-for="item in row.items.slice(0, 3)" :key="item.name" :image="item.image" /><span class="names">{{ describe(row) }}</span></span></template>
+          <template #wait="{ row }"><span :class="{ late: isLate(row) }">{{ formatWait(row.paid_at) }}</span></template>
+          <template #total="{ row }">{{ formatNumber(row.total) }}</template>
+        </PanelRows>
+        <p v-else class="quiet">همهٔ سفارش‌های پرداخت‌شده فرستاده شده‌اند.</p>
       </PanelCard>
 
-      <PanelCard class="top" title="پرفروش‌ها" :hint="`مبلغ فروش در ${formatNumber(data.days)} روز`">
-        <ol>
-          <li v-for="product in data.top_products" :key="product.id" :title="`${formatNumber(product.quantity)} عدد`">
-            <NuxtLink :to="`/panel/products/${product.id}`">{{ product.kind }} {{ product.name }}</NuxtLink>
-            <span>{{ formatShort(product.sales) }}</span>
-            <i :style="{ width: `${product.sales / most * 100}%` }" />
-          </li>
-        </ol>
-        <p v-if="!data.top_products.length" class="none">در این بازه فروشی نبوده است.</p>
-      </PanelCard>
-
-      <PanelCard v-if="data.low_stock.length" class="low" title="رو به اتمام" hint="پنج عدد یا کمتر مانده">
-        <ul>
+      <PanelCard class="narrow" title="رو به اتمام">
+        <template #tools><NuxtLink v-if="data.todo.low_stock > data.low_stock.length" to="/panel/products?state=low" class="more">هر {{ formatNumber(data.todo.low_stock) }} کالا</NuxtLink></template>
+        <ul v-if="data.low_stock.length" class="low">
           <li v-for="product in data.low_stock" :key="product.id">
-            <NuxtLink :to="`/panel/products/${product.id}`">
-              <img v-if="product.image" :src="assetUrl(product.image)" alt="" loading="lazy">
-              <span><b>{{ product.name }}</b><small>{{ product.kind }}</small></span>
-              <strong :class="{ out: !product.stock }">{{ product.stock ? `${formatNumber(product.stock)} عدد` : 'تمام شد' }}</strong>
-            </NuxtLink>
+            <NuxtLink :to="productPage(product)"><ProductThumb :image="product.image" /><span class="names">{{ product.kind }} {{ product.name }}</span><b :class="{ out: !product.stock }">{{ product.stock ? `${formatNumber(product.stock)} عدد` : 'تمام شد' }}</b></NuxtLink>
           </li>
         </ul>
+        <p v-else class="quiet">از هر کالا بیشتر از پنج عدد داری.</p>
+      </PanelCard>
+
+      <div class="period">
+        <h2>فروش</h2>
+        <PanelSegments v-model="days" :options="PERIODS" label="بازهٔ زمانی" />
+      </div>
+      <section class="wide" aria-label="نمودار فروش"><SalesChart :series="data.series" /></section>
+      <section class="narrow" aria-label="عددهای دوره"><PeriodFigures :data="data" /></section>
+
+      <PanelCard class="wide" title="آخرین سفارش‌ها">
+        <template #tools><NuxtLink to="/panel/orders" class="more">همهٔ سفارش‌ها</NuxtLink></template>
+        <PanelRows v-if="data.latest_orders.length" :columns="LATEST" :rows="data.latest_orders" :row-key="row => row.code" caption="آخرین سفارش‌ها" :to="orderPage">
+          <template #who="{ row }"><NuxtLink :to="orderPage(row)">{{ row.full_name }}</NuxtLink> <span class="quiet">{{ row.city }}</span></template>
+          <template #when="{ row }"><time :datetime="row.created_at">{{ formatMoment(row.created_at) }}</time></template>
+          <template #status="{ row }"><OrderStatusBadge :status="row.status" :label="row.status_label" /></template>
+          <template #total="{ row }">{{ formatNumber(row.total) }}</template>
+        </PanelRows>
+        <p v-else class="quiet">هنوز سفارشی ثبت نشده است.</p>
+      </PanelCard>
+
+      <PanelCard class="narrow top" :title="`پرفروش‌های ${formatNumber(data.days)} روز`">
+        <PanelRows v-if="data.top_products.length" :columns="TOP" :rows="data.top_products" :row-key="row => row.id" caption="پرفروش‌ترین کالاها" :to="productPage">
+          <template #product="{ row }"><NuxtLink :to="productPage(row)" class="goods" :title="`${row.kind} ${row.name}`"><ProductThumb :image="row.image" /><span class="names">{{ row.name }} <span class="quiet">{{ row.kind }}</span></span></NuxtLink></template>
+          <template #quantity="{ row }">{{ formatNumber(row.quantity) }}</template>
+          <template #sales="{ row }">{{ formatNumber(row.sales) }}</template>
+        </PanelRows>
+        <p v-else class="quiet">در این بازه فروشی نبوده است.</p>
       </PanelCard>
     </div>
   </div>
 </template>
 
 <style scoped>
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; transition: opacity 0.2s; }
+.today { margin-bottom: 34px; }
+h1 { font-size: 28px; }
+.today p { font-size: 17px; color: var(--muted); }
+.today a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.today a:hover, .more:hover { color: var(--brand); }
+.desk { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 44px clamp(28px, 4vw, 56px); align-items: start; transition: opacity 0.2s; }
 .busy { opacity: 0.55; }
-.todo { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.todo a { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 20px; border-radius: 99px; background: var(--tint); transition: background 0.2s; }
-.todo a:hover { background: var(--accent-tint); }
-.todo b { font-size: 21px; }
-.todo svg { color: var(--brand); }
-.todo .none { background: #fff; color: var(--muted); }
-.todo .none b { font-weight: 400; }
-.sales { grid-column: span 2; display: grid; gap: 22px; }
-.tiles { display: grid; gap: 18px; align-self: stretch; }
-.latest { grid-column: span 2; }
-.more { font-size: 14px; color: var(--brand); font-weight: 600; min-height: 32px; }
-.rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto 9.5em; align-items: center; gap: 16px; padding: 10px 8px; margin-inline: -8px; border-radius: 12px; }
-.rows a:hover, .low a:hover { background: var(--surface); }
-.rows li + li { border-top: 1px solid var(--surface); }
-small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
-.sum { text-align: end; font-weight: 700; }
-.sum small { display: inline; margin-inline-start: 5px; }
-.none { color: var(--muted); }
-ol { display: grid; gap: 16px; }
-ol li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 15px; }
-ol a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-ol a:hover { color: var(--brand); }
-ol i { grid-column: 1 / -1; height: 8px; border-radius: 4px 0 0 4px; background: var(--brand); }
-.low { grid-column: 1 / -1; }
-.low ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
-.low a { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 14px; }
-.low img { width: 52px; height: 52px; object-fit: contain; }
-.low strong { margin-inline-start: auto; font-size: 14px; color: var(--accent-ink); }
+.wide { grid-column: span 8; min-width: 0; }
+.narrow { grid-column: span 4; min-width: 0; }
+.more { color: var(--brand); font-weight: 600; white-space: nowrap; }
+.period { grid-column: 1 / -1; display: flex; align-items: center; gap: 28px; margin-bottom: -28px; }
+.quiet { color: var(--muted); }
+.goods, .low a { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.names { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.waiting .names { max-width: 25em; }
+.top .names { max-width: 9.5em; }
+.late { color: var(--accent-ink); font-weight: 700; }
+.low { border-top: 1px solid var(--ink); }
+.low li { border-bottom: 1px solid var(--line); }
+.low a { min-height: 46px; gap: 10px; }
+.low a:hover { background: var(--surface); }
+.low b { margin-inline-start: auto; white-space: nowrap; }
 .low .out { color: var(--danger); }
-@media (max-width: 1100px) { .sales, .latest, .top { grid-column: 1 / -1; } .tiles { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 700px) {
-  .grid, .todo { gap: 12px; }
-  .todo, .tiles { grid-template-columns: minmax(0, 1fr); }
-  .rows a { grid-template-columns: minmax(0, 1fr) auto; }
-  .rows .sum { grid-column: 1 / -1; text-align: start; }
+@media (max-width: 1120px) {
+  .desk { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .wide, .narrow { grid-column: 1 / -1; }
+  .period { margin-bottom: -20px; }
+}
+@media (max-width: 760px) {
+  .today { margin-bottom: 26px; }
+  h1 { font-size: 24px; }
+  .waiting .goods { max-width: calc(100vw - 32px); }
+  .top .names { max-width: none; }
 }
 </style>

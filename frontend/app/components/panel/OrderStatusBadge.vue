@@ -1,20 +1,17 @@
 <script setup lang="ts">
-import { Check, CircleDollarSign, Clock, Truck, X } from '@lucide/vue'
 import type { OrderStatus } from '~/types/shop'
 
+/** The word says it; colour only marks what is waiting for the shop and what went wrong. */
 defineProps<{ status: OrderStatus, label: string }>()
-const ICONS = { pending: Clock, paid: CircleDollarSign, shipped: Truck, delivered: Check, cancelled: X }
 </script>
 
 <template>
-  <span class="status" :class="status"><component :is="ICONS[status]" :size="15" aria-hidden="true" />{{ label }}</span>
+  <span :class="status">{{ label }}</span>
 </template>
 
 <style scoped>
-.status { display: inline-flex; align-items: center; gap: 7px; padding: 3px 12px 3px 14px; border-radius: 99px; background: var(--surface); font-size: 13px; font-weight: 600; white-space: nowrap; }
-.pending { color: var(--muted); }
-.paid { background: var(--accent-tint); color: var(--accent-ink); }
-.shipped { background: var(--tint); color: var(--brand-deep); }
-.delivered { color: var(--brand-deep); }
-.cancelled { background: var(--danger-tint); color: var(--danger); }
+span { color: var(--muted); white-space: nowrap; }
+.paid { color: var(--accent-ink); font-weight: 700; }
+.shipped { color: var(--ink); }
+.cancelled { color: var(--danger); text-decoration: line-through; }
 </style>

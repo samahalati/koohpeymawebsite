@@ -2,8 +2,18 @@ import type { Order, OrderStatus } from './shop'
 
 /** Shapes of /api/panel. They mirror backend/apps/panel/serializers.py. */
 export interface Compared { value: number, previous: number }
-export interface Day { day: string, sales: number, orders: number }
-export interface TopProduct { id: number, name: string, kind: string, quantity: number, sales: number }
+/** `before` is what the same day of the period before sold. */
+export interface Day { day: string, sales: number, orders: number, before: number }
+export interface TopProduct { id: number, name: string, kind: string, image: string | null, quantity: number, sales: number }
+/** A paid order that has not been sent yet. */
+export interface WaitingOrder {
+  code: string
+  full_name: string
+  city: string
+  total: number
+  paid_at: string
+  items: { name: string, quantity: number, image: string | null }[]
+}
 export interface Todo { to_ship: number, messages: number, low_stock: number }
 export type Period = 7 | 30 | 90
 export interface Dashboard {
@@ -15,6 +25,7 @@ export interface Dashboard {
   series: Day[]
   top_products: TopProduct[]
   todo: Todo
+  waiting: WaitingOrder[]
   low_stock: ProductRow[]
   latest_orders: OrderRow[]
 }

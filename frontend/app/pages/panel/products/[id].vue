@@ -135,18 +135,20 @@ const prepare = async (file: File) => {
 </template>
 
 <style scoped>
-form { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; align-items: start; }
-.main, aside { display: grid; gap: 18px; min-width: 0; }
+form { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 36px clamp(28px, 4vw, 56px); align-items: start; }
+.main, aside { display: grid; gap: 30px; min-width: 0; }
 .main > .card, aside > .card { display: grid; gap: 18px; }
+.card { padding-top: 14px; border-top: 1px solid var(--ink); }
 .card :deep(header) { margin-bottom: 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .select { display: grid; gap: 6px; align-content: start; font-weight: 600; font-size: 15px; }
-.select select { min-height: 52px; border: 1.5px solid var(--line); border-radius: var(--round-s); font-weight: 400; font-size: 16px; }
-.preview { display: grid; gap: 10px; }
-.preview h2 { font: 600 14px var(--text); color: var(--muted); padding-inline: 8px; }
-.remove { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 8px; color: var(--danger); font-weight: 600; }
+.select select { min-height: var(--control); border: 1.5px solid var(--line); border-radius: var(--round-s); font-weight: 400; font-size: 16px; }
+/* the card keeps the shapes it has in the shop */
+.preview { --round-control: 99px; --round-s: 14px; --round-m: 24px; display: grid; gap: 10px; }
+.preview h2 { font: 600 14px var(--text); color: var(--muted); }
+.remove { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--danger); font-weight: 600; }
 .remove:hover { text-decoration: underline; }
-.save { position: sticky; z-index: 5; bottom: 16px; grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px; padding-inline-end: 10px; border-radius: 99px; background: var(--ink); color: #fff; }
+.save { position: sticky; z-index: 5; bottom: 16px; grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px; padding-inline-end: 10px; border-radius: var(--round-control); background: var(--ink); color: #fff; }
 .save p { font-size: 15px; }
 .save .error { color: #ffc9b8; }
 .save .button:hover:enabled { background: #fff; color: var(--ink); }

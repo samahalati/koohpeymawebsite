@@ -40,6 +40,13 @@ export function formatMoment(iso: string, now = Date.now()) {
   return `${formatShortDate(iso)}، ${time}`
 }
 
+/** How long something has been waiting: «۳ روز», or hours within the first day. */
+export function formatWait(iso: string, now = Date.now()) {
+  const hours = Math.floor((now - Date.parse(iso)) / 36e5)
+  if (hours < 1) return 'تازه رسیده'
+  return hours < 24 ? `${formatNumber(hours)} ساعت` : `${formatNumber(Math.floor(hours / 24))} روز`
+}
+
 /** A large amount in words that can be taken in at a glance: ۷۷۸٫۷ میلیون. */
 export function formatShort(value: number) {
   const [size, name] = UNITS.find(([least]) => Math.abs(value) >= least) ?? [1, '']

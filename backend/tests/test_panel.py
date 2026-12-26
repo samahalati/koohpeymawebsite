@@ -95,7 +95,9 @@ def test_dashboard_compares_with_the_period_before(staff, make_product):
     assert data["basket"] == {"value": 2_000_000, "previous": 1_000_000}
     assert len(data["series"]) == 7
     assert sum(day["sales"] for day in data["series"]) == 4_000_000
+    assert sum(day["before"] for day in data["series"]) == 1_000_000
     assert data["todo"] == {"to_ship": 3, "messages": 1, "low_stock": 1}
+    assert [each["total"] for each in data["waiting"]] == [1_000_000, 1_000_000, 3_000_000], "the oldest comes first"
     assert staff.get("/api/panel/dashboard?days=5").status_code == 400
 
 

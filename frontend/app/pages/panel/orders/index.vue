@@ -11,8 +11,8 @@ const STATUSES = [
   { value: 'delivered', label: 'تحویل‌شده' }, { value: 'pending', label: 'پرداخت‌نشده' }, { value: 'cancelled', label: 'لغوشده' },
 ] as const
 const COLUMNS = [
-  { name: 'who', label: 'خریدار' }, { name: 'code', label: 'کد' }, { name: 'when', label: 'زمان' },
-  { name: 'city', label: 'شهر' }, { name: 'status', label: 'وضعیت' }, { name: 'total', label: 'مبلغ (تومان)', end: true },
+  { name: 'who', label: 'خریدار' }, { name: 'phone', label: 'موبایل' }, { name: 'city', label: 'شهر' }, { name: 'when', label: 'زمان' },
+  { name: 'status', label: 'وضعیت' }, { name: 'code', label: 'کد' }, { name: 'total', label: 'مبلغ (تومان)', figure: true },
 ]
 const status = computed({ get: () => query.value.status as OrderStatus | undefined, set: value => void change({ status: value }) })
 </script>
@@ -25,12 +25,13 @@ const status = computed({ get: () => query.value.status as OrderStatus | undefin
       <PanelSearch :value="query.search as string" label="نام، موبایل یا کد سفارش" @search="change({ search: $event })" />
     </div>
     <PanelTable :columns="COLUMNS" :row-key="row => row.code" caption="سفارش‌ها" :page="data" :is-busy="isBusy" :error="error" :to="row => `/panel/orders/${row.code}`" @turn="change({ page: $event })" @retry="refresh()">
-      <template #who="{ row }"><NuxtLink :to="`/panel/orders/${row.code}`" class="who"><b>{{ row.full_name }}</b><bdi>{{ formatDigits(row.phone) }}</bdi></NuxtLink></template>
-      <template #code="{ row }"><bdi class="code">{{ row.code }}</bdi></template>
+      <template #who="{ row }"><NuxtLink :to="`/panel/orders/${row.code}`" class="who">{{ row.full_name }}</NuxtLink></template>
+      <template #phone="{ row }"><bdi>{{ formatDigits(row.phone) }}</bdi></template>
+      <template #code="{ row }"><bdi>{{ row.code }}</bdi></template>
       <template #when="{ row }"><time :datetime="row.created_at">{{ formatMoment(row.created_at) }}</time></template>
       <template #city="{ row }">{{ row.city }}</template>
       <template #status="{ row }"><OrderStatusBadge :status="row.status" :label="row.status_label" /></template>
-      <template #total="{ row }"><b>{{ formatNumber(row.total) }}</b></template>
+      <template #total="{ row }">{{ formatNumber(row.total) }}</template>
       <template #empty>
         <UiNotice v-if="query.search || query.status" title="سفارشی با این مشخصات نیست"><UiButton to="/panel/orders">دیدن همهٔ سفارش‌ها</UiButton></UiNotice>
         <UiNotice v-else title="هنوز سفارشی ثبت نشده" text="اولین خرید که انجام شود، اینجا می‌آید." />
@@ -40,8 +41,8 @@ const status = computed({ get: () => query.value.status as OrderStatus | undefin
 </template>
 
 <style scoped>
-.filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-.who { display: grid; line-height: 1.6; }
-.who:hover b { color: var(--brand); }
-bdi { justify-self: start; font-size: 14px; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.who { font-weight: 600; }
+.who:hover { color: var(--brand); }
+bdi { color: var(--muted); }
 </style>

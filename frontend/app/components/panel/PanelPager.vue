@@ -12,7 +12,7 @@ defineEmits<{ turn: [page: number] }>()
 </template>
 
 <style scoped>
-nav { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 14px; font-size: 14px; }
-button { min-height: 44px; padding: 4px 20px; border-radius: 99px; background: var(--tint); font-weight: 600; }
-button:hover:enabled { background: var(--accent-tint); }
+nav { display: flex; align-items: center; gap: 18px; padding-block: 16px; color: var(--muted); }
+button { min-height: 44px; color: var(--brand); font-weight: 600; }
+button:hover:enabled { text-decoration: underline; }
 </style>

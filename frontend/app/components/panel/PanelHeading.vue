@@ -16,11 +16,11 @@ defineProps<{ title: string, text?: string, back?: { to: string, label: string }
 </template>
 
 <style scoped>
-header { margin-bottom: 24px; }
+header { margin-bottom: 20px; }
 .back { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; color: var(--muted); }
 .back:hover { color: var(--brand); }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
-h1 { font-size: clamp(23px, 2.4vw, 30px); }
+h1 { font-size: 24px; }
 p { color: var(--muted); }
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 </style>

@@ -31,6 +31,6 @@ dialog > div { padding: 28px; }
 h2 { font-size: 19px; }
 p { margin-top: 8px; color: var(--muted); }
 .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-button { min-height: 46px; padding: 6px 22px; border-radius: 99px; background: var(--surface); font-weight: 600; }
+button { min-height: var(--control); padding: 6px 22px; border-radius: var(--round-control); background: var(--surface); font-weight: 600; }
 .yes { background: var(--danger); color: #fff; }
 </style>

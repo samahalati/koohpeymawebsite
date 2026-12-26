@@ -23,7 +23,7 @@ const attributes = computed(() => (to ? { to } : href ? { href } : { type }))
 <style scoped>
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  min-height: 50px; padding: 6px 26px; border-radius: 99px;
+  min-height: var(--control, 50px); padding: 6px 26px; border-radius: var(--round-control);
   font-weight: 600; font-size: 15px; white-space: nowrap; transition: background 0.2s, color 0.2s;
 }
 .button svg { transition: transform 0.25s; }
