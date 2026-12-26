@@ -49,3 +49,14 @@ def test_phone_is_unique(api, user):
 def test_login_is_throttled(api):
     codes = {api.post("/api/auth/login", NEW).status_code for _ in range(25)}
     assert 429 in codes
+
+
+def test_the_limit_is_per_visitor_and_an_invented_address_does_not_lift_it(api):
+    def tries(count, forwarded):
+        return {
+            api.post("/api/auth/login", NEW, headers={"X-Forwarded-For": forwarded(n)}).status_code
+            for n in range(count)
+        }
+
+    assert 429 in tries(25, lambda n: f"10.0.0.{n}, 5.5.5.5")
+    assert 429 not in tries(5, lambda n: "6.6.6.6")

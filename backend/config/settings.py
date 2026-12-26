@@ -104,9 +104,18 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
     "DEFAULT_THROTTLE_RATES": {"auth": "20/min", "forms": "20/min"},
+    # The site's own server is one, and each writes the address it was called from at the end of X-Forwarded-For.
+    # Count too few and everyone shares one limit; too many and a visitor can make up an address.
+    "NUM_PROXIES": int(os.getenv("DJANGO_PROXIES", "1")),
     "EXCEPTION_HANDLER": "apps.common.errors.exception_handler",
 }
-SPECTACULAR_SETTINGS = {"TITLE": "Summit Trail API", "VERSION": "1.0.0", "SERVE_INCLUDE_SCHEMA": False}
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Summit Trail API",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    # the list of addresses is for developers and staff, not for visitors of the real shop
+    "SERVE_PERMISSIONS": [f"rest_framework.permissions.{'AllowAny' if DEBUG else 'IsAdminUser'}"],
+}
 
 # Checkout. Swap the gateway by pointing at another PaymentGateway subclass.
 PAYMENT_GATEWAY = os.getenv("PAYMENT_GATEWAY", "apps.orders.payments.sandbox.SandboxGateway")

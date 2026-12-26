@@ -1,3 +1,4 @@
+from django.db import transaction
 from django.db.models import Count, Max, OuterRef, Q, Subquery, Sum
 from django.db.models.functions import Coalesce
 from drf_spectacular.utils import extend_schema
@@ -9,7 +10,7 @@ from rest_framework.utils import json
 
 from apps.catalog.models import Category, Product, Review
 from apps.common.errors import DomainError
-from apps.common.text import normalize
+from apps.common.search import contains
 from apps.content.models import Article, ContactMessage
 from apps.orders import services
 from apps.orders.models import Order
@@ -87,6 +88,7 @@ class ProductViewSet(viewsets.ModelViewSet, PanelViewSet):
     def get_serializer_class(self):
         return panel.ProductRowSerializer if self.action == "list" else panel.ProductFormSerializer
 
+    @transaction.atomic
     def perform_destroy(self, product):
         if Order.objects.filter(items__product=product).exists():
             raise DomainError("این کالا در سفارش‌ها هست و پاک نمی‌شود. به‌جایش آن را از فروشگاه پنهان کن.")
@@ -128,6 +130,7 @@ class CategoryViewSet(viewsets.ModelViewSet, PanelViewSet):
     def perform_create(self, serializer):
         serializer.save(image=media.photo(self._cover()))
 
+    @transaction.atomic
     def perform_destroy(self, category):
         if category.products.exists():
             raise DomainError("این دسته کالا دارد. اول کالاهایش را به دستهٔ دیگری ببر.")
@@ -158,6 +161,7 @@ class ArticleViewSet(viewsets.ModelViewSet, PanelViewSet):
     def perform_create(self, serializer):
         serializer.save(cover=media.photo(needed_file(self.request, "عکس نوشته را انتخاب کن.")))
 
+    @transaction.atomic
     def perform_destroy(self, article):
         media.discard(article.cover)
         article.delete()
@@ -202,8 +206,8 @@ class CustomerViewSet(PanelViewSet):
             )
             .order_by("-spent", "phone")
         )
-        if text := normalize(request.query_params.get("search")):
-            people = people.filter(Q(full_name__icontains=text) | Q(phone__contains=text))
+        if text := request.query_params.get("search", "").strip():
+            people = people.filter(contains(text, "full_name", "phone"))
         page = self.paginate_queryset(people)
         return self.get_paginated_response(panel.CustomerSerializer(page, many=True).data)
 
@@ -214,6 +218,7 @@ def needed_file(request, refusal):
     return request.FILES["file"]
 
 
+@transaction.atomic
 def replace_picture(row, field, upload):
     media.discard(getattr(row, field))
     setattr(row, field, media.photo(upload))

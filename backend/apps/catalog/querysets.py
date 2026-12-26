@@ -15,7 +15,8 @@ from django.db.models import (
 )
 from django.utils import timezone
 
-from apps.common.text import normalize, to_persian
+from apps.common.search import contains
+from apps.common.text import normalize
 
 
 class CategoryQuerySet(QuerySet):
@@ -77,10 +78,5 @@ class ProductQuerySet(QuerySet):
     def search(self, text):
         query = Q()
         for word in normalize(text).split():
-            found = Q()
-            # stored text has Persian digits; what was written before that rule may not
-            for form in {word, to_persian(word)}:
-                for field in ("name", "kind", "description", "category__name"):
-                    found |= Q(**{f"{field}__icontains": form})
-            query &= found
+            query &= contains(word, "name", "kind", "description", "category__name")
         return self.filter(query)

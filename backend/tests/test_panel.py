@@ -157,6 +157,7 @@ def test_photos_are_stored_in_the_wanted_order(staff, make_product, tmp_path, dj
     assert len(list(tmp_path.glob("products/*.webp"))) == 2
     assert arrange([{"id": images[0]["id"]}]).status_code == 400
     assert arrange([{"file": 0}], SimpleUploadedFile("x.png", b"not a picture")).status_code == 400
+    assert arrange([{"file": 0}], picture("x.png", kind="TIFF")).status_code == 400
     assert arrange([{"file": 3}]).status_code == 400
     # a refused request leaves everything as it was
     assert len(staff.get(url.removesuffix("/images")).json()["images"]) == 2
@@ -218,6 +219,12 @@ def test_orders_and_customers_are_found_by_name_or_phone(staff):
     order(phone="09125556666")
     assert staff.get("/api/panel/orders?search=۳۳۳۴").json()["count"] == 2
     assert staff.get("/api/panel/orders?status=pending").json()["count"] == 1
+    Order.objects.filter(pk=order(phone="09127778888").pk).update(full_name="آرمان ۲")
+    for address in ("orders", "customers"):
+        assert [staff.get(f"/api/panel/{address}?search={two}").json()["count"] for two in ("آرمان 2", "آرمان ۲")] == [
+            1,
+            1,
+        ]
     found = staff.get("/api/panel/customers?search=3334").json()["results"]
     assert [(row["orders"], row["spent"]) for row in found] == [(1, 5)]
 
@@ -238,14 +245,19 @@ def test_category_with_products_stays(staff, make_product):
     assert staff.delete(f"/api/panel/categories/{Category.objects.get().pk}").status_code == 400
 
 
-def test_article_and_message(staff, api):
+def test_article_and_message(staff, api, django_capture_on_commit_callbacks):
     text = {"title": "چادر خیس", "slug": "wet-tent", "excerpt": "-", "body": "متن"}
     made = staff.post("/api/panel/articles", {**text, "file": picture()})
     assert made.status_code == 201, made.json()
     assert api.get("/api/articles/wet-tent").status_code == 200
     old = Article.objects.get().cover.name
     staff.put(f"/api/panel/articles/{made.json()['id']}/image", {"file": picture()})
-    assert Article.objects.get().cover.name != old
+    kept = Article.objects.get().cover
+    assert kept.name != old
+    broken = SimpleUploadedFile("photo.png", b"not a picture")
+    with django_capture_on_commit_callbacks(execute=True):
+        assert staff.put(f"/api/panel/articles/{made.json()['id']}/image", {"file": broken}).status_code == 400
+    assert Article.objects.get().cover.name == kept.name and kept.storage.exists(kept.name)
 
     message = ContactMessage.objects.create(name="آزمون", phone="09120000001", message="سلام")
     done = staff.patch(f"/api/panel/messages/{message.pk}", {"is_answered": True, "message": "دستکاری"})

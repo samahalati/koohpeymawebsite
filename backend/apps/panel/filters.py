@@ -1,8 +1,7 @@
 import django_filters as filters
-from django.db.models import Q
 
 from apps.catalog.models import Product
-from apps.common.text import normalize
+from apps.common.search import contains
 from apps.content.models import ContactMessage
 from apps.orders.models import Order
 
@@ -18,8 +17,7 @@ class OrderFilter(filters.FilterSet):
         fields = []
 
     def by_search(self, queryset, name, value):
-        text = normalize(value)
-        return queryset.filter(Q(code__icontains=text) | Q(full_name__icontains=text) | Q(phone__contains=text))
+        return queryset.filter(contains(value, "code", "full_name", "phone"))
 
 
 class ProductFilter(filters.FilterSet):

@@ -12,6 +12,8 @@ from apps.common.errors import DomainError
 MEGABYTE = 1024 * 1024
 PHOTO_LIMIT, MODEL_LIMIT = 15 * MEGABYTE, 40 * MEGABYTE
 LONGEST_SIDE = 1600
+# what cameras and the panel send; the readers of rarer kinds stay out of a stranger's reach
+FORMATS = ("WEBP", "JPEG", "PNG")
 SPIN_FRAMES = range(12, 73)
 
 
@@ -20,7 +22,7 @@ def photo(upload):
     if upload.size > PHOTO_LIMIT:
         raise DomainError("حجم هر عکس حداکثر ۱۵ مگابایت است.")
     try:
-        with Image.open(upload) as opened:
+        with Image.open(upload, formats=FORMATS) as opened:
             is_ready = opened.format == "WEBP" and max(opened.size) <= LONGEST_SIDE and not opened.getexif()
             picture = ImageOps.exif_transpose(opened)
             picture = picture.convert("RGBA" if picture.has_transparency_data else "RGB")
@@ -47,7 +49,7 @@ def model(upload):
 
 
 def discard(*files):
-    """Delete files once the rows that used them are really gone."""
+    """Delete files once the rows that used them are really gone. Call it inside a transaction, or it cannot wait."""
     for file in files:
         if file:
             transaction.on_commit(lambda name=file.name, storage=file.storage: storage.delete(name))

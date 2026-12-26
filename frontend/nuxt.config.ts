@@ -42,7 +42,11 @@ export default defineNuxtConfig({
     },
   },
   // the panel is for signed-in staff only, so rendering it on the server gains nothing
-  routeRules: { '/panel/**': { ssr: false } },
+  routeRules: {
+    '/panel/**': { ssr: false },
+    // no other site may show the shop in a frame, and a browser may not guess the type of a file
+    ...(demo ? {} : { '/**': { headers: { 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff' } } }),
+  },
   experimental: { appManifest: !demo },
   compatibilityDate: '2026-12-01',
   // plain file names, because some static hosts refuse the dots in a catch-all page's name

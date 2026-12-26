@@ -4,5 +4,10 @@
  */
 export const toDjango = defineEventHandler((event) => {
   const { apiOrigin } = useRuntimeConfig(event)
-  return proxyRequest(event, new URL(event.path, apiOrigin).toString(), { fetchOptions: { redirect: 'manual' } })
+  // Django limits sign-in attempts by address. The caller's own is added last, where they cannot make one up
+  const callers = [getRequestHeader(event, 'x-forwarded-for'), getRequestIP(event)].filter(Boolean).join(', ')
+  return proxyRequest(event, new URL(event.path, apiOrigin).toString(), {
+    headers: { 'x-forwarded-for': callers },
+    fetchOptions: { redirect: 'manual' },
+  })
 })
