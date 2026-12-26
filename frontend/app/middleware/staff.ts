@@ -4,5 +4,6 @@ export default defineNuxtRouteMiddleware(async (to) => {
   const session = useSessionStore()
   if (!session.isKnown) await session.refresh()
   if (!session.user) return navigateTo({ path: '/login', query: { next: to.fullPath } })
-  if (!session.user.is_staff) return abortNavigation(createError({ status: 403, fatal: true }))
+  // a customer is not told that there is a panel here
+  if (!session.user.is_staff) return abortNavigation(createError({ status: 404, fatal: true }))
 })

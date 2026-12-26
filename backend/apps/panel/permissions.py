@@ -12,7 +12,7 @@ class PanelPermission(DjangoModelPermissions):
     }
 
     def has_permission(self, request, view):
-        if not (request.user.is_authenticated and request.user.is_staff):
+        if not (request.user.is_authenticated and request.user.runs_shop):
             return False
         is_action = request.method not in ("GET", "HEAD", "OPTIONS") and getattr(view, "detail", False)
         if is_action and view.action not in ("update", "partial_update", "destroy"):

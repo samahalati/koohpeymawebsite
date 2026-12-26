@@ -35,3 +35,8 @@ class User(AbstractBaseUser, PermissionsMixin, TimeStamped):
 
     def __str__(self):
         return self.full_name or self.phone
+
+    @property
+    def runs_shop(self):
+        """The one rule for who gets the panel: staff and superusers. Nobody chooses it when signing in."""
+        return self.is_active and (self.is_staff or self.is_superuser)

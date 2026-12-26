@@ -4,21 +4,21 @@ const PAGES = [
 ]
 const cart = useCartStore(), session = useSessionStore()
 const { data: categories } = useCategories()
-const host = useTemplateRef<HTMLElement>('host'), menuHost = useTemplateRef<HTMLElement>('menuHost')
+const host = useTemplateRef<HTMLElement>('host')
 const isListOpen = ref(false), isMenuOpen = ref(false)
 useDismiss(isListOpen, host)
-useDismiss(isMenuOpen, menuHost)
 const account = computed(() => (!session.user ? 'ورود' : session.user.is_staff ? 'پنل مدیریت' : 'حساب من'))
 </script>
 
 <template>
-  <header ref="menuHost" class="bar">
+  <header class="bar">
     <!-- the first in the row stands on the right: what the visitor does, then where they can go, and the name of the shop on the left -->
     <div class="page row">
+      <button type="button" class="tool burger" :aria-expanded="isMenuOpen" aria-label="منو" @click="isMenuOpen = true"><UiIcon name="menu" :size="25" /></button>
       <NuxtLink :to="session.home" class="tool account" :aria-label="account"><UiIcon name="user" :size="25" /><span>{{ account }}</span></NuxtLink>
       <button type="button" class="tool" :aria-label="`سبد خرید، ${formatNumber(cart.count)} کالا`" @click="cart.isOpen = true"><UiIcon name="cart" :size="25" /><b v-if="cart.count">{{ formatNumber(cart.count) }}</b></button>
       <SearchBox class="find" />
-      <div class="menu" :class="{ open: isMenuOpen }">
+      <div class="menu">
         <div ref="host" class="categories">
           <button type="button" class="opener" :aria-expanded="isListOpen" @click="isListOpen = !isListOpen">دسته‌ها<UiIcon name="down" :size="15" /></button>
           <ul v-show="isListOpen" class="list">
@@ -31,9 +31,20 @@ const account = computed(() => (!session.user ? 'ورود' : session.user.is_sta
           <NuxtLink v-for="page in PAGES" :key="page.to" :to="page.to">{{ page.label }}</NuxtLink>
         </nav>
       </div>
-      <button type="button" class="tool burger" :aria-expanded="isMenuOpen" aria-label="فهرست" @click="isMenuOpen = !isMenuOpen"><UiIcon :name="isMenuOpen ? 'close' : 'menu'" :size="25" /></button>
-      <BrandLogo />
+      <BrandLogo class="logo" />
     </div>
+    <UiDrawer v-slot="{ close }" v-model:open="isMenuOpen" side="right" label="منو">
+      <div class="top"><button type="button" class="tool" aria-label="بستن منو" @click="close"><UiIcon name="close" :size="25" /></button></div>
+      <nav class="tall" aria-label="منو">
+        <NuxtLink v-for="page in PAGES" :key="page.to" :to="page.to">{{ page.label }}</NuxtLink>
+        <h2>دسته‌ها</h2>
+        <ul>
+          <li v-for="category in categories" :key="category.slug">
+            <NuxtLink :to="{ path: '/shop', query: { category: category.slug } }"><UiIcon :name="gearIcon(category.slug)" :size="28" />{{ category.name }}</NuxtLink>
+          </li>
+        </ul>
+      </nav>
+    </UiDrawer>
   </header>
 </template>
 
@@ -49,7 +60,7 @@ const account = computed(() => (!session.user ? 'ورود' : session.user.is_sta
 .menu { margin-inline: auto 14px; }
 nav a, .opener { display: inline-flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 clamp(8px, 0.9vw, 14px); font-size: 15px; white-space: nowrap; }
 nav a:hover, .opener:hover { color: var(--brand); }
-nav .router-link-exact-active { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 9px; }
+nav > .router-link-exact-active { font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 9px; }
 .opener { font-weight: 700; }
 .categories { position: relative; }
 .list { position: absolute; top: calc(100% + 14px); left: -120px; width: 520px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: var(--round-m); box-shadow: var(--lift); }
@@ -57,14 +68,16 @@ nav .router-link-exact-active { font-weight: 700; text-decoration: underline; te
 .list a:hover { background: var(--surface); }
 small { margin-inline-start: auto; font-size: 14px; font-weight: 400; color: var(--muted); }
 .burger { display: none; }
+/* the cross lies where the button was, so one spot opens and closes the menu */
+.top { padding: 14px clamp(16px, 4vw, 56px) 6px; }
+.tall { display: grid; align-content: start; overflow-y: auto; padding: 0 clamp(16px, 4vw, 56px) 28px; }
+.tall a { gap: 14px; min-height: 50px; padding: 0; font-size: 17px; }
+.tall h2 { margin-block: 14px 4px; padding-top: 18px; border-top: 1px solid var(--line); font: 400 14px/1.6 var(--text); color: var(--muted); }
 
 @media (max-width: 1160px) {
-  .burger { display: flex; margin-inline-start: auto; }
-  .menu { display: none; position: absolute; inset: 100% 0 auto; margin: 0; padding: 12px clamp(16px, 4vw, 56px) 24px; background: #fff; border-bottom: 1px solid var(--line); max-height: calc(100dvh - 76px); overflow-y: auto; }
-  .menu.open { display: grid; }
-  nav { display: grid; }
-  nav a, .opener { min-height: 50px; padding: 0; font-size: 17px; }
-  .list { position: static; width: auto; box-shadow: none; border: 0; padding: 0 0 12px; }
+  .burger { display: flex; }
+  .menu { display: none; }
+  .logo { margin-inline-start: auto; }
 }
 @media (max-width: 720px) {
   .row { flex-wrap: wrap; padding-block: 10px; }
@@ -72,5 +85,4 @@ small { margin-inline-start: auto; font-size: 14px; font-weight: 400; color: var
   .account { padding: 0; }
   .account span { display: none; }
 }
-@media (max-width: 480px) { .list { grid-template-columns: 1fr; } }
 </style>

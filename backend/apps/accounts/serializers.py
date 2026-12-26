@@ -7,10 +7,12 @@ from .models import User
 
 
 class UserSerializer(serializers.ModelSerializer):
+    is_staff = serializers.BooleanField(source="runs_shop", read_only=True)
+
     class Meta:
         model = User
         fields = ["phone", "full_name", "is_staff"]
-        read_only_fields = ["phone", "is_staff"]
+        read_only_fields = ["phone"]
 
 
 class SessionSerializer(serializers.Serializer):

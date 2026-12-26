@@ -1,17 +1,13 @@
 <script setup lang="ts">
 const cart = useCartStore()
-const dialog = useTemplateRef<HTMLDialogElement>('dialog')
 const lines = computed(() => cart.quote?.lines ?? [])
-
-watch(() => cart.isOpen, open => (open ? dialog.value?.showModal() : dialog.value?.close()))
-watch(useRoute(), () => { cart.isOpen = false })
 </script>
 
 <template>
-  <dialog ref="dialog" class="drawer" aria-labelledby="cart-title" @close="cart.isOpen = false" @click.self="cart.isOpen = false">
+  <UiDrawer v-model:open="cart.isOpen" side="left" label="سبد خرید">
     <div class="sheet">
       <header>
-        <h2 id="cart-title">سبد خرید</h2>
+        <h2>سبد خرید</h2>
         <button type="button" class="icon" aria-label="بستن سبد" @click="cart.isOpen = false"><UiIcon name="close" :size="22" /></button>
       </header>
       <p v-if="cart.failed" class="note" role="alert">قیمت‌ها به‌روز نشد. <button type="button" @click="cart.reprice()">دوباره</button></p>
@@ -39,14 +35,10 @@ watch(useRoute(), () => { cart.isOpen = false })
         <UiButton to="/checkout" tone="brand">ثبت سفارش</UiButton>
       </footer>
     </div>
-  </dialog>
+  </UiDrawer>
 </template>
 
 <style scoped>
-.drawer { width: min(430px, 100%); height: 100dvh; max-height: none; max-width: none; margin: 0 auto 0 0; padding: 0; border: 0; background: #fff; color: inherit; border-radius: 0 var(--round-l) var(--round-l) 0; }
-.drawer[open] { animation: arrive 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.drawer::backdrop { background: rgb(from var(--ink) r g b / 0.5); }
-@keyframes arrive { from { transform: translateX(-100%); } }
 .sheet { height: 100%; display: flex; flex-direction: column; padding: 22px clamp(18px, 5vw, 28px); }
 header { display: flex; justify-content: space-between; align-items: center; }
 h2 { font-size: 21px; }

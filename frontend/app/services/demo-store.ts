@@ -12,7 +12,7 @@ export interface DemoData {
 }
 export interface DemoSamples { orders: Panel.OrderDetail[], messages: Panel.Message[] }
 
-/** The preview can be entered as either. The customer is the one with the most sample orders. */
+/** Two people the preview knows by phone, as a server would. The customer is the one with the most sample orders. */
 export const DEMO_ACCOUNTS = {
   customer: { phone: '09000000075', full_name: 'مشتری نمونه ۷۵', is_staff: false },
   staff: { phone: '09000000001', full_name: 'مدیر نمونه', is_staff: true },

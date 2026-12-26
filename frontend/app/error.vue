@@ -4,7 +4,6 @@ import type { NuxtError } from '#app'
 const { error } = defineProps<{ error: NuxtError }>()
 type Says = [title: string, text: string]
 const TEXTS: Record<number, Says> = {
-  403: ['این بخش برای مدیر فروشگاه است', 'اگر مدیری، با شمارهٔ مدیر وارد شو.'],
   404: ['این صفحه پیدا نشد', 'شاید نشانی عوض شده یا کالا دیگر فروخته نمی‌شود.'],
 }
 const says = computed<Says>(() => TEXTS[error.statusCode ?? 500] ?? ['صفحه باز نشد', 'کمی بعد دوباره امتحان کن.'])
