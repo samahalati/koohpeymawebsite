@@ -10,6 +10,10 @@ const isOpening = computed(() => progress.value < 0.05)
 /** The view opens out of a rounded card and closes back into one. */
 const opening = computed(() => Math.min(1, progress.value / 0.04, (1 - progress.value) / 0.03))
 
+/** Photos shown while the 3D view is on its way. Each is fetched when its turn comes. */
+const photos = ref([active.value])
+watch(active, (index) => { if (!photos.value.includes(index)) photos.value.push(index) })
+
 const { status, stage, key } = useStage(canvas, async (element) => {
   const { JourneyScene } = await import('~/three/JourneyScene')
   const scene = new JourneyScene(element, innerWidth < 900)
@@ -37,7 +41,7 @@ function skip() {
     <div ref="view" class="view on-dark" :style="{ '--open': opening }">
       <div class="window">
         <template v-if="status !== 'ready'">
-          <img v-for="({ id }, i) in STOPS" :key="id" class="still" :class="{ shown: i === active }" :src="assetUrl(`/journey/${id}/still.webp`)" alt="" loading="lazy">
+          <img v-for="index in photos" :key="index" class="still" :class="{ shown: index === active }" :src="assetUrl(`/journey/${STOPS[index]!.id}/still.webp`)" alt="" loading="lazy">
         </template>
         <canvas :key="key" ref="canvas" :class="status" role="img" :aria-label="`${stop.place}: ${stop.title}`" />
         <div class="shade" />
@@ -75,31 +79,26 @@ canvas:active { cursor: grabbing; }
 canvas.ready { opacity: 1; }
 .still { opacity: 0; transition: opacity 0.7s; }
 .still.shown { opacity: 1; }
+/* the words move with the edge by `translate`, which does not lay the page out again */
 /* an even veil, the same all over: the words get their ground from the shadow around the letters */
 .shade { position: absolute; inset: 0; pointer-events: none; background: rgb(from var(--ink) r g b / 0.4); }
 .opening, .story, .clock, .stops { text-shadow: 0 0 2px rgb(from var(--ink) r g b / 0.8), 0 0 8px rgb(from var(--ink) r g b / 0.8), 0 0 16px rgb(from var(--ink) r g b / 0.8), 0 0 32px rgb(from var(--ink) r g b / 0.7); }
-.opening, .story { position: absolute; right: clamp(20px, 7vw, 110px); top: 46%; translate: 0 -50%; pointer-events: none; }
-h2 { font-size: clamp(38px, 5.4vw, 82px); font-weight: 700; line-height: 1.4; }
+.opening, .story { position: absolute; right: clamp(20px, 7vw, 110px); top: 46%; translate: calc(-1 * var(--side)) -50%; pointer-events: none; }
+h2 { font-size: clamp(30px, 5.4vw + 9px, 82px); font-weight: 700; line-height: 1.4; }
 .opening p { margin-top: 14px; font-size: var(--size-l); }
-.story { width: min(400px, 78vw); }
-h3 { font-size: clamp(27px, 3vw, 44px); font-weight: 700; }
+.story { width: min(400px, 62vw); }
+h3 { font-size: clamp(22px, 13.2px + 2.25vw, 44px); font-weight: 700; }
 .story p { margin-top: 10px; font-size: var(--size-l); }
-.clock { position: absolute; left: calc(clamp(20px, 5vw, 76px) + var(--side)); bottom: calc(clamp(24px, 5vh, 52px) + var(--edge) + var(--under)); line-height: 1; }
-.clock b { display: block; font: 300 clamp(50px, 7vw, 104px)/1 var(--display); }
-.clock span { display: block; margin-top: 12px; font-size: var(--size-m); }
-.stops { position: absolute; right: clamp(20px, 7vw, 110px); bottom: calc(clamp(24px, 5vh, 52px) + var(--edge) + var(--under)); display: flex; }
-.stops button { min-height: 44px; padding: 0 16px; border-top: 2px solid rgb(255 255 255 / 0.4); font-size: var(--size-m); font-weight: 500; text-shadow: inherit; transition: border-color 0.3s; }
+.clock { position: absolute; left: clamp(12px, 5vw, 76px); bottom: calc(clamp(24px, 5vh, 52px) + var(--under)); translate: var(--side) calc(-1 * var(--edge)); line-height: 1; }
+.clock b { display: block; font: 300 clamp(30px, 7vw + 4px, 104px)/1 var(--display); }
+.clock span { display: block; margin-top: calc(12 * var(--u)); font-size: var(--size-m); }
+.stops { position: absolute; right: clamp(8px, 9.5vw - 29px, 110px); bottom: calc(clamp(24px, 5vh, 52px) + var(--under)); translate: calc(-0.4 * var(--side)) calc(-1 * var(--edge)); display: flex; }
+.stops button { min-height: 44px; padding: 0 clamp(4px, 1.24vw, 16px); border-top: 2px solid rgb(255 255 255 / 0.4); font-size: clamp(12px, 10.4px + 0.41vw, 16px); font-weight: 500; white-space: nowrap; text-shadow: inherit; transition: border-color 0.3s; }
 @media (hover: hover) { .stops button:hover { border-color: #fff; } }
 .stops [aria-current] { border-color: var(--accent); color: #fff; font-weight: 700; }
-.skip { position: absolute; top: calc(18px + var(--edge)); left: calc(clamp(20px, 5vw, 76px) + var(--side)); min-height: 44px; padding: 0 20px; border-radius: var(--round-control); background: rgb(from var(--ink) r g b / 0.6); font-size: var(--size-m); }
+.skip { position: absolute; top: 18px; left: clamp(12px, 5vw, 76px); translate: var(--side) var(--edge); min-height: 44px; padding: 0 20px; border-radius: var(--round-control); background: rgb(from var(--ink) r g b / 0.6); font-size: var(--size-m); }
 @media (hover: hover) { .skip:hover { background: var(--ink); } }
 .rise-enter-active, .rise-leave-active { transition: opacity 0.3s, transform 0.3s; }
 .rise-enter-from { opacity: 0; transform: translateY(26px); }
 .rise-leave-to { opacity: 0; transform: translateY(-18px); }
-@media (max-width: 820px) {
-  .opening, .story { right: calc(20px + var(--side)); top: calc(88px + var(--edge)); translate: none; }
-  .stops { right: calc(8px + var(--side)); left: calc(8px + var(--side)); bottom: calc(16px + var(--edge) + var(--under)); justify-content: space-between; }
-  .stops button { padding: 0 3px; font-size: var(--size-s); }
-  .clock { left: auto; right: calc(20px + var(--side)); bottom: calc(82px + var(--edge) + var(--under)); }
-}
 </style>

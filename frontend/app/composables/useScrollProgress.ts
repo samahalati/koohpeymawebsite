@@ -19,7 +19,8 @@ export function useScrollProgress(target: Target, view: Target) {
     size = now
     if (isResized && progress.value > 0 && progress.value < 1)
       return scrollTo({ top: scrollY + top + way * progress.value, behavior: 'instant' })
-    progress.value = Math.min(1, Math.max(0, -top / way))
+    // a section no taller than its view has no way to go
+    progress.value = way > 0 ? Math.min(1, Math.max(0, -top / way)) : 0
   }
   const schedule = () => { frame ||= requestAnimationFrame(measure) }
 

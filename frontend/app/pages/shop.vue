@@ -10,7 +10,6 @@ const { data: categories } = useCategories()
 const { query, change } = useShopQuery()
 const { data, error, status, refresh } = await useAsyncData('shop', () => $shop.products(query.value), { watch: [query] })
 
-const isOpen = ref(false)
 const category = computed(() => categories.value.find(each => each.slug === query.value.category))
 const title = computed(() => (query.value.search ? `جستجوی «${query.value.search}»` : category.value?.name ?? 'فروشگاه'))
 const applied = computed(() => {
@@ -32,7 +31,7 @@ async function goTo(page: number) {
   <div class="page">
     <PageTitle :title="title" />
     <div class="layout">
-      <aside :class="{ open: isOpen }" aria-label="فیلترها">
+      <aside aria-label="فیلترها">
         <section>
           <h2>دسته</h2>
           <button type="button" class="nav-link" :aria-pressed="!query.category" @click="change({ category: undefined })">همه</button>
@@ -52,7 +51,6 @@ async function goTo(page: number) {
 
       <div class="results">
         <div class="bar">
-          <button type="button" class="toggle" :aria-expanded="isOpen" @click="isOpen = !isOpen"><UiIcon name="filter" :size="18" />فیلترها</button>
           <p role="status">{{ data ? `${formatNumber(data.count)} کالا` : '' }}</p>
           <label>مرتب‌سازی
             <select :value="query.ordering" @change="change({ ordering: ($event.target as HTMLSelectElement).value as ProductQuery['ordering'] })">
@@ -78,19 +76,19 @@ async function goTo(page: number) {
 </template>
 
 <style scoped>
-.layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 44px; align-items: start; }
-aside { display: grid; gap: 26px; }
+.layout { display: grid; grid-template-columns: clamp(106px, 60px + 11.7vw, 220px) minmax(0, 1fr); gap: max(12px, 44 * var(--u)); align-items: start; }
+aside { display: grid; gap: calc(26 * var(--f)); }
 aside section { display: grid; gap: 2px; }
 h2 { margin-bottom: 4px; font: 700 var(--size-m)/1.6 var(--text); }
-aside h2 { padding-inline: 14px; }
-aside button { width: 100%; justify-content: space-between; }
-aside button span { display: inline-flex; align-items: center; gap: 10px; }
+aside h2 { padding-inline: max(6px, 14 * var(--u)); }
+aside button { width: 100%; justify-content: space-between; gap: 4px; padding-inline: max(6px, 14 * var(--u)); line-height: 1.5; white-space: normal; }
+aside button span { display: inline-flex; align-items: center; gap: max(5px, 10 * var(--u)); }
 small { font-size: var(--size-s); opacity: 0.8; }
-.bar { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.results { --most: 4; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 18px; }
 .bar p { color: var(--muted); }
-.bar label { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; font-size: var(--size-m); }
+.bar label { margin-inline-start: auto; display: flex; align-items: center; gap: calc(10 * var(--f)); font-size: var(--size-m); }
 select { min-height: var(--control); border: 1px solid var(--edge-field); border-radius: var(--round-control); font-size: var(--size-m); }
-.toggle { display: none; align-items: center; gap: 8px; min-height: var(--control); padding-inline: 18px; border-radius: var(--round-control); background: var(--tint); font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 16px 12px; border-radius: var(--round-control); background: var(--tint); font-size: var(--size-s); }
 @media (hover: hover) { .chips button:hover { background: var(--tint-deep); } }
@@ -100,11 +98,4 @@ select { min-height: var(--control); border: 1px solid var(--edge-field); border
 .pages button { width: var(--control); height: var(--control); border-radius: var(--round-control); background: var(--surface); }
 @media (hover: hover) { .pages button:hover { background: var(--tint); } }
 .pages [aria-current], .pages [aria-current]:hover { background: var(--brand); color: #fff; }
-@media (max-width: 900px) {
-  .layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  aside { display: none; }
-  aside.open { display: grid; }
-  .toggle { display: inline-flex; }
-}
-@media (max-width: 480px) { .bar p { display: none; } .bar { flex-wrap: wrap; gap: 10px; } }
 </style>

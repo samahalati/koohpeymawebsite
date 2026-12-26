@@ -19,7 +19,7 @@ const blocks = computed(() => article.value.body.split(/\n\s*\n/).map(text => (t
 <style scoped>
 article { max-width: 860px; }
 time { display: block; margin-top: 10px; font-size: var(--size-s); color: var(--muted); }
-img { width: 100%; height: clamp(230px, 44vw, 440px); object-fit: cover; border-radius: var(--round-l); }
+img { width: 100%; height: min(33vw, 440px); object-fit: cover; border-radius: var(--round-l); }
 .body { max-width: 66ch; margin-block: 34px; font-size: var(--size-l); line-height: 2.05; }
 .body h2 { margin: 34px 0 8px; font-size: var(--size-xl); }
 .body p + p { margin-top: 16px; }

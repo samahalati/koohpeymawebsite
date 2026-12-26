@@ -13,11 +13,10 @@
 </template>
 
 <style scoped>
-.body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
-img { width: 100%; height: clamp(260px, 40vw, 520px); object-fit: cover; border-radius: var(--round-l); }
+.body { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(14px, 4vw, 64px); align-items: center; }
+img { width: 100%; height: min(38vw, 520px); object-fit: cover; border-radius: var(--round-l); }
 p { font-size: var(--size-l); line-height: 2.1; }
 p + p { margin-top: 14px; }
 a { color: var(--brand); font-weight: 700; }
 @media (hover: hover) { a:hover { color: var(--accent-ink); } }
-@media (max-width: 860px) { .body { grid-template-columns: minmax(0, 1fr); } }
 </style>

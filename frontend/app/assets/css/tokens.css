@@ -24,19 +24,24 @@
   --display: 'Persian digits', Alexandria, 'Vazirmatn Variable', sans-serif;
   --text: 'Vazirmatn Variable', sans-serif;
 
-  --page: min(1300px, 100% - 2 * clamp(16px, 4vw, 56px));
+  /* One arrangement at every width: a smaller window makes everything smaller, it never moves a block. The two units of that are
+     --u for pictures and distances, which shrink in step with the window, and --f for type and what can be pressed, which stop where a phone can still read and hit them.
+     Both are one pixel on a window of 1366 and more */
+  --u: min(1px, 100vw / 1366);
+  --f: clamp(0.8px, 0.72px + 0.0205vw, 1px);
+  --page: min(1300px, 100% - 2 * clamp(14px, 4vw, 56px));
   /* six sizes of type, one height for what can be pressed, three corners: nothing in between */
-  --size-s: 14px;         /* labels and side notes; nothing is smaller */
-  --size-m: 16px;         /* text, fields, buttons, menus */
-  --size-l: 18px;         /* names of cards, first lines */
-  --size-xl: 22px;        /* headings of blocks */
-  --size-title: clamp(26px, 2.6vw, 34px); /* pages and sections */
-  --size-hero: clamp(32px, 3.6vw, 50px);  /* once on a screen */
-  --control: 48px;        /* the panel is denser: 44px and 15px text, set in layouts/panel.vue */
+  --size-s: max(12px, 14 * var(--f)); /* labels and side notes; nothing is smaller */
+  --size-m: max(13px, 16 * var(--f)); /* text, fields, buttons, menus */
+  --size-l: calc(18 * var(--f));      /* names of cards, first lines */
+  --size-xl: calc(22 * var(--f));     /* headings of blocks */
+  --size-title: clamp(20px, 14.4px + 1.435vw, 34px); /* pages and sections */
+  --size-hero: clamp(18px, min(5.9vw, 12.2px + 2.766vw), 50px); /* once on a screen */
+  --control: max(40px, 48 * var(--f)); /* the panel is denser: 44 and 15, set in layouts/panel.vue */
   --round-l: 12px;        /* pictures, cards and blocks */
   --round-control: 999px; /* what can be pressed, and search */
   --round-s: 6px;         /* badges, small photos */
-  --gap-section: clamp(64px, 8vw, 112px);
+  --gap-section: clamp(40px, 8.2vw, 112px);
   --lift: 0 18px 40px -22px rgb(from var(--ink) r g b / 0.28); /* only for what floats over the page */
 }
 

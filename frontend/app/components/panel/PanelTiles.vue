@@ -1,12 +1,13 @@
 <script setup lang="ts" generic="Row extends object">
 import type { Page } from '~/types/shop'
 
-/** A list of the panel as tiles, page by page, with its waiting and failed states. An empty page shows nothing: the list says why itself. `size` is the narrowest a tile gets. */
-const { size = 280 } = defineProps<{
+/** A list of the panel as tiles, page by page, with its waiting and failed states. An empty page shows nothing: the list says why itself. `most` tiles stand in a row, fewer where one would be narrower than `least` pixels. */
+const { most = 4, least = 150 } = defineProps<{
   page?: Page<Row>
   rowKey: (row: Row) => string | number
   label: string
-  size?: number
+  most?: number
+  least?: number
   isBusy?: boolean
   error?: unknown
 }>()
@@ -19,13 +20,12 @@ defineSlots<{ default(props: { row: Row }): unknown }>()
   <p v-else-if="!page" class="wait" role="status">در حال آوردن…</p>
   <div v-else-if="page.count" :class="{ busy: isBusy }">
     <h2 class="visually-hidden">{{ label }}</h2>
-    <ul :style="{ '--tile': `${size}px` }"><li v-for="row in page.results" :key="rowKey(row)"><slot :row="row" /></li></ul>
+    <ul class="tiles" :style="{ '--most': most, '--least': `${least}px` }"><li v-for="row in page.results" :key="rowKey(row)"><slot :row="row" /></li></ul>
     <PanelPager :page="page.page" :pages="page.pages" @turn="$emit('turn', $event)" />
   </div>
 </template>
 
 <style scoped>
-ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--tile), 100%), 1fr)); gap: 14px; }
 li { display: grid; min-width: 0; }
 .busy { opacity: 0.55; }
 .wait { padding: 60px 20px; text-align: center; color: var(--muted); }

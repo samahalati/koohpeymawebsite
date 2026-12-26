@@ -17,7 +17,7 @@ const status = computed({ get: () => query.value.status as OrderStatus | undefin
   <div>
     <PanelHeading title="سفارش‌ها"><PanelSearch :value="query.search as string" label="نام، موبایل یا کد سفارش" @search="change({ search: $event })" /></PanelHeading>
     <PanelSegments v-model="status" class="states" :options="STATUSES" label="وضعیت سفارش" />
-    <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.code" label="سفارش‌ها" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
+    <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.code" label="سفارش‌ها" :least="230" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
       <ParcelTile :order="row" :when="formatMoment(row.created_at)" />
     </PanelTiles>
     <template v-if="data && !data.count">

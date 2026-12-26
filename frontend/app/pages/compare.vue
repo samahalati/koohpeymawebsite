@@ -50,12 +50,12 @@ async function buy(product: Product) {
 <style scoped>
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: var(--size-m); }
-th, td { padding: 14px 18px; text-align: start; vertical-align: top; min-width: 190px; }
+th, td { padding: calc(14 * var(--f)) max(7px, 18 * var(--u)); text-align: start; vertical-align: top; min-width: clamp(92px, 53px + 10vw, 190px); }
 tbody tr { border-top: 1px solid var(--line); }
-tbody th, thead td { position: sticky; right: 0; min-width: 104px; width: 130px; background: var(--paper); font-weight: 600; }
+tbody th, thead td { position: sticky; right: 0; min-width: clamp(62px, 35px + 6.95vw, 130px); width: clamp(62px, 35px + 6.95vw, 130px); background: var(--paper); font-weight: 600; }
 thead th { position: relative; font-weight: 700; }
-.picture { display: block; height: 130px; margin-bottom: 10px; }
+.picture { display: block; height: max(84px, 130 * var(--u)); margin-bottom: 10px; }
 .picture :deep(img) { object-position: 100% 100%; }
-.drop { position: absolute; top: 8px; left: 8px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface); }
+.drop { position: absolute; top: calc(8 * var(--u)); left: calc(8 * var(--u)); width: max(34px, 44 * var(--u)); height: max(34px, 44 * var(--u)); display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface); }
 @media (hover: hover) { .drop:hover { background: var(--accent); } }
 </style>

@@ -40,7 +40,7 @@ const typed = (event: Event) => (event.target as HTMLInputElement).value
 </template>
 
 <style scoped>
-.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 26px; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(18 * var(--f)) max(12px, 26 * var(--u)); }
 h3 { margin-bottom: 8px; font: 600 var(--size-m)/1.6 var(--text); }
 ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 li { display: flex; gap: 6px; }
@@ -54,5 +54,4 @@ li .gone { display: grid; place-items: center; padding: 0; background: none; col
 .add { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; font-weight: 600; font-size: var(--size-m); color: var(--brand); }
 .note, .error { grid-column: 1 / -1; font-size: var(--size-s); color: var(--muted); }
 .error { color: var(--danger); }
-@media (max-width: 760px) { .options { grid-template-columns: minmax(0, 1fr); } }
 </style>

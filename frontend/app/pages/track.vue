@@ -24,9 +24,8 @@ const { isBusy, refusal, fields, submit } = useSubmit(async () => {
 
 <style scoped>
 .narrow { max-width: 760px; }
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 28px; }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(18 * var(--f)); margin-bottom: 28px; }
 form p, form button { grid-column: 1 / -1; }
 form p { color: var(--danger); }
 form button { justify-self: start; }
-@media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } }
 </style>

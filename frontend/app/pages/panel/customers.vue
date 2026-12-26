@@ -10,7 +10,7 @@ const { query, data, isBusy, error, refresh, change } = usePanelList<Customer>('
 <template>
   <div>
     <PanelHeading title="مشتری‌ها" text="هر کس که سفارش داده، با عضویت یا بی‌عضویت. پرخریدترین‌ها اول."><PanelSearch :value="query.search as string" label="نام یا موبایل" @search="change({ search: $event })" /></PanelHeading>
-    <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.phone" label="مشتری‌ها" :size="270" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
+    <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.phone" label="مشتری‌ها" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
       <article :class="{ regular: row.orders > 2 }">
         <h2><NuxtLink :to="`/panel/orders?search=${row.phone}`">{{ row.full_name }}</NuxtLink></h2>
         <p>{{ row.city }}، <bdi>{{ formatDigits(row.phone) }}</bdi></p>

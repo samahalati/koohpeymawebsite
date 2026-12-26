@@ -3,9 +3,9 @@ const { size = 56 } = defineProps<{ image?: string | null, size?: number }>()
 </script>
 
 <template>
-  <img v-if="image" :src="assetUrl(image)" alt="" loading="lazy" decoding="async" :style="{ width: `${size}px`, height: `${size}px` }"><span v-else :style="{ width: `${size}px`, height: `${size}px` }" />
+  <img v-if="image" :src="assetUrl(image)" alt="" loading="lazy" decoding="async" :style="{ '--size': size }"><span v-else :style="{ '--size': size }" />
 </template>
 
 <style scoped>
-img, span { flex: none; padding: 5px; border-radius: var(--round-s); background: #fff; object-fit: contain; }
+img, span { flex: none; width: max(40px, var(--size) * var(--u)); height: max(40px, var(--size) * var(--u)); padding: 5px; border-radius: var(--round-s); background: #fff; object-fit: contain; }
 </style>

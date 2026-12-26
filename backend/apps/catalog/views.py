@@ -4,6 +4,8 @@ from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 
+from apps.common.caching import remembered
+
 from .filters import ProductFilter
 from .models import Category, Product
 from .serializers import CategorySerializer, ProductCardSerializer, ProductDetailSerializer, ReviewSerializer
@@ -13,6 +15,10 @@ class CategoryListView(generics.ListAPIView):
     queryset = Category.objects.for_display()
     serializer_class = CategorySerializer
     pagination_class = None
+
+    @remembered
+    def list(self, request):
+        return super().list(request)
 
 
 class ProductViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.GenericViewSet):
@@ -28,6 +34,14 @@ class ProductViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.
         return {"retrieve": ProductDetailSerializer, "reviews": ReviewSerializer}.get(
             self.action, ProductCardSerializer
         )
+
+    @remembered
+    def list(self, request):
+        return super().list(request)
+
+    @remembered
+    def retrieve(self, request, slug):
+        return super().retrieve(request, slug)
 
     @extend_schema(responses=ReviewSerializer(many=True), filters=False)
     @action(detail=True, methods=["get", "post"], pagination_class=None, filterset_class=None)

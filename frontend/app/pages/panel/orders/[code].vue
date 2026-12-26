@@ -87,25 +87,27 @@ const print = () => window.print()
 </template>
 
 <style scoped>
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; align-items: start; }
-.main, aside { display: grid; gap: 14px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(126px, 26.4%, 330px); gap: max(8px, 14 * var(--u)); align-items: start; }
+.main, aside { display: grid; gap: max(8px, 14 * var(--u)); min-width: 0; }
 .code { font-weight: 600; color: var(--muted); }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .steps li { padding-top: 8px; border-top: 8px solid var(--ink-2); color: #b5cdd0; }
 .steps .done { border-color: var(--accent); color: #fff; }
 .steps [aria-current] { font-weight: 700; }
 .dead { opacity: 0.45; }
-.next { display: flex; align-items: flex-start; gap: 16px; margin-top: 22px; }
-.next .field { flex: 1; max-width: 380px; }
+.next { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(16 * var(--f)); margin-top: 22px; }
+.next .field { flex: 1 1 150px; max-width: 380px; }
 .next button { flex: none; }
 .next :deep(p) { color: #b5cdd0; }
 .next :deep(input) { color: var(--ink); }
-form.next button { margin-top: 32px; }
+form.next { align-items: flex-end; }
 .note { margin-top: 22px; color: var(--on-ink); }
 .items { display: grid; gap: 10px; }
-.items li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 7em; align-items: center; gap: 16px; padding: 10px 18px 10px 10px; padding-inline: 10px 18px; border-radius: var(--round-s); background: #fff; }
+.items li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px calc(16 * var(--f)); padding: 10px 18px 10px 10px; padding-inline: 10px 18px; border-radius: var(--round-s); background: #fff; }
 .items small { display: block; font-size: var(--size-s); font-weight: 700; color: var(--accent-ink); }
 .items :deep(img) { background: var(--surface); }
+.items li > span:first-of-type { flex: 1 1 74px; min-width: 0; }
+.items li > b { min-width: 7em; }
 .items li > b, dd { text-align: end; }
 .quantity { color: var(--muted); font-size: var(--size-s); }
 dl { display: grid; gap: 6px; margin-top: 16px; padding-inline: 10px 18px; }
@@ -120,8 +122,6 @@ address a { width: max-content; color: var(--brand); }
 @media (hover: hover) { .tools button:hover { background: var(--tint); } }
 .times { font-size: var(--size-s); color: var(--muted); }
 .cancel { --link: var(--danger); justify-self: start; }
-@media (max-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 560px) { .next { flex-direction: column; align-items: stretch; } form.next button { margin-top: 0; } .items li { grid-template-columns: auto minmax(0, 1fr); } .quantity { grid-column: 2; } .items li > b { grid-column: 2; text-align: start; } }
 /* only the parcel's label goes on paper */
 @media print { .main, .times, .cancel, .tools, :deep(header) { display: none !important; } .layout { display: block; } address { font-size: var(--size-xl); } }
 </style>

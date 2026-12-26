@@ -4,6 +4,8 @@ from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.common.caching import remembered
+
 from .models import Article, Subscriber
 from .serializers import ArticleCardSerializer, ArticleSerializer, ContactSerializer, SubscribeSerializer
 
@@ -17,10 +19,18 @@ class ArticleListView(PublishedArticles, generics.ListAPIView):
     serializer_class = ArticleCardSerializer
     pagination_class = None
 
+    @remembered
+    def get(self, request):
+        return super().get(request)
+
 
 class ArticleDetailView(PublishedArticles, generics.RetrieveAPIView):
     serializer_class = ArticleSerializer
     lookup_field = "slug"
+
+    @remembered
+    def get(self, request, slug):
+        return super().get(request, slug)
 
 
 class SubscribeView(APIView):

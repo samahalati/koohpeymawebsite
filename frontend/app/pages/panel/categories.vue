@@ -20,7 +20,7 @@ async function saved(category?: PanelCategory) {
     <PanelHeading title="دسته‌ها و استوری" text="دایره‌های بالای صفحهٔ اصلی همین دسته‌ها هستند. عکس‌های استوری با لمس دایره باز می‌شوند.">
       <UiButton v-if="open !== 'new'" @click="open = 'new'"><UiIcon name="plus" :size="18" />دستهٔ تازه</UiButton>
     </PanelHeading>
-    <div class="list">
+    <div class="tiles list">
       <CategoryForm v-if="open === 'new'" :position="categories.length" @saved="saved" @close="open = null" />
       <template v-for="category in categories" :key="category.id">
         <CategoryForm v-if="open === category.id" :category="category" :position="category.position" @saved="saved" @close="open = null" />
@@ -35,10 +35,10 @@ async function saved(category?: PanelCategory) {
 </template>
 
 <style scoped>
-.list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 14px; }
+.list { --most: 5; }
 .list > .card { grid-column: 1 / -1; }
-article { display: grid; justify-items: center; padding: 22px 16px 12px; border-radius: var(--round-l); background: var(--surface); text-align: center; }
-img { width: 104px; height: 104px; margin-bottom: 12px; border-radius: 50%; object-fit: cover; }
+article { display: grid; justify-items: center; padding: calc(22 * var(--f)) 10px calc(12 * var(--f)); border-radius: var(--round-l); background: var(--surface); text-align: center; }
+img { width: max(64px, 104 * var(--u)); height: max(64px, 104 * var(--u)); margin-bottom: 12px; border-radius: 50%; object-fit: cover; }
 p { font-size: var(--size-s); color: var(--muted); }
 button:not(.button) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; padding-inline: 18px; border-radius: var(--round-control); background: #fff; font-weight: 700; }
 @media (hover: hover) { button:not(.button):hover { background: var(--tint); } }

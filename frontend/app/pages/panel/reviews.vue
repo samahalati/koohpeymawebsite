@@ -18,7 +18,7 @@ async function remove({ id, author, slug }: PanelReview) {
 <template>
   <div>
     <PanelHeading title="نظرها" />
-    <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.id" label="نظرهای خریداران" :size="320" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
+    <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.id" label="نظرهای خریداران" :most="3" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
       <article :class="{ low: row.rating < 3 }">
         <header><b>{{ formatNumber(row.rating) }}<small> از ۵</small></b><NuxtLink :to="`/product/${row.slug}`">{{ row.product }}</NuxtLink></header>
         <p>{{ row.body }}</p>

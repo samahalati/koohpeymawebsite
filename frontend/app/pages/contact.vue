@@ -26,9 +26,8 @@ async function send() {
 
 <style scoped>
 .narrow { max-width: 760px; }
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(20 * var(--f)); }
 .wide, form > p, form > button { grid-column: 1 / -1; }
 form > p { color: var(--danger); }
 form > button { justify-self: start; }
-@media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } }
 </style>

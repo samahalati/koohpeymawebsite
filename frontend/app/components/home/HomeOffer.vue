@@ -21,9 +21,9 @@ const endsAt = computed(() => products[0]?.offer_ends_at)
 </template>
 
 <style scoped>
-.offer { padding-block: 44px 30px; background: var(--accent); }
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-bottom: 24px; }
+.offer { padding-block: calc(44 * var(--f)) calc(30 * var(--f)); background: var(--accent); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px max(12px, 26 * var(--u)); margin-bottom: calc(24 * var(--f)); }
 h2 { font-size: var(--size-title); }
 .link { --link: currentColor; margin-inline: auto -12px; }
-ul { --card-pad: 12px 12px 16px; --item: max(236px, (100% - 60px) / 4); }
+ul { --card-pad: calc(12 * var(--f)) calc(12 * var(--f)) calc(16 * var(--f)); --item: max(140px, (100% - 3 * var(--item-gap)) / 4); }
 </style>

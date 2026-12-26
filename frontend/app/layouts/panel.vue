@@ -40,8 +40,6 @@ useHead({ title: () => `${here.value?.label ?? 'پنل'} | پنل سامیت ت�
     <a href="#main" class="skip" @click.prevent="main?.focus()">رفتن به محتوا</a>
     <header class="edge">
       <button type="button" class="opener" :aria-expanded="isOpen" :aria-label="waiting ? `منوی پنل، ${formatNumber(waiting)} مورد باز` : 'منوی پنل'" @click="isOpen = true"><UiIcon name="grid" :size="22" /><span v-if="waiting" class="count">{{ formatNumber(waiting) }}</span></button>
-      <b class="narrow-only">{{ here?.label }}</b>
-      <BrandLogo class="narrow-only" />
       <button v-if="session.user" type="button" class="exit" @click="signOut"><PanelIcon name="exit" />خروج</button>
     </header>
     <UiMenu v-model:open="isOpen" label="منوی پنل">
@@ -67,30 +65,20 @@ useHead({ title: () => `${here.value?.label ?? 'پنل'} | پنل سامیت ت�
 <style scoped>
 /* The page has the whole width. The menu waits behind one button in the far right corner and slides in from that side */
 .panel {
-  --control: 44px; --size-m: 15px; --bar: 0px; --toast-bottom: 24px;
-  display: grid; grid-template-columns: 88px minmax(0, 1fr); min-height: 100vh; background: var(--paper); font-size: var(--size-m); line-height: 1.7;
+  --control: max(40px, 44 * var(--f)); --size-m: max(13px, 15 * var(--f)); --side: clamp(54px, 40.4px + 3.485vw, 88px); --toast-bottom: 24px;
+  display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; background: var(--paper); font-size: var(--size-m); line-height: 1.7;
 }
 .panel :deep(h2) { font: 700 var(--size-l)/1.6 var(--text); }
-.edge { position: sticky; z-index: 20; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 14px 16px; }
-.exit { width: 56px; margin-inline-start: -4px; display: grid; justify-items: center; gap: 2px; padding-block: 8px; border-radius: var(--round-l); font-size: var(--size-s); font-weight: 500; }
+.edge { position: sticky; z-index: 20; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding-block: 14px; }
+.exit { width: calc(56 * var(--f)); display: grid; justify-items: center; gap: 2px; padding-block: 8px; border-radius: var(--round-l); font-size: var(--size-s); font-weight: 500; }
 @media (hover: hover) { .exit:hover { background: var(--surface); } }
-.opener { position: relative; flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--brand); color: #fff; }
+.opener { position: relative; flex: none; width: calc(48 * var(--f)); height: calc(48 * var(--f)); min-width: 40px; min-height: 40px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--brand); color: #fff; }
 @media (hover: hover) { .opener:hover { background: var(--brand-deep); } }
 .opener .count { position: absolute; top: -6px; left: -6px; }
-.narrow-only { display: none; }
 small { margin-inline-start: auto; font-size: var(--size-s); font-weight: 400; color: var(--muted); }
-main { width: min(1400px, 100% - clamp(14px, 2.2vw, 32px)); margin-inline: 0 auto; padding-block: 18px 80px; outline: 0; }
+main { width: min(1400px, 100% - clamp(10px, 2.2vw, 32px)); margin-inline: 0 auto; padding-block: 18px 80px; outline: 0; }
 .demo { padding-top: 12px; font-size: var(--size-s); color: var(--muted); }
 .skip { position: fixed; z-index: 50; top: -80px; right: 16px; padding: 12px 22px; background: var(--ink); color: #fff; }
 .skip:focus { top: 12px; }
-@media (max-width: 1000px) {
-  .panel { --bar: 76px; grid-template-columns: minmax(0, 1fr); align-content: start; }
-  .edge { flex-direction: row; justify-content: flex-start; align-items: center; gap: 14px; height: 76px; background: var(--paper); }
-  .narrow-only { display: inline-flex; }
-  .edge .brand { margin-inline-start: auto; }
-  .exit { display: none; }
-  main { width: calc(100% - 2 * clamp(14px, 2.2vw, 32px)); margin-inline: auto; }
-  .demo { padding-inline: clamp(14px, 2.2vw, 32px); }
-}
 @media print { .edge, .demo, .skip { display: none; } .panel { display: block; } }
 </style>

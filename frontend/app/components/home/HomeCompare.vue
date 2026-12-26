@@ -33,17 +33,15 @@ async function start() {
 </template>
 
 <style scoped>
-.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: clamp(12px, 4vw, 64px); align-items: end; }
 h2 { font-size: var(--size-hero); }
-p { margin: 8px 0 20px; max-width: 34ch; color: var(--muted); }
+p { margin: 8px 0 calc(20 * var(--f)); max-width: 34ch; color: var(--muted); }
 table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-th, td { padding: 13px 0 13px 14px; text-align: start; vertical-align: baseline; }
-thead td, tbody th { width: 74px; font-weight: 400; color: var(--muted); }
+th, td { padding: calc(13 * var(--f)) 0 calc(13 * var(--f)) clamp(5px, 1vw, 14px); font-size: var(--size-m); text-align: start; vertical-align: baseline; }
+thead td, tbody th { width: clamp(34px, 5.4vw, 74px); font-weight: 400; color: var(--muted); }
 tbody tr { border-top: 1px solid var(--line); }
 thead th { font-weight: 700; font-size: var(--size-l); vertical-align: bottom; }
 @media (hover: hover) { thead a:hover { color: var(--brand); } }
-thead span { display: block; height: 220px; margin-bottom: 10px; }
+thead span { display: block; height: max(84px, 220 * var(--u)); margin-bottom: 10px; }
 thead span :deep(img) { object-position: 100% 100%; }
-@media (max-width: 900px) { .compare { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 560px) { thead td, tbody th { width: var(--control); } thead span { height: 118px; } th, td { padding-inline-end: 8px; font-size: var(--size-s); } thead th { font-size: var(--size-m); } td :deep(small) { display: block; } }
 </style>

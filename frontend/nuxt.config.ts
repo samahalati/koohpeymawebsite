@@ -44,11 +44,21 @@ export default defineNuxtConfig({
   // the panel is for signed-in staff only, so rendering it on the server gains nothing
   routeRules: {
     '/panel/**': { ssr: false },
+    // the site's own pictures and scenes. Files in build/ have a new name when they change, these do not
+    ...Object.fromEntries(demo ? [] : ['/brand/**', '/journey/**', '/scenes/**'].map(path => [path, { headers: { 'cache-control': 'public, max-age=86400, stale-while-revalidate=604800' } }])),
     // no other site may show the shop in a frame, and a browser may not guess the type of a file
     ...(demo ? {} : { '/**': { headers: { 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff' } } }),
   },
   experimental: { appManifest: !demo },
   compatibilityDate: '2026-12-01',
+  nitro: demo
+    ? {}
+    : {
+        // one process for each processor core; NITRO_CLUSTER_WORKERS sets another number
+        preset: 'node-cluster',
+        // scripts, styles and models are kept packed beside the originals, so no request waits for it
+        compressPublicAssets: true,
+      },
   // plain file names, because some static hosts refuse the dots in a catch-all page's name
   vite: { $client: { build: { rolldownOptions: { output: { assetFileNames: 'build/[hash][extname]' } } } } },
   typescript: { strict: true },

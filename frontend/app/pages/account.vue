@@ -82,7 +82,7 @@ async function rename() {
 
       <section v-if="rest.length" class="rest">
         <h2>سفارش‌های قبلی</h2>
-        <div><OrderCard v-for="order in listed" :key="order.code" :order="order" /></div>
+        <div class="tiles"><OrderCard v-for="order in listed" :key="order.code" :order="order" /></div>
         <UiButton v-if="rest.length > FEW && !isAll" tone="soft" @click="isAll = true">همهٔ {{ formatNumber(rest.length) }} سفارش</UiButton>
       </section>
 
@@ -101,8 +101,8 @@ async function rename() {
 .who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 24px; }
 h1 { font-size: var(--size-title); }
 .who p { color: var(--muted); }
-.desk { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
-.block { min-width: 0; padding: 26px 28px; border-radius: var(--round-l); }
+.desk { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: max(8px, 14 * var(--u)); }
+.block { min-width: 0; padding: max(14px, 26 * var(--u)) max(12px, 28 * var(--u)); border-radius: var(--round-l); }
 .block > h2, .wishes header { margin-bottom: 16px; }
 h2 { font-size: var(--size-xl); }
 .now { grid-column: span 8; background: var(--ink); color: #fff; }
@@ -118,15 +118,15 @@ dd { font-weight: 700; }
 .now > .button { margin-top: 20px; }
 .empty { display: grid; justify-items: start; align-content: center; gap: 8px; }
 .wishes { grid-column: span 4; background: var(--surface); }
-.wishes header { display: flex; align-items: baseline; justify-content: space-between; }
-.wishes ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.wishes header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
+.wishes ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: calc(14 * var(--f)); }
 .wishes li a { display: grid; font-size: var(--size-s); }
-.wishes :deep(img) { width: 100% !important; height: 130px !important; padding: 12px; margin-bottom: 8px; }
+.wishes :deep(img) { width: 100% !important; height: max(78px, 130 * var(--u)) !important; padding: calc(12 * var(--u)); margin-bottom: 8px; }
 .wishes b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gear { grid-column: 1 / -1; background: var(--surface); }
-.gear ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
+.gear ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(92px, 150 * var(--u)), 1fr)); gap: calc(18 * var(--f)) calc(14 * var(--f)); }
 .gear li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; font-size: var(--size-s); }
-.gear img { width: 100%; height: 130px; margin-bottom: 10px; padding: 12px; border-radius: var(--round-s); background: #fff; object-fit: contain; }
+.gear img { width: 100%; height: max(88px, 130 * var(--u)); margin-bottom: 10px; padding: calc(12 * var(--f)); border-radius: var(--round-s); background: #fff; object-fit: contain; }
 .gear b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gear span { color: var(--muted); }
 .review { justify-self: start; }
@@ -135,7 +135,5 @@ form { flex: 0 1 460px; display: flex; flex-wrap: wrap; align-items: end; gap: 1
 form > .field { flex: 1 1 220px; }
 .rest > .button { margin-top: 16px; }
 .rest { margin-top: 48px; }
-.rest > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 14px; margin-top: 16px; }
-@media (max-width: 960px) { .now, .wishes { grid-column: 1 / -1; } .wishes ul { grid-template-columns: repeat(4, 1fr); } }
-@media (max-width: 560px) { .block { padding: 20px 18px; } .wishes ul, .gear ul { grid-template-columns: 1fr 1fr; } }
+.rest > .tiles { --most: 3; --least: 260px; margin-top: 16px; }
 </style>

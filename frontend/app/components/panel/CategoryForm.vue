@@ -61,13 +61,12 @@ const prepare = async (chosen: File) => ({ file: chosen, caption: '' })
 <style scoped>
 form, .texts { display: grid; gap: 18px; }
 form { gap: 26px; }
-.columns { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 26px; }
-.texts { max-width: 460px; align-content: start; }
+.columns { display: grid; grid-template-columns: minmax(0, 220fr) minmax(0, 460fr) minmax(0, 330fr); gap: max(12px, 26 * var(--u)); }
+.texts { min-width: 0; align-content: start; }
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
 .error { color: var(--danger); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .row button:not(.button) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 16px; font-weight: 600; }
 .remove { margin-inline-start: auto; color: var(--danger); }
-@media (max-width: 640px) { .columns { grid-template-columns: minmax(0, 1fr); } }
 </style>

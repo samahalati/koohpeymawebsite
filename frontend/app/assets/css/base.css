@@ -17,10 +17,14 @@ html[data-pointer] { --frame: 0 none; }
 .on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--accent); }
 /* the browser's own arrow sits on the round edge */
 select { appearance: none; padding: 6px 18px; padding-inline-end: 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23456970' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat left 14px center; }
+/* a phone zooms into a field whose letters are smaller than this, and stays zoomed */
+@media (pointer: coarse) { :is(input, textarea, select) { font-size: max(16px, var(--size-m)) !important; } }
 ::selection { background: var(--accent); color: var(--ink); }
 
 .page { width: var(--page); margin-inline: auto; }
 .section { margin-top: var(--gap-section); }
+/* a grid of cards with the same number in a row at every width; fewer only where a card would get narrower than --least */
+.tiles { --between: max(8px, 14 * var(--u)); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--least, 130px), (100% - var(--most, 5) * var(--between)) / var(--most, 5))), 1fr)); gap: var(--between); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {

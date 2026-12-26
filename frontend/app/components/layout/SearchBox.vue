@@ -42,7 +42,7 @@ function submit() {
 
 <style scoped>
 .search { position: relative; display: flex; align-items: center; height: var(--control); border: 1px solid var(--edge-field); border-radius: var(--round-control); background: var(--paper); }
-input { flex: 1; min-width: 0; height: 100%; padding: 0 4px; border: 0; background: none; font-size: var(--size-m); outline: 0; }
+input { flex: 1; min-width: 0; height: 100%; padding: 0 4px; border: 0; background: none; font-size: var(--size-m); text-overflow: ellipsis; outline: 0; }
 .search:has(input:focus) { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
 input::placeholder { color: var(--muted); }
 input::-webkit-search-cancel-button { display: none; }

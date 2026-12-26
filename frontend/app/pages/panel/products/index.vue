@@ -25,7 +25,7 @@ const stockOf = ({ stock }: ProductRow) => (stock ? `${formatNumber(stock)} در
       </select>
       <PanelSearch :value="query.search as string" label="نام یا نوع کالا" @search="change({ search: $event })" />
     </div>
-    <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.id" label="کالاها" :size="210" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
+    <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.id" label="کالاها" :most="5" :least="130" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
       <article :class="{ hidden: !row.is_active }">
         <div class="stand">
           <img v-if="row.image" :src="assetUrl(row.image)" alt="" loading="lazy">
@@ -52,7 +52,7 @@ const stockOf = ({ stock }: ProductRow) => (stock ? `${formatNumber(stock)} در
 select { min-height: 44px; border: 1px solid var(--edge-field); border-radius: var(--round-control); font-size: var(--size-m); }
 article { position: relative; min-width: 0; padding: 10px 10px 14px; border-radius: var(--round-l); background: var(--surface); }
 @media (hover: hover) { article:hover { background: var(--tint); } }
-.stand { position: relative; height: 172px; padding: 16px; border-radius: var(--round-s); background: #fff; }
+.stand { position: relative; height: max(104px, 172 * var(--u)); padding: calc(16 * var(--u)); border-radius: var(--round-s); background: #fff; }
 .stand img { width: 100%; height: 100%; object-fit: contain; }
 .hidden .stand img { opacity: 0.35; }
 .discount { position: absolute; top: 10px; right: 10px; padding: 0 7px; border-radius: var(--round-s); background: var(--accent); font-weight: 700; font-size: var(--size-s); line-height: 24px; }
@@ -63,7 +63,6 @@ h2 { margin-top: 10px; overflow: hidden; text-overflow: ellipsis; white-space: n
 h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round-l); }
 p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--size-s); color: var(--muted); }
 .price { display: block; margin-block: 6px; font-size: var(--size-l); }
-footer { display: flex; justify-content: space-between; gap: 8px; font-size: var(--size-s); color: var(--muted); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; font-size: var(--size-s); color: var(--muted); }
 .few { font-weight: 700; color: var(--accent-ink); }
-@media (max-width: 760px) { .filters .search { flex-basis: 100%; max-width: none; } }
 </style>

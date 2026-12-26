@@ -7,8 +7,8 @@ const TOP = 14, AXIS = 26, SCALE = 74, EDGE = 14, TICKS = 3
 /** More days than this are added up by the week, or the ridge would be all needles. */
 const MOST_DAYS = 45
 const host = useTemplateRef<HTMLElement>('host'), width = ref(0), active = ref<number | null>(null)
-/** Next to the waiting parcels there is room for a tall ridge; on a phone there is not. */
-const height = computed(() => (width.value > 560 ? 380 : 230))
+/** The ridge keeps its shape: it is as tall as its width asks for, never so flat that the days cannot be told apart. */
+const height = computed(() => Math.round(Math.min(380, Math.max(170, width.value * 0.58))))
 useResizeObserver(host, (element) => { width.value = element.clientWidth })
 watch(() => series, () => { active.value = null })
 
@@ -99,7 +99,7 @@ function walk(event: KeyboardEvent) {
 .legend { display: flex; gap: 20px; margin-block: 8px 4px; font-size: var(--size-s); color: var(--on-ink-2); }
 .legend li::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-inline-end: 7px; vertical-align: -1px; background: #37626b; border: 1.5px solid #9fc3c8; }
 .legend .now::before { background: var(--accent); border-color: var(--accent); }
-.chart { position: relative; min-height: 230px; }
+.chart { position: relative; min-height: 170px; }
 line { stroke: #1f4a53; }
 .cursor { stroke: #fff; }
 text { direction: rtl; font: 13px var(--text); fill: #b5cdd0; }

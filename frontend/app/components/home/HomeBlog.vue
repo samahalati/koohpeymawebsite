@@ -7,6 +7,10 @@ defineProps<{ articles: Article[] }>()
 <template>
   <section class="page section">
     <SectionHeading title="از وبلاگ" more="/blog" />
-    <ArticleGrid :articles="articles.slice(0, 4)" />
+    <UiCarousel :items="articles.slice(0, 4)" label="نوشته‌های تازه"><template #default="{ item }"><ArticleCard :article="item" /></template></UiCarousel>
   </section>
 </template>
+
+<style scoped>
+ul { --item: max(150px, (100% - 3 * var(--item-gap)) / 4); }
+</style>

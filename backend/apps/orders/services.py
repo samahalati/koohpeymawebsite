@@ -1,6 +1,7 @@
 """Everything that changes an order or the stock goes through here, inside a transaction."""
 
 from collections import Counter
+from contextlib import suppress
 from dataclasses import dataclass
 from datetime import timedelta
 
@@ -10,6 +11,7 @@ from django.db.models import F
 from django.utils import timezone
 
 from apps.catalog.models import Product
+from apps.common.caching import forget_catalogue
 from apps.common.errors import DomainError
 
 from .models import Order, OrderItem
@@ -153,10 +155,13 @@ def call_off(order):
 def cancel_stale():
     """Give back the stock held by orders nobody paid for."""
     limit = timezone.now() - timedelta(minutes=settings.UNPAID_ORDER_MINUTES)
-    stale = list(Order.objects.filter(status=Order.Status.PENDING, created_at__lt=limit))
-    for order in stale:
-        cancel(order)
-    return len(stale)
+    cancelled = 0
+    for order in Order.objects.filter(status=Order.Status.PENDING, created_at__lt=limit):
+        # one that was paid or cancelled a moment ago must not stop the rest
+        with suppress(DomainError):
+            cancel(order)
+            cancelled += 1
+    return cancelled
 
 
 def _lock(order, status, refusal):
@@ -173,3 +178,4 @@ def _lock_pending(order):
 
 def _move_stock(product_id, amount):
     Product.objects.filter(pk=product_id).update(stock=F("stock") + amount)
+    forget_catalogue()

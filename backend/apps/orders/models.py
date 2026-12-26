@@ -38,6 +38,13 @@ class Order(TimeStamped):
         ordering = ["-created_at"]
         verbose_name = "سفارش"
         verbose_name_plural = "سفارش‌ها"
+        indexes = [
+            # a customer's latest order, the lists by date and by status, and the sales of a period
+            models.Index(fields=["phone", "-created_at", "-id"], name="order_by_customer"),
+            models.Index(fields=["-created_at", "-id"], name="order_by_date"),
+            models.Index(fields=["status", "-created_at"], name="order_by_status"),
+            models.Index(fields=["paid_at"], name="order_by_payment"),
+        ]
 
     def __str__(self):
         return self.code

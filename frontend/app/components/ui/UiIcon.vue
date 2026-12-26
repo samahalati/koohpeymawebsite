@@ -7,9 +7,10 @@ const path = computed(() => (name in GEAR ? GEAR[name as keyof typeof GEAR] : (f
 </script>
 
 <template>
-  <svg class="icon" :viewBox="name in GEAR ? '0 0 512 512' : '0 0 256 256'" :width="size" :height="size" aria-hidden="true"><path :d="path" /></svg>
+  <svg class="icon" :viewBox="name in GEAR ? '0 0 512 512' : '0 0 256 256'" :style="{ '--size': size }" aria-hidden="true"><path :d="path" /></svg>
 </template>
 
 <style scoped>
-.icon { flex: none; fill: currentColor; }
+/* a sign follows the type beside it */
+.icon { width: calc(var(--size) * var(--f)); height: calc(var(--size) * var(--f)); flex: none; fill: currentColor; }
 </style>

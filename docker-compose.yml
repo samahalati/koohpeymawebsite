@@ -11,24 +11,46 @@ services:
       interval: 3s
       retries: 20
 
+  # What all processes of the backend share: the limits on signing in and the catalogue's recent answers.
+  cache:
+    image: redis:7-alpine
+    command: redis-server --save "" --maxmemory 128mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: redis-cli ping
+      interval: 3s
+      retries: 20
+
   backend:
     build: ./backend
     env_file: .env
-    environment:
+    environment: &django
       DJANGO_DEBUG: "false"
       DATABASE_URL: postgres://summit:${POSTGRES_PASSWORD}@db:5432/summit
+      CACHE_URL: redis://cache:6379/0
     volumes: [media:/app/media]
     depends_on:
       db: { condition: service_healthy }
+      cache: { condition: service_healthy }
     healthcheck:
       test: python -c "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/api/categories')"
       interval: 5s
       retries: 20
 
+  # Gives back the stock of orders nobody paid for.
+  clean-up:
+    build: ./backend
+    env_file: .env
+    environment: *django
+    command: sh -c "while true; do python manage.py cancel_stale_orders; sleep 300; done"
+    restart: unless-stopped
+    depends_on:
+      backend: { condition: service_healthy }
+
   frontend:
     build: ./frontend
     environment:
       NUXT_API_ORIGIN: http://backend:8000
+      NITRO_CLUSTER_WORKERS: ${NITRO_CLUSTER_WORKERS:-2}
       NUXT_PUBLIC_SHOP_PHONE: ${NUXT_PUBLIC_SHOP_PHONE:-}
       NUXT_PUBLIC_SHOP_EMAIL: ${NUXT_PUBLIC_SHOP_EMAIL:-}
       NUXT_PUBLIC_SHOP_HOURS: ${NUXT_PUBLIC_SHOP_HOURS:-}

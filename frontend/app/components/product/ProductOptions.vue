@@ -25,11 +25,11 @@ const color = computed({ get: () => choice.value.color, set: value => (choice.va
 </template>
 
 <style scoped>
-.options { display: grid; gap: 18px; }
+.options { display: grid; gap: calc(18 * var(--f)); }
 h2 { margin-bottom: 8px; font: 700 var(--size-m)/1.6 var(--text); }
 h2 span { margin-inline-start: 6px; font-weight: 400; color: var(--muted); }
 .sizes { display: flex; flex-wrap: wrap; gap: 8px; }
-.sizes button { min-width: 52px; height: var(--control); padding-inline: 12px; border-radius: var(--round-control); background: var(--tint); font-weight: 600; }
+.sizes button { min-width: var(--control); height: var(--control); padding-inline: calc(12 * var(--f)); border-radius: var(--round-control); background: var(--tint); font-weight: 600; }
 @media (hover: hover) { .sizes button:hover:enabled:not([aria-pressed='true']) { background: var(--tint-deep); } }
 .sizes [aria-pressed='true'] { background: var(--brand); color: #fff; }
 .sizes button:disabled { opacity: 1; background: var(--surface); color: var(--muted); font-weight: 400; text-decoration: line-through; }

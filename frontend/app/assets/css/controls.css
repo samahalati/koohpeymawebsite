@@ -3,7 +3,7 @@
 /* one main button in a block; `soft` is the second one, `white` stands on a coloured ground */
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: var(--control); padding: 6px 28px; border-radius: var(--round-control);
+  min-height: var(--control); padding: 6px max(12px, 28 * var(--u)); border-radius: var(--round-control);
   font-weight: 600; font-size: var(--size-m); white-space: nowrap; background: var(--ground); color: var(--words);
 }
 .button.main { --ground: var(--brand); --over: var(--brand-deep); --words: #fff; }
@@ -11,7 +11,7 @@
 .button.white { --ground: #fff; --over: var(--tint); --words: var(--ink); }
 
 .nav-link {
-  display: flex; align-items: center; gap: 12px; min-height: 44px; padding-inline: 16px; border-radius: var(--round-control);
+  display: flex; align-items: center; gap: calc(12 * var(--f)); min-height: calc(44 * var(--f)); padding-inline: calc(16 * var(--f)); border-radius: var(--round-control);
   font-size: var(--size-m); font-weight: 500; text-align: start; white-space: nowrap;
 }
 .nav-link[aria-expanded='true'] { background: var(--surface); }

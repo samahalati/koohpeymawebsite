@@ -24,7 +24,7 @@ async function remove({ id, name }: Message) {
     <PanelHeading title="پیام‌ها" text="پیام‌های صفحهٔ «تماس با ما»."><PanelSegments v-model="state" :options="STATES" label="وضعیت پیام" /></PanelHeading>
     <UiNotice v-if="error" icon="warning" title="پیام‌ها باز نشد" :text="error.message"><UiButton @click="refresh()">دوباره</UiButton></UiNotice>
     <UiNotice v-else-if="data && !data.count" icon="message" :title="state === 'open' ? 'پیام بی‌جوابی نیست' : 'پیامی نیست'" />
-    <ul v-else-if="data">
+    <ul v-else-if="data" class="tiles">
       <li v-for="message in data.results" :key="message.id" :class="{ answered: message.is_answered }">
         <header><b>{{ message.name }}</b><time :datetime="message.created_at">{{ formatMoment(message.created_at) }}</time></header>
         <p>{{ message.message }}</p>
@@ -40,7 +40,7 @@ async function remove({ id, name }: Message) {
 </template>
 
 <style scoped>
-ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 14px; }
+ul { --most: 3; --least: 240px; }
 li { display: flex; flex-direction: column; padding: 18px 20px 10px; border-radius: var(--round-l); background: var(--accent-tint); }
 .answered { background: var(--surface); }
 li header { display: flex; justify-content: space-between; gap: 16px; }
