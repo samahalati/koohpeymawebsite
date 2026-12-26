@@ -61,7 +61,7 @@ async function leave() {
         <p v-else class="block now on-dark" role="status">در حال آوردن سفارش‌ها…</p>
 
         <section class="block wishes">
-          <header><h2>نشان‌شده‌ها</h2><NuxtLink v-if="saved.slugs.length" to="/wishlist">هر {{ formatNumber(saved.slugs.length) }} کالا</NuxtLink></header>
+          <header><h2>نشان‌شده‌ها</h2><NuxtLink v-if="saved.slugs.length" class="link" to="/wishlist">هر {{ formatNumber(saved.slugs.length) }} کالا</NuxtLink></header>
           <ul v-if="wishes.length"><li v-for="product in wishes" :key="product.slug"><NuxtLink :to="`/product/${product.slug}`"><ProductThumb :image="product.images[0]?.url" :size="110" /><b>{{ product.name }}</b>{{ formatNumber(product.final_price) }}</NuxtLink></li></ul>
           <p v-else>روی قلب هر کالا بزن تا اینجا جمع شود.</p>
         </section>
@@ -72,7 +72,7 @@ async function leave() {
             <li v-for="item in gear" :key="item.slug">
               <NuxtLink :to="`/product/${item.slug}`"><img v-if="item.image" :src="assetUrl(item.image)" alt="" loading="lazy"><b>{{ item.name }}</b></NuxtLink>
               <span>خرید {{ formatDate(item.created_at) }}</span>
-              <NuxtLink :to="{ path: `/product/${item.slug}`, hash: '#reviews' }" class="review">نظر بده</NuxtLink>
+              <NuxtLink :to="{ path: `/product/${item.slug}`, hash: '#reviews' }" class="review link">نظر بده</NuxtLink>
             </li>
           </ul>
         </section>
@@ -117,7 +117,6 @@ dd { font-weight: 700; }
 .empty { display: grid; justify-items: start; align-content: center; gap: 8px; }
 .wishes { grid-column: span 4; background: var(--surface); }
 header { display: flex; align-items: baseline; justify-content: space-between; }
-header a { font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 6px; }
 .wishes ul { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .wishes li a { display: grid; font-size: 14px; }
 .wishes :deep(img) { width: 100% !important; height: 130px !important; padding: 12px; margin-bottom: 8px; }
@@ -128,7 +127,7 @@ header a { font-weight: 700; font-size: 15px; text-decoration: underline; text-u
 .gear img { width: 100%; height: 130px; margin-bottom: 10px; padding: 12px; border-radius: var(--round-s); background: #fff; object-fit: contain; }
 .gear b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gear span { color: var(--muted); }
-.review { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+.review { justify-self: start; }
 .me { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 40px; margin-top: 48px; background: var(--surface); }
 .me h2 { flex-basis: 100%; margin: 0; }
 form { flex: 0 1 460px; display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }

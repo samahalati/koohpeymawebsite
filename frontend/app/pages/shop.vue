@@ -35,18 +35,18 @@ async function goTo(page: number) {
       <aside :class="{ open: isOpen }" aria-label="فیلترها">
         <section>
           <h2>دسته</h2>
-          <button type="button" :aria-pressed="!query.category" @click="change({ category: undefined })">همه</button>
-          <button v-for="each in categories" :key="each.slug" type="button" :aria-pressed="each.slug === query.category" @click="change({ category: each.slug })">
+          <button type="button" class="nav-link" :aria-pressed="!query.category" @click="change({ category: undefined })">همه</button>
+          <button v-for="each in categories" :key="each.slug" type="button" class="nav-link" :aria-pressed="each.slug === query.category" @click="change({ category: each.slug })">
             <span><UiIcon :name="gearIcon(each.slug)" :size="22" />{{ each.name }}</span><small>{{ formatNumber(each.product_count) }}</small>
           </button>
         </section>
         <section>
           <h2>قیمت</h2>
-          <button v-for="price in PRICES" :key="price" type="button" :aria-pressed="price === query.max_price" @click="change({ max_price: price === query.max_price ? undefined : price })">تا {{ formatNumber(price) }} تومان</button>
+          <button v-for="price in PRICES" :key="price" type="button" class="nav-link" :aria-pressed="price === query.max_price" @click="change({ max_price: price === query.max_price ? undefined : price })">تا {{ formatNumber(price) }} تومان</button>
         </section>
         <section>
           <h2>فقط این‌ها</h2>
-          <button v-for="[flag, label] in FLAGS" :key="flag" type="button" :aria-pressed="!!query[flag]" @click="change({ [flag]: !query[flag] })">{{ label }}</button>
+          <button v-for="[flag, label] in FLAGS" :key="flag" type="button" class="nav-link" :aria-pressed="!!query[flag]" @click="change({ [flag]: !query[flag] })">{{ label }}</button>
         </section>
       </aside>
 
@@ -62,7 +62,7 @@ async function goTo(page: number) {
         </div>
         <ul v-if="applied.length" class="chips">
           <li v-for="[label, undo] in applied" :key="label"><button type="button" :aria-label="`برداشتن فیلتر ${label}`" @click="change(undo)">{{ label }}<UiIcon name="close" :size="16" /></button></li>
-          <li v-if="applied.length > 1"><NuxtLink to="/shop">پاک کردن همه</NuxtLink></li>
+          <li v-if="applied.length > 1"><NuxtLink class="link" to="/shop">پاک کردن همه</NuxtLink></li>
         </ul>
 
         <UiNotice v-if="error" icon="warning" title="محصولات بارگذاری نشد" text="اتصال را بررسی کن و دوباره امتحان کن."><UiButton @click="refresh()">دوباره</UiButton></UiNotice>
@@ -82,10 +82,9 @@ async function goTo(page: number) {
 aside { display: grid; gap: 26px; }
 aside section { display: grid; gap: 2px; }
 h2 { margin-bottom: 4px; font: 700 16px/1.6 var(--text); }
-aside button { display: flex; align-items: center; justify-content: space-between; min-height: 42px; text-align: start; font-size: 15px; color: var(--muted); }
+aside h2 { padding-inline: 14px; }
+aside button { width: 100%; justify-content: space-between; }
 aside button span { display: inline-flex; align-items: center; gap: 10px; }
-aside button:hover { color: var(--brand); }
-aside [aria-pressed='true'] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 8px; }
 small { font-size: 13px; opacity: 0.8; }
 .bar { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
 .bar p { color: var(--muted); }
@@ -95,7 +94,7 @@ select { min-height: 46px; border: 1px solid var(--edge-field); border-radius: v
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .chips button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding-inline: 16px 12px; border-radius: var(--round-control); background: var(--tint); font-size: 14px; }
 .chips button:hover { background: var(--accent); }
-.chips a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 10px; font-size: 14px; text-decoration: underline; }
+.chips a { margin-inline: 0; font-size: 14px; }
 .busy { opacity: 0.5; }
 .pages { display: flex; justify-content: center; gap: 8px; margin-top: 34px; }
 .pages button { width: 46px; height: 46px; border-radius: var(--round-control); background: var(--surface); }

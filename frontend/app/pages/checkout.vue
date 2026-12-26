@@ -44,7 +44,7 @@ async function order() {
           <dt>ارسال</dt><dd>{{ cart.quote.shipping_fee ? formatNumber(cart.quote.shipping_fee) : 'رایگان' }}</dd>
           <dt><b>جمع</b></dt><dd><b>{{ formatNumber(cart.quote.total) }} تومان</b></dd>
         </dl>
-        <button type="button" class="edit" @click="cart.isOpen = true">ویرایش سبد</button>
+        <button type="button" class="edit link" @click="cart.isOpen = true">ویرایش سبد</button>
       </aside>
     </div>
     <UiNotice v-else icon="packs" title="سبد خالی است" text="اول کالایی به سبد اضافه کن."><UiButton to="/shop">رفتن به فروشگاه</UiButton></UiNotice>
@@ -60,10 +60,10 @@ form button:hover:enabled { background: var(--ink); }
 .error { padding: 12px 18px; border-radius: var(--round-s); background: var(--danger-tint); color: var(--danger); }
 aside { padding: 26px; border-radius: var(--round-l); background: var(--tint); display: grid; gap: 14px; }
 h2 { font-size: 20px; }
-li { display: flex; justify-content: space-between; gap: 14px; padding-block: 10px; border-bottom: 1px solid rgb(from var(--ink) r g b / 0.1); }
+li { display: flex; justify-content: space-between; gap: 14px; padding-block: 8px; }
 small { display: block; font-size: 14px; color: var(--muted); }
 dl { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
-.edit { justify-self: start; min-height: 44px; text-decoration: underline; font-size: 15px; }
+.edit { justify-self: start; }
 @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { form { grid-template-columns: minmax(0, 1fr); } }
 </style>

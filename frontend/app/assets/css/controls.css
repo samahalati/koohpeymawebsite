@@ -1,0 +1,17 @@
+/* What can be followed or pressed looks the same everywhere: a filled shape says "you are here", weight and colour say "link". No lines under words. */
+.nav-link {
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding-inline: 14px; border-radius: var(--round-control);
+  font-size: 15px; font-weight: 500; text-align: start; white-space: nowrap; transition: background 0.15s, color 0.15s, scale 0.12s;
+}
+.nav-link:hover, .nav-link[aria-expanded='true'] { background: var(--surface); }
+.nav-link:is([aria-current='page'], [aria-pressed='true']) { background: var(--tint); font-weight: 700; }
+
+/* a quiet link or button; its words stay in line with the text around it. On a coloured ground set `--link: currentColor` */
+.link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 12px; margin-inline: -12px; border-radius: var(--round-control);
+  color: var(--link, var(--brand)); font-weight: 700; white-space: nowrap; transition: background 0.15s, scale 0.12s;
+}
+.link:hover:not(:disabled) { background: rgb(from currentColor r g b / 0.1); }
+
+.button, .link, .nav-link, button { -webkit-tap-highlight-color: transparent; }
+:is(.button, .link, .nav-link, button):active:not(:disabled) { scale: 0.96; }

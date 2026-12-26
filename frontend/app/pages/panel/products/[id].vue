@@ -86,7 +86,7 @@ const prepare = async (file: File) => {
   <div>
     <PanelHeading :title="id ? `${fields.kind} ${fields.name}` : 'کالای تازه'" :back="{ to: '/panel/products', label: 'کالاها' }" pinned>
       <p role="status" class="state" :class="{ error: message }">{{ notice }}</p>
-      <UiButton v-if="id && stored?.is_active" :to="`/product/${stored.slug}`" tone="quiet"><UiIcon name="shop" :size="18" />دیدن در فروشگاه</UiButton>
+      <UiButton v-if="id && stored?.is_active" :to="`/product/${stored.slug}`" tone="outline"><UiIcon name="shop" :size="18" />دیدن در فروشگاه</UiButton>
       <UiButton type="submit" form="product" tone="brand" :disabled="isBusy || !isChanged">{{ isBusy ? 'در حال ذخیره…' : id ? 'ذخیره' : 'ساختن کالا' }}</UiButton>
     </PanelHeading>
     <form id="product" novalidate @submit.prevent="save">
@@ -127,7 +127,7 @@ const prepare = async (file: File) => {
           <h2>کارت کالا در فروشگاه</h2>
           <div inert><ProductCard :product="card" /></div>
         </div>
-        <button v-if="id" type="button" class="remove" @click="remove"><UiIcon name="trash" :size="17" />پاک کردن کالا</button>
+        <button v-if="id" type="button" class="remove link" @click="remove"><UiIcon name="trash" :size="17" />پاک کردن کالا</button>
       </aside>
     </form>
   </div>
@@ -146,8 +146,7 @@ form { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; al
 /* the card keeps the shapes it has in the shop */
 .preview { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: var(--round-m); }
 .preview h2 { font: 600 14px var(--text); color: var(--muted); }
-.remove { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--danger); font-weight: 600; }
-.remove:hover { text-decoration: underline; }
+.remove { --link: var(--danger); justify-self: start; }
 @media (max-width: 1100px) { form { grid-template-columns: minmax(0, 1fr); } .preview { max-width: 330px; } }
 @media (max-width: 560px) { .pair { grid-template-columns: minmax(0, 1fr); } }
 </style>

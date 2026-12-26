@@ -80,7 +80,7 @@ const print = () => window.print()
           </div>
         </PanelCard>
         <p class="times">ثبت: {{ formatMoment(order.created_at) }}<br><template v-if="order.paid_at">پرداخت: {{ formatMoment(order.paid_at) }}</template></p>
-        <button v-if="['pending', 'paid'].includes(order.status)" type="button" class="cancel" :disabled="isBusy" @click="cancel">لغو سفارش</button>
+        <button v-if="['pending', 'paid'].includes(order.status)" type="button" class="cancel link" :disabled="isBusy" @click="cancel">لغو سفارش</button>
       </aside>
     </div>
   </div>
@@ -120,8 +120,7 @@ address a { width: max-content; color: var(--brand); }
 .tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: #fff; font-size: 14px; font-weight: 600; }
 .tools button:hover { background: var(--ink); color: #fff; }
 .times { font-size: 14px; color: var(--muted); }
-.cancel { justify-self: start; min-height: 44px; color: var(--danger); font-weight: 600; }
-.cancel:hover { text-decoration: underline; }
+.cancel { --link: var(--danger); justify-self: start; }
 @media (max-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .next { flex-direction: column; align-items: stretch; } form.next button { margin-top: 0; } .items li { grid-template-columns: auto minmax(0, 1fr); } .quantity { grid-column: 2; } .items li > b { grid-column: 2; text-align: start; } }
 /* only the parcel's label goes on paper */

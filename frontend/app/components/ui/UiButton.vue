@@ -2,7 +2,7 @@
 const { to, href, tone = 'ink', type = 'button' } = defineProps<{
   to?: string
   href?: string
-  tone?: 'ink' | 'white' | 'brand' | 'accent' | 'quiet'
+  tone?: 'ink' | 'white' | 'brand' | 'accent' | 'outline'
   type?: 'button' | 'submit'
 }>()
 const link = resolveComponent('NuxtLink')
@@ -18,7 +18,7 @@ const attributes = computed(() => (to ? { to } : href ? { href } : { type }))
 .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: var(--control, 50px); padding: 6px 24px; border-radius: var(--round-control);
-  font-weight: 700; font-size: 15px; white-space: nowrap; transition: background 0.15s, color 0.15s;
+  font-weight: 700; font-size: 15px; white-space: nowrap; transition: background 0.15s, color 0.15s, border-color 0.15s, scale 0.12s;
 }
 .ink { background: var(--ink); color: #fff; }
 .ink:hover { background: var(--brand); }
@@ -28,6 +28,6 @@ const attributes = computed(() => (to ? { to } : href ? { href } : { type }))
 .brand:hover { background: var(--ink); }
 .accent { background: var(--accent); color: var(--ink); }
 .accent:hover { background: #fff; }
-.quiet { padding-inline: 8px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; text-decoration-color: var(--accent); }
-.quiet:hover { color: var(--brand); }
+.outline { border: 1px solid var(--edge-field); }
+.outline:hover { border-color: var(--ink); background: var(--surface); }
 </style>

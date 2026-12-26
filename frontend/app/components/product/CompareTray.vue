@@ -17,7 +17,7 @@ const clear = () => [...compare.slugs].forEach(compare.toggle)
       </ul>
       <p>{{ compare.slugs.length < 2 ? 'یکی دیگر هم انتخاب کن تا کنار هم ببینی.' : `${formatNumber(compare.slugs.length)} کالا انتخاب کرده‌ای.` }}</p>
       <UiButton v-if="compare.slugs.length > 1" to="/compare" tone="accent">مقایسه کن</UiButton>
-      <button type="button" class="clear" @click="clear">پاک کردن</button>
+      <button type="button" class="link" @click="clear">پاک کردن</button>
     </aside>
   </Transition>
 </template>
@@ -29,7 +29,7 @@ li { position: relative; width: 60px; height: 60px; padding: 5px; border-radius:
 li button { position: absolute; top: -10px; left: -10px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 4px; background: var(--accent); color: var(--ink); }
 li button::after { content: ''; position: absolute; inset: -9px; }
 p { margin-inline-end: auto; font-size: 15px; }
-.clear { min-height: 44px; font-size: 14px; text-decoration: underline; text-underline-offset: 5px; }
+.link { --link: currentColor; margin-inline: 0; font-size: 14px; }
 .tray-enter-active, .tray-leave-active { transition: transform 0.25s; }
 .tray-enter-from, .tray-leave-to { transform: translateY(100%); }
 @media (max-width: 640px) { .tray { gap: 10px 12px; flex-wrap: wrap; } ul { flex: 1; } li { width: 48px; height: 48px; } p { order: 3; flex-basis: 100%; font-size: 14px; } }

@@ -16,7 +16,7 @@ defineProps<{ title: string, text?: string, back?: { to: string, label: string }
 
 <style scoped>
 header { margin-bottom: 20px; }
-.pinned { position: sticky; z-index: 6; top: var(--bar); margin-bottom: 14px; padding-block: 10px 12px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.pinned { position: sticky; z-index: 6; top: var(--bar); margin-bottom: 14px; padding-block: 10px 12px; background: var(--paper); }
 .back { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; color: var(--muted); }
 .back:hover { color: var(--brand); }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }

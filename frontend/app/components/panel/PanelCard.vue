@@ -19,10 +19,9 @@ const { tone = 'surface' } = defineProps<{ title?: string, icon?: PanelIconName,
 .card { min-width: 0; padding: 22px 24px 24px; border-radius: var(--round-m); }
 .surface { background: var(--surface); }
 .tint { background: var(--tint); }
-.accent { background: var(--accent); --icon-fill: #fff; }
-.ink { background: var(--ink); color: #fff; }
+.accent { background: var(--accent); --icon-fill: #fff; --link: currentColor; }
+.ink { background: var(--ink); --link: currentColor; color: #fff; }
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-header :deep(a) { font-weight: 700; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 h2 { display: flex; align-items: center; gap: 10px; }
 p { font-size: 14px; }
 .surface p, .tint p { color: var(--muted); }

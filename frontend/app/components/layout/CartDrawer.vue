@@ -10,7 +10,7 @@ const lines = computed(() => cart.quote?.lines ?? [])
         <h2>سبد خرید</h2>
         <button type="button" class="icon" aria-label="بستن سبد" @click="cart.isOpen = false"><UiIcon name="close" :size="22" /></button>
       </header>
-      <p v-if="cart.failed" class="note" role="alert">قیمت‌ها به‌روز نشد. <button type="button" @click="cart.reprice()">دوباره</button></p>
+      <p v-if="cart.failed" class="note" role="alert">قیمت‌ها به‌روز نشد. <button type="button" class="link" @click="cart.reprice()">دوباره</button></p>
       <ul v-if="lines.length">
         <li v-for="{ product, quantity, total, color, size } in lines" :key="[product.slug, color, size].join()">
           <span class="picture"><ProductPicture :image="product.images[0]" alt="" /></span>
@@ -45,13 +45,13 @@ h2 { font-size: 21px; }
 .icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
 .icon:hover:enabled { background: var(--tint); }
 ul { flex: 1; overflow-y: auto; margin-block: 10px; }
-li { display: flex; gap: 16px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+li { display: flex; gap: 16px; padding-block: 12px; }
 .picture { flex: 0 0 92px; height: 100px; padding: 8px; background: var(--surface); border-radius: var(--round-s); }
 .choice { color: var(--muted); }
 li > div { flex: 1; display: grid; gap: 4px; font-size: 15px; }
 .empty { flex: 1; display: grid; place-content: center; justify-items: center; gap: 18px; }
 .note { margin-top: 10px; padding: 8px 16px; border-radius: var(--round-s); background: var(--accent-tint); }
-.note button { font-weight: 700; text-decoration: underline; min-height: 44px; }
+.note button { margin-inline: 0; }
 footer { display: grid; gap: 18px; }
 dl { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
 </style>

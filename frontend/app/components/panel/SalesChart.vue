@@ -113,7 +113,8 @@ circle.before { fill: #9fc3c8; }
 .tip div { display: flex; justify-content: space-between; gap: 10px; }
 .tip .day, .tip dd { color: var(--ink); font-weight: 700; }
 details { margin-top: 4px; }
-summary { width: max-content; min-height: 36px; font-size: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 6px; }
+summary { width: max-content; min-height: 44px; margin-inline: -12px; padding: 9px 12px; border-radius: var(--round-control); font-size: 14px; font-weight: 700; cursor: pointer; }
+summary:hover { background: var(--ink-2); }
 .table { max-height: 240px; padding-inline: 14px; overflow-y: auto; border-radius: 10px; background: #fff; color: var(--ink); }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 6px 0; text-align: start; font-weight: 400; }

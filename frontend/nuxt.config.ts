@@ -27,6 +27,7 @@ export default defineNuxtConfig({
     '@fontsource/alexandria/arabic-700.css',
     '~/assets/css/tokens.css',
     '~/assets/css/base.css',
+    '~/assets/css/controls.css',
   ],
   router: { options: { hashMode: demo } },
   runtimeConfig: {

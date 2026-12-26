@@ -5,7 +5,7 @@
       <h2>راهنمایی برای خرید</h2>
       <p>بنویس کجا و چه فصلی می‌روی تا بگوییم چه لازم داری. اگر سفارش داده‌ای، وضعیتش را با کد سفارش ببین.</p>
       <UiButton to="/contact">پرسیدن از ما</UiButton>
-      <UiButton to="/track" tone="quiet">پیگیری سفارش</UiButton>
+      <UiButton to="/track" tone="outline">پیگیری سفارش</UiButton>
     </div>
   </section>
 </template>

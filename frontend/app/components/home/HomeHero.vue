@@ -15,11 +15,11 @@ const { status, key } = useStage(canvas, async (element) => {
 <template>
   <section class="page hero">
     <div class="intro">
-      <h1>کوله، کفش و چادر برای <mark>کوه</mark></h1>
+      <h1>کوله، کفش و چادر برای کوه</h1>
       <p>مشخصات هر کالا در صفحهٔ خودش نوشته شده و بعضی‌ها را می‌شود از هر طرف چرخاند.</p>
       <div class="actions">
         <UiButton to="/shop">دیدن کالاها</UiButton>
-        <UiButton to="/about" tone="quiet">دربارهٔ ما</UiButton>
+        <UiButton to="/about" tone="outline">دربارهٔ ما</UiButton>
       </div>
     </div>
     <UiStepped class="panel" lower="45%" :drop="236" :from="900" />
@@ -38,36 +38,37 @@ const { status, key } = useStage(canvas, async (element) => {
 </template>
 
 <style scoped>
-/* the hiker and the peak stand in front of one big stepped shape, and the new goods lie at their feet */
+/* the hiker and the peak stand in front of one big stepped shape, and the new goods lie at their feet.
+   Nothing fades out: the peak ends where the shape does, and its left end is behind the hiker */
 .hero { --top: 176px; position: relative; height: 770px; margin-top: 4px; isolation: isolate; }
 .panel { inset: var(--top) 0 0; }
 .intro { position: absolute; top: 66px; right: 0; width: 42%; }
 h1 { font-size: clamp(29px, 3.2vw, 46px); font-weight: 700; line-height: 1.7; }
-mark { color: inherit; background: linear-gradient(transparent 58%, var(--tint) 58% 92%, transparent 92%); }
 .intro p { margin: 10px 0 22px; max-width: 46ch; color: var(--muted); font-size: 17px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px 18px; }
-.mountain { position: absolute; left: 0; top: 0; width: 55%; height: 660px; mask: linear-gradient(#000 58%, transparent 88%), linear-gradient(90deg, transparent, #000 14% 84%, transparent); mask-composite: intersect; }
+.mountain { position: absolute; left: 0; top: 0; width: 55%; height: 100%; clip-path: inset(0 0 0 28%); }
 .mountain canvas { width: 100%; height: 100%; cursor: grab; opacity: 0; transition: opacity 0.8s; touch-action: pan-y; }
 .mountain canvas:active { cursor: grabbing; }
 .mountain.ready canvas { opacity: 1; }
 .mountain img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.hiker { position: absolute; left: 1%; bottom: 0; height: 712px; width: auto; max-width: none; pointer-events: none; mask: linear-gradient(#000 80%, transparent 97%); }
+.hiker { position: absolute; left: 1%; bottom: 0; height: 712px; width: auto; max-width: none; pointer-events: none; }
 .fresh { position: absolute; inset: auto 22px 10px; }
 .fresh h2 { margin-bottom: 14px; font: 700 18px/1.6 var(--text); }
 .fresh > ul { --item: calc((100% - 48px) / 4); --item-gap: 16px; }
 
 @media (max-width: 1180px) { .fresh > ul { --item: minmax(250px, 1fr); } }
+/* on a narrow screen the scene is a picture of its own, with the goods below it */
 @media (max-width: 960px) {
-  .hero { height: auto; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .hero { height: auto; display: grid; grid-template: auto auto auto / minmax(0, 1fr); }
   .intro { position: static; width: auto; padding-block: 18px 0; }
-  .panel { inset: auto 0 0; height: 620px; border-radius: 34px; }
-  .mountain { position: relative; width: 100%; height: 480px; margin-top: -10px; }
-  .hiker { left: 0; bottom: 176px; height: 430px; }
-  .fresh { position: relative; inset: auto; margin-top: 26px; padding: 0 16px 8px; min-width: 0; }
+  .panel, .hiker { grid-area: 2 / 1 / 3 / 2; }
+  .panel { inset: 60px 0 0; border-radius: 34px; }
+  .mountain { position: relative; grid-area: 2 / 1; width: min(100%, 640px); height: 480px; clip-path: inset(0 0 0 28% round 0 0 34px); }
+  .hiker { left: max(2%, 100% - 620px); height: 440px; }
+  .fresh { position: relative; inset: auto; margin-top: 26px; min-width: 0; --mini: var(--surface); }
 }
 @media (max-width: 560px) {
-  .mountain { height: 400px; }
-  .hiker { height: 350px; left: -8px; }
-  .panel { height: 540px; }
+  .mountain { height: 380px; }
+  .hiker { height: 352px; left: -4px; }
 }
 </style>
