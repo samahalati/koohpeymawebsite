@@ -37,10 +37,15 @@ class CategorySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Category
-        fields = ["slug", "name", "image", "picture", "product_count", "stories"]
+        fields = ["slug", "name", "icon", "image", "picture", "product_count", "stories"]
 
     def get_picture(self, category) -> str | None:
         return default_storage.url(category.picture) if category.picture else None
+
+
+class PriceRangeSerializer(serializers.Serializer):
+    lowest = serializers.IntegerField()
+    highest = serializers.IntegerField()
 
 
 class CategoryLinkSerializer(serializers.ModelSerializer):

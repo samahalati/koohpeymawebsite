@@ -6,6 +6,7 @@ export class HttpGateway implements ShopGateway {
   constructor(private readonly api: ApiClient) {}
 
   categories() { return this.api.get<Shop.Category[]>('categories') }
+  priceRange() { return this.api.get<Shop.PriceRange>('products/price-range') }
   products(query: Shop.ProductQuery = {}) { return this.api.get<Shop.Page<Shop.ProductCard>>('products', query) }
   product(slug: string) { return this.api.get<Shop.Product>(`products/${slug}`) }
   reviews(slug: string) { return this.api.get<Shop.Review[]>(`products/${slug}/reviews`) }

@@ -128,7 +128,7 @@ class CategoryFormSerializer(PersianModelSerializer):
 
     class Meta:
         model = Category
-        fields = ["id", "slug", "name", "position", "image", "stories", "product_count"]
+        fields = ["id", "slug", "name", "icon", "position", "image", "stories", "product_count"]
 
 
 class PackedItemSerializer(serializers.ModelSerializer):

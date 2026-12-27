@@ -1,11 +1,13 @@
 <script setup lang="ts">
 import type { PanelCategory, PhotoDraft } from '~/types/panel'
+import { GEAR_NAMES } from '~/panel/gear'
+import type { IconName } from '~/utils/icons'
 
 const { category, position } = defineProps<{ category?: PanelCategory, position: number }>()
 const emit = defineEmits<{ saved: [category?: PanelCategory], close: [] }>()
 
 const { $panel } = useNuxtApp(), toast = useToastStore(), { ask } = useConfirm(), { attempt } = useAttempt()
-const fields = reactive({ name: category?.name ?? '', slug: category?.slug ?? '' }), place = ref(position + 1)
+const fields = reactive({ name: category?.name ?? '', slug: category?.slug ?? '', icon: category ? gearIcon(category) as string : '' }), place = ref(position + 1)
 const url = ref(category?.image ?? ''), file = ref<File>()
 const stories = ref<PhotoDraft[]>(category?.stories.map(story => ({ ...story })) ?? [])
 const { isChanged, mark } = useUnsaved(() => [fields, place.value, url.value, stories.value])
@@ -44,6 +46,12 @@ const prepare = async (chosen: File) => ({ file: chosen, caption: '' })
           <PanelNumber v-model="place" label="جای دسته از راست" :max="99" :error="refusals.position" />
         </div>
       </div>
+      <fieldset>
+        <legend>آیکون</legend>
+        <div class="shapes">
+          <button v-for="(name, shape) in GEAR_NAMES" :key="shape" type="button" :title="name" :aria-label="name" :aria-pressed="fields.icon === shape" @click="fields.icon = shape"><UiIcon :name="shape as IconName" :size="24" /></button>
+        </div>
+      </fieldset>
       <fieldset v-if="category">
         <legend>استوری</legend>
         <PhotoEditor v-model="stories" :prepare="prepare" hint="عمودی، ۹ به ۱۶" tall captions />
@@ -65,6 +73,10 @@ form { gap: 26px; }
 .texts { min-width: 0; align-content: start; }
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
+.shapes { display: flex; flex-wrap: wrap; gap: 6px; }
+.shapes button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-l); background: #fff; }
+@media (hover: hover) { .shapes button:hover { background: var(--tint-deep); } }
+.shapes [aria-pressed='true'], .shapes [aria-pressed='true']:hover { background: var(--brand); color: #fff; }
 .error { color: var(--danger); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .row button:not(.button) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 16px; font-weight: 600; }

@@ -3,7 +3,7 @@
 const { items, size = 'card', most = 6 } = defineProps<{ items: readonly T[], label: string, size?: 'story' | 'card' | 'mini' | 'wide', most?: number }>()
 defineSlots<{ default(props: { item: T }): unknown }>()
 
-/** A finger, the wheel, the keyboard and the bar underneath scroll it by themselves; this lets a mouse pull it too. */
+/** A finger, the wheel, the keys and the two arrows scroll it; this lets a mouse pull it too. */
 const track = useTemplateRef<HTMLElement>('track'), isPulled = ref(false), isLoose = ref(false)
 let from = 0, start = 0, isDown = false
 
@@ -42,49 +42,50 @@ const swallow = (event: MouseEvent) => {
 </script>
 
 <template>
-  <div class="carousel" :class="size">
+  <div class="carousel" :class="size" :style="{ '--most': most }">
     <ul
-      ref="track" :class="{ loose: isLoose }" :style="{ '--most': most }" :aria-label="label" tabindex="0"
+      ref="track" :class="{ loose: isLoose }" :aria-label="label" tabindex="0"
       @pointerdown="press" @pointermove="pull" @pointerup="release" @pointerleave="release" @click.capture="swallow" @dragstart.prevent
     >
       <li v-for="item in items" :key="item.slug">
         <slot :item="item" />
       </li>
     </ul>
+    <UiArrows :row="track" :count="items.length" />
   </div>
 </template>
 
 <style scoped>
 /* A row shows whole items only, at any width: --fit is how many of them have room in the row itself, not in the window.
    What is left over scrolls in, and after a resize the row still begins with a whole item */
-.carousel { container-type: inline-size; min-width: 0; }
+.carousel { container-type: inline-size; position: relative; min-width: 0; }
+.carousel > * { --between: max(10px, 16 * var(--u)); --row: min(var(--fit), var(--most)); --item: calc((100cqi - (var(--row) - 1) * var(--between)) / var(--row)); }
 ul {
-  --between: max(10px, 16 * var(--u)); --row: min(var(--fit), var(--most));
-  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--row) - 1) * var(--between)) / var(--row)); gap: var(--between);
-  overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px;
-  scrollbar-width: thin; scrollbar-color: var(--bar, var(--tint-deep)) transparent;
+  display: grid; grid-auto-flow: column; grid-auto-columns: var(--item); gap: var(--between);
+  overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; scrollbar-width: none;
 }
 .loose { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 li { scroll-snap-align: start; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); }
 
-.card ul { --fit: 2; }
-@container (width >= 310px) { .card ul { --fit: 3; } }
-@container (width >= 500px) { .card ul { --fit: 4; } }
-@container (width >= 650px) { .card ul { --fit: 5; } }
-@container (width >= 790px) { .card ul { --fit: 6; } }
-.wide ul { --fit: 2; }
-@container (width >= 520px) { .wide ul { --fit: 3; } }
-@container (width >= 700px) { .wide ul { --fit: 4; } }
-.mini ul { --between: calc(10 * var(--f)); --fit: 1; padding-bottom: 8px; }
-@container (width >= 370px) { .mini ul { --fit: 2; } }
-@container (width >= 560px) { .mini ul { --fit: 3; } }
-.story ul { --between: calc(8 * var(--f)); --fit: 4; padding-bottom: 4px; scrollbar-width: none; }
-@container (width >= 400px) { .story ul { --fit: 5; } }
-@container (width >= 480px) { .story ul { --fit: 6; } }
-@container (width >= 560px) { .story ul { --fit: 7; } }
-@container (width >= 640px) { .story ul { --fit: 8; } }
-@container (width >= 720px) { .story ul { --fit: 9; } }
-@container (width >= 800px) { .story ul { --fit: 10; } }
-@container (width >= 880px) { .story ul { --fit: 12; } }
-@container (width >= 1020px) { .story ul { --fit: 14; } }
+/* the arrows stand on the pictures; on a card below its two marks */
+.card > * { --middle: 95px; --fit: 2; }
+@container (width >= 310px) { .card > * { --fit: 3; } }
+@container (width >= 500px) { .card > * { --fit: 4; } }
+@container (width >= 650px) { .card > * { --fit: 5; } }
+@container (width >= 790px) { .card > * { --fit: 6; } }
+.wide > * { --middle: calc(0.3 * var(--item)); --fit: 2; }
+@container (width >= 520px) { .wide > * { --fit: 3; } }
+@container (width >= 700px) { .wide > * { --fit: 4; } }
+.mini > * { --between: calc(10 * var(--f)); --fit: 1; }
+@container (width >= 370px) { .mini > * { --fit: 2; } }
+@container (width >= 560px) { .mini > * { --fit: 3; } }
+.story > * { --middle: max(28px, 32 * var(--u)); --between: calc(8 * var(--f)); --fit: 4; }
+@container (width >= 400px) { .story > * { --fit: 5; } }
+@container (width >= 480px) { .story > * { --fit: 6; } }
+@container (width >= 560px) { .story > * { --fit: 7; } }
+@container (width >= 640px) { .story > * { --fit: 8; } }
+@container (width >= 720px) { .story > * { --fit: 9; } }
+@container (width >= 800px) { .story > * { --fit: 10; } }
+@container (width >= 880px) { .story > * { --fit: 12; } }
+@container (width >= 1020px) { .story > * { --fit: 14; } }
 </style>

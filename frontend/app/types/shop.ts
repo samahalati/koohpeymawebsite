@@ -1,6 +1,6 @@
 /** Shapes of the Django API. They mirror the serializers in backend/apps. */
 export interface CategoryLink { slug: string, name: string }
-export interface Category extends CategoryLink { image: string, picture: string | null, product_count: number, stories: { image: string, caption: string }[] }
+export interface Category extends CategoryLink { icon: string, image: string, picture: string | null, product_count: number, stories: { image: string, caption: string }[] }
 export interface ProductImage { url: string, is_cutout: boolean }
 
 export interface ProductCard {
@@ -30,11 +30,14 @@ export interface ProductQuery {
   on_sale?: boolean
   weekly_offer?: boolean
   has_3d?: boolean
+  min_price?: number
   max_price?: number
   slugs?: string
   page?: number
   page_size?: number
 }
+/** The cheapest and the dearest thing in the shop, for the ends of the price filter. */
+export interface PriceRange { lowest: number, highest: number }
 export interface Page<T> { count: number, page: number, pages: number, results: T[] }
 
 export interface Review { id: number, author: string, rating: number, body: string, created_at: string }

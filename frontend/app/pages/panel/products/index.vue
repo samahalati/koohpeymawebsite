@@ -21,7 +21,7 @@ const stockOf = ({ stock }: ProductRow) => (stock ? `${formatNumber(stock)} در
     <UiFilters :count="data ? `${formatNumber(data.count)} کالا` : ''" :is-filtered="!!(query.state || query.category)" @clear="change({ state: undefined, category: undefined })">
       <PanelSearch :value="query.search as string" label="نام یا نوع کالا" @search="change({ search: $event })" />
       <UiPick label="وضعیت" all="همهٔ وضعیت‌ها" :options="STATES" :chosen="state" @pick="change({ state: $event })" />
-      <UiPick label="دسته" all="همهٔ دسته‌ها" :options="categories.map(({ slug, name }) => ({ value: slug, label: name }))" :chosen="category" @pick="change({ category: $event })" />
+      <UiPick label="دسته" all="همهٔ دسته‌ها" :options="categories.map(category => ({ value: category.slug, label: category.name, icon: gearIcon(category) }))" :chosen="category" @pick="change({ category: $event })" />
     </UiFilters>
     <PanelTiles v-slot="{ row }" :page="data" :row-key="row => row.id" label="کالاها" :most="5" :least="130" :is-busy="isBusy" :error="error" @turn="change({ page: $event })" @retry="refresh()">
       <article :class="{ hidden: !row.is_active }">
@@ -56,7 +56,7 @@ article { position: relative; min-width: 0; padding: 10px 10px 14px; border-radi
 h2, p, .price, footer { padding-inline: 6px; }
 h2 { margin-top: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round-l); }
-p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--size-s); color: var(--muted); }
+p { font-size: var(--size-s); color: var(--muted); }
 .price { display: block; margin-block: 6px; font-size: var(--size-l); }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; font-size: var(--size-s); color: var(--muted); }
 .few { font-weight: 700; color: var(--accent-ink); }

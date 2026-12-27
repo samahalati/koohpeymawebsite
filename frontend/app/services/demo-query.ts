@@ -8,6 +8,7 @@ export function matches(product: Product, query: ProductQuery) {
     && (!query.on_sale || product.discount_percent > 0)
     && (!query.weekly_offer || !!product.offer_ends_at)
     && (!query.has_3d || product.has_3d)
+    && (!query.min_price || product.final_price >= query.min_price)
     && (!query.max_price || product.final_price <= query.max_price)
     && (!query.slugs || query.slugs.split(',').includes(product.slug))
     && normalize(query.search ?? '').split(' ').every(word => text.includes(word))

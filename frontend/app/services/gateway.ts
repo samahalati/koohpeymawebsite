@@ -4,6 +4,7 @@ import type * as Shop from '~/types/shop'
 export interface ShopGateway {
   categories(): Promise<Shop.Category[]>
   products(query?: Shop.ProductQuery): Promise<Shop.Page<Shop.ProductCard>>
+  priceRange(): Promise<Shop.PriceRange>
   product(slug: string): Promise<Shop.Product>
   reviews(slug: string): Promise<Shop.Review[]>
   addReview(slug: string, review: Shop.ReviewInput): Promise<Shop.Review>

@@ -94,7 +94,7 @@ export interface PanelStory { id: number, url: string, caption: string }
 /** One photo in an editor: stored (`id`) or just chosen (`file`). Its place in the list is its place in the shop. */
 export interface PhotoDraft { id?: number, file?: File, url: string, is_cutout?: boolean, caption?: string }
 
-export interface CategoryFields { name: string, slug: string, position: number }
+export interface CategoryFields { name: string, slug: string, icon: string, position: number }
 export interface PanelCategory extends CategoryFields { id: number, image: string, product_count: number, stories: PanelStory[] }
 
 export interface ArticleFields { title: string, slug: string, excerpt: string, body: string, published_at: string }

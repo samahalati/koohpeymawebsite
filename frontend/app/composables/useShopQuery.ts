@@ -12,6 +12,7 @@ export function useShopQuery() {
     category: text('category'),
     search: text('search'),
     ordering: (text('ordering') ?? '-newest') as ProductQuery['ordering'],
+    min_price: Number(text('min_price')) || undefined,
     max_price: Number(text('max_price')) || undefined,
     page: Math.max(1, Number(text('page')) || 1),
     page_size: PAGE_SIZE,

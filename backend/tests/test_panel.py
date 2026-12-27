@@ -231,11 +231,12 @@ def test_orders_and_customers_are_found_by_name_or_phone(staff):
 
 def test_category_with_stories(staff, api):
     assert staff.post("/api/panel/categories", {"name": "اجاق", "slug": "stoves"}).status_code == 400
-    made = staff.post("/api/panel/categories", {"name": "اجاق", "slug": "stoves", "file": picture()})
+    made = staff.post("/api/panel/categories", {"name": "اجاق", "slug": "stoves", "icon": "cooking", "file": picture()})
     assert made.status_code == 201, made.json()
     url = f"/api/panel/categories/{made.json()['id']}"
     layout = json.dumps([{"file": 0, "caption": "کپسول را سرد نگه دار"}])
     assert staff.put(f"{url}/stories", {"layout": layout, "files": [picture()]}).status_code == 200
+    assert api.get("/api/categories").json()[-1]["icon"] == "cooking"
     assert api.get("/api/categories").json()[-1]["stories"][0]["caption"] == "کپسول را سرد نگه دار"
     assert staff.delete(url).status_code == 204
 

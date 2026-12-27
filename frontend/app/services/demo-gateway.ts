@@ -22,6 +22,11 @@ export class DemoGateway implements ShopGateway {
     return paged(sorted((await this.shown()).filter(product => matches(product, query)), query.ordering), query)
   }
 
+  async priceRange() {
+    const prices = (await this.shown()).map(product => product.final_price)
+    return prices.length ? { lowest: Math.min(...prices), highest: Math.max(...prices) } : { lowest: 0, highest: 0 }
+  }
+
   async product(slug: string) {
     const product = this.found((await this.shown()).find(each => each.slug === slug)), reviews = this.store.reviewsOf(slug)
     if (!reviews.length) return product

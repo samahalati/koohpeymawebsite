@@ -26,6 +26,16 @@ def test_filters_and_order_use_the_final_price(api, make_product):
     make_product("dear", price=1_500_000)
     assert slugs(api.get("/api/products?ordering=price")) == ["cheap", "dear"]
     assert slugs(api.get("/api/products?max_price=1200000")) == ["cheap"]
+    assert slugs(api.get("/api/products?min_price=1200000")) == ["dear"]
+    assert slugs(api.get("/api/products?min_price=1000000&max_price=1500000&ordering=price")) == ["cheap", "dear"]
+
+
+def test_ends_of_the_price_filter(api, make_product):
+    assert api.get("/api/products/price-range").json() == {"lowest": 0, "highest": 0}
+    make_product("cheap", price=2_000_000, discount_percent=50)
+    make_product("dear", price=1_500_000)
+    make_product("hidden", price=9_000_000, is_active=False)
+    assert api.get("/api/products/price-range").json() == {"lowest": 1_000_000, "highest": 1_500_000}
 
 
 def test_search_accepts_arabic_letters(api, make_product):

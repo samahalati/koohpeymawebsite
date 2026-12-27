@@ -10,6 +10,9 @@ class Category(models.Model):
     name = models.CharField("نام", max_length=60)
     slug = models.SlugField("نشانی", unique=True)
     image = models.ImageField("عکس دایره‌ای", upload_to="categories")
+    icon = models.SlugField(
+        "آیکون", max_length=30, blank=True, db_index=False, help_text="نام یکی از شکل‌های فروشگاه؛ در پنل انتخاب می‌شود."
+    )
     position = models.PositiveSmallIntegerField("ترتیب", default=0)
 
     objects = CategoryQuerySet.as_manager()

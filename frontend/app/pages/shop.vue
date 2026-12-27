@@ -2,20 +2,22 @@
 type Flag = 'on_sale' | 'weekly_offer' | 'has_3d'
 const ORDERS = [{ value: '-popular', label: 'پرفروش‌ترین' }, { value: 'price', label: 'ارزان‌ترین' }, { value: '-price', label: 'گران‌ترین' }] as const
 const FLAGS: { value: Flag, label: string }[] = [{ value: 'on_sale', label: 'تخفیف‌دار' }, { value: 'weekly_offer', label: 'پیشنهاد این هفته' }, { value: 'has_3d', label: 'نمای سه‌بعدی' }]
-const PRICES = [2, 5, 10, 15].map(millions => ({ value: millions * 1_000_000, label: `تا ${formatNumber(millions)} میلیون` }))
+const PRICE_STEP = 100_000
 
 const { $shop } = useNuxtApp()
 const { data: categories } = useCategories()
 const { query, change } = useShopQuery()
+const { data: prices } = useAsyncData('price-range', () => $shop.priceRange())
+const ends = computed(() => (prices.value?.highest ? roundEnds(prices.value.lowest, prices.value.highest, PRICE_STEP) : undefined))
 const { data, error, status, refresh } = await useAsyncData('shop', () => $shop.products(query.value), { watch: [query] })
 
 const title = computed(() => (query.value.search ? `جستجوی «${query.value.search}»` : categories.value.find(({ slug }) => slug === query.value.category)?.name ?? 'فروشگاه'))
-const kinds = computed(() => categories.value.map(({ slug, name, product_count: count }) => ({ value: slug, label: name, note: formatNumber(count) })))
+const kinds = computed(() => categories.value.map(category => ({ value: category.slug, label: category.name, note: formatNumber(category.product_count), icon: gearIcon(category) })))
 const flags = computed(() => FLAGS.filter(({ value }) => query.value[value]).map(({ value }) => value))
-const isFiltered = computed(() => !!(query.value.category || query.value.max_price || flags.value.length))
+const isFiltered = computed(() => !!(query.value.category || query.value.min_price || query.value.max_price || flags.value.length))
 const NO_FLAGS = { on_sale: undefined, weekly_offer: undefined, has_3d: undefined }
 const pickFlag = (flag?: Flag) => change(flag ? { [flag]: !query.value[flag] } : NO_FLAGS)
-const clear = () => change({ category: undefined, max_price: undefined, ...NO_FLAGS })
+const clear = () => change({ category: undefined, min_price: undefined, max_price: undefined, ...NO_FLAGS })
 async function goTo(page: number) {
   await change({ page })
   scrollTo({ top: 0, behavior: 'smooth' })
@@ -27,7 +29,7 @@ async function goTo(page: number) {
     <PageTitle :title="title" />
     <UiFilters :count="data ? `${formatNumber(data.count)} کالا` : ''" :is-filtered="isFiltered" @clear="clear">
       <UiPick label="دسته" all="همهٔ دسته‌ها" :options="kinds" :chosen="query.category" @pick="change({ category: $event })" />
-      <UiPick label="قیمت" all="هر قیمتی" :options="PRICES" :chosen="query.max_price" @pick="change({ max_price: $event })" />
+      <UiRange v-if="ends" label="قیمت" :min="ends.min" :max="ends.max" :step="PRICE_STEP" :chosen="{ from: query.min_price, to: query.max_price }" @pick="change({ min_price: $event.from, max_price: $event.to })" />
       <UiPick label="ویژگی" all="همه" :options="FLAGS" :chosen="flags" multiple @pick="pickFlag" />
       <template #end><UiPick label="مرتب‌سازی" all="جدیدترین" :options="ORDERS" :chosen="query.ordering" @pick="change({ ordering: $event })" /></template>
     </UiFilters>

@@ -48,7 +48,7 @@ async function save() {
   if (!await submit()) return
   toast.show('کالا ذخیره شد')
   // the shop's own pages fetch the new version when they are opened next
-  clearNuxtData(key => key === 'home' || key === 'categories' || key === 'shop' || key === `product-${fields.value.slug}`)
+  clearNuxtData(key => key === 'home' || key === 'categories' || key === 'shop' || key === 'price-range' || key === `product-${fields.value.slug}`)
   void refreshNuxtData('panel-todo')
   if (param === 'new') await navigateTo(`/panel/products/${id.value}`, { replace: true })
 }

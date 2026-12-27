@@ -1,14 +1,17 @@
 <script setup lang="ts">
+import type { IconName } from '~/utils/icons'
+
 const { $shop } = useNuxtApp(), { demo, shop } = useRuntimeConfig().public
 /** A phone made of digits alone arrives from the environment as a number. */
 const phone = String(shop.phone)
 const session = useSessionStore(), { data: categories } = useCategories()
 const { data: goods } = useAsyncData('footer', async () => (await $shop.products({ ordering: '-popular', page_size: 3 })).results)
 
+type Link = [label: string, to: string, icon?: IconName]
 const columns = computed(() => [
-  { title: 'دسترسی سریع', links: [['خانه', '/'], ['فروشگاه', '/shop'], ['وبلاگ', '/blog'], ['درباره ما', '/about'], ['تماس با ما', '/contact']] },
-  { title: 'دسته‌بندی', links: categories.value.slice(0, 5).map(({ name, slug }) => [name, `/shop?category=${slug}`]) },
-  { title: 'خدمات مشتریان', links: [['پیگیری سفارش', '/track'], ['مقایسهٔ کالاها', '/compare'], ['نشان‌شده‌ها', '/wishlist'], [session.user?.is_staff ? 'پنل مدیریت' : 'حساب من', session.home]] },
+  { title: 'دسترسی سریع', links: [['خانه', '/'], ['فروشگاه', '/shop'], ['وبلاگ', '/blog'], ['درباره ما', '/about'], ['تماس با ما', '/contact']] as Link[] },
+  { title: 'دسته‌بندی', links: categories.value.slice(0, 5).map((category): Link => [category.name, `/shop?category=${category.slug}`, gearIcon(category)]) },
+  { title: 'خدمات مشتریان', links: [['پیگیری سفارش', '/track'], ['مقایسهٔ کالاها', '/compare'], ['نشان‌شده‌ها', '/wishlist'], [session.user?.is_staff ? 'پنل مدیریت' : 'حساب من', session.home]] as Link[] },
 ])
 /** The licence marks the shop has. The preview shows where they will stand. */
 const marks = [['نماد اعتماد', shop.enamad], ['ساماندهی', shop.samandehi]].filter(([, link]) => link || demo)
@@ -32,7 +35,7 @@ const CREDITS = [
       <div class="links">
         <nav v-for="column in columns" :key="column.title" :aria-label="column.title">
           <h2>{{ column.title }}</h2>
-          <NuxtLink v-for="[label, to] in column.links" :key="to" :to="to!">{{ label }}</NuxtLink>
+          <NuxtLink v-for="[label, to, icon] in column.links" :key="to" :to="to"><UiIcon v-if="icon" :name="icon" :size="16" />{{ label }}</NuxtLink>
         </nav>
       </div>
       <div class="side">
@@ -90,7 +93,7 @@ const CREDITS = [
 h2 { margin-bottom: 8px; font: 700 var(--size-s)/1.8 var(--text); }
 .links { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; }
 nav { display: grid; align-content: start; }
-nav a { min-height: 30px; display: flex; align-items: center; font-size: var(--size-s); color: var(--on-ink-2); white-space: nowrap; }
+nav a { min-height: 30px; display: flex; align-items: center; gap: 7px; font-size: var(--size-s); color: var(--on-ink-2); white-space: nowrap; }
 @media (hover: hover) { nav a:hover, .credits a:hover, .goods a:hover span, .call a:hover { color: #fff; } }
 
 .side { display: grid; grid-template-columns: minmax(min(158px, 48%), 1.1fr) minmax(0, 1fr) auto; gap: max(10px, 24 * var(--u)); align-items: start; }

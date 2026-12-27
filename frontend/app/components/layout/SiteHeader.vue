@@ -24,7 +24,7 @@ const isHere = (path: string, category?: string) => (route.path === path && rout
           <button type="button" class="nav-link" :aria-expanded="isListOpen" @click="isListOpen = !isListOpen">دسته‌ها<UiIcon name="down" :size="14" class="turn" /></button>
           <ul v-show="isListOpen" class="list">
             <li v-for="category in categories" :key="category.slug">
-              <NuxtLink :to="{ path: '/shop', query: { category: category.slug } }" class="nav-link" :aria-current="isHere('/shop', category.slug)"><UiIcon :name="gearIcon(category.slug)" :size="20" />{{ category.name }}<small>{{ formatNumber(category.product_count) }}</small></NuxtLink>
+              <NuxtLink :to="{ path: '/shop', query: { category: category.slug } }" class="nav-link" :aria-current="isHere('/shop', category.slug)"><UiIcon :name="gearIcon(category)" :size="20" />{{ category.name }}<small>{{ formatNumber(category.product_count) }}</small></NuxtLink>
             </li>
           </ul>
         </div>

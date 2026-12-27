@@ -106,7 +106,7 @@ export class DemoPanel implements PanelGateway {
 
   async saveCategory(fields: Panel.CategoryFields, image?: File, id?: number) {
     const { categories } = await this.store.catalogue(), { position, ...values } = fields
-    required(values)
+    required({ name: values.name, slug: values.slug })
     if (categories.some((each, i) => each.slug === values.slug && i + 1 !== id)) refuse('slug', 'دستهٔ دیگری همین نشانی را دارد.')
     if (!id && !image) throw new ShopError('عکس دسته را انتخاب کن.', { file: 'عکس دسته را انتخاب کن.' })
     const category = id ? found(categories[id - 1]) : { ...values, image: '', picture: null, product_count: 0, stories: [] }

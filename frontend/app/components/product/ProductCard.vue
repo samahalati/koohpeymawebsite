@@ -48,6 +48,7 @@ h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit;
 i { width: 13px; height: 13px; border-radius: var(--round-s); }
 footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; margin-top: auto; padding-top: 8px; }
 .add { position: relative; flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface); color: var(--brand); }
-.add::before { content: ''; position: absolute; inset: -4px; }
+/* a larger place to press, but not past the card's left edge: the last card would make its row scroll too far */
+.add::before { content: ''; position: absolute; inset: -4px -4px -4px 0; }
 @media (hover: hover) { .add:hover:enabled { background: var(--brand); color: #fff; } }
 </style>
