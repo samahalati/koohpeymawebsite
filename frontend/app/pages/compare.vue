@@ -48,12 +48,17 @@ async function buy(product: Product) {
 </template>
 
 <style scoped>
-.scroll { overflow-x: auto; }
+/* the goods are as wide as lets a whole number of them stand beside the names of the rows: four, or three on a phone */
+.scroll { --names: clamp(56px, 35px + 6.95vw, 130px); container-type: inline-size; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline-start: var(--names); }
+table { --row: 3; }
+@container (width >= 420px) { table { --row: 4; } }
 table { border-collapse: collapse; width: 100%; font-size: var(--size-m); }
-th, td { padding: calc(14 * var(--f)) max(7px, 18 * var(--u)); text-align: start; vertical-align: top; min-width: clamp(92px, 53px + 10vw, 190px); }
+th, td { padding: calc(14 * var(--f)) max(4px, 18 * var(--u)); text-align: start; vertical-align: top; min-width: min(190px, (100cqw - var(--names)) / var(--row)); }
+thead th { scroll-snap-align: start; }
 tbody tr { border-top: 1px solid var(--line); }
-tbody th, thead td { position: sticky; right: 0; min-width: clamp(62px, 35px + 6.95vw, 130px); width: clamp(62px, 35px + 6.95vw, 130px); background: var(--paper); font-weight: 600; }
+tbody th, thead td { position: sticky; right: 0; min-width: var(--names); width: var(--names); background: var(--paper); font-weight: 600; }
 thead th { position: relative; font-weight: 700; }
+.scroll .button { height: auto; min-height: var(--control); padding-block: 6px; padding-inline: max(10px, 20 * var(--u)); line-height: 1.4; white-space: normal; }
 .picture { display: block; height: max(84px, 130 * var(--u)); margin-bottom: 10px; }
 .picture :deep(img) { object-position: 100% 100%; }
 .drop { position: absolute; top: calc(8 * var(--u)); left: calc(8 * var(--u)); width: max(34px, 44 * var(--u)); height: max(34px, 44 * var(--u)); display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface); }

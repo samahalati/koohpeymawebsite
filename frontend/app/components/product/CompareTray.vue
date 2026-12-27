@@ -30,6 +30,8 @@ li button { position: absolute; top: -8px; left: -8px; width: max(20px, 26 * var
 li button::after { content: ''; position: absolute; inset: -5px; }
 p { min-width: 0; margin-inline-end: auto; font-size: var(--size-s); line-height: 1.6; }
 .link { --link: currentColor; margin-inline: 0; font-size: var(--size-s); }
+/* the photos beside the button say how many there are */
+@media (max-width: 420px) { ul { gap: 6px; margin: 0 0 0 auto; } li { width: 30px; height: 30px; padding: 3px; } .button { padding-inline: 10px; } .link { padding-inline: 4px; } p:has(+ .button) { display: none; } }
 .tray-enter-active, .tray-leave-active { transition: transform 0.25s; }
 .tray-enter-from, .tray-leave-to { transform: translateY(100%); }
 </style>

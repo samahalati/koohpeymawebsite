@@ -45,7 +45,7 @@ const isHere = (path: string, category?: string) => (route.path === path && rout
 .tool b { position: absolute; top: -4px; left: -4px; min-width: 19px; height: 19px; padding-inline: 5px; border-radius: var(--round-control); background: var(--accent); color: var(--on-accent); font-size: var(--size-s); line-height: 19px; text-align: center; }
 .find { flex: 0 1 330px; min-width: 0; }
 .wide { display: flex; align-items: center; gap: calc(4 * var(--u)); margin-inline: auto calc(18 * var(--u)); }
-.wide > .nav-link, .categories > .nav-link { gap: 6px; padding-inline: max(7px, 16 * var(--u)); }
+.wide > .nav-link, .categories > .nav-link { gap: 6px; padding-inline: max(5px, 16 * var(--u)); }
 .categories { position: relative; }
 .turn { transition: rotate 0.2s; }
 [aria-expanded='true'] .turn { rotate: 180deg; }

@@ -27,8 +27,7 @@
   --danger: #b02323;
   --danger-tint: #fdecec;
 
-  --display: 'Persian digits', Alexandria, 'Vazirmatn Variable', sans-serif;
-  --text: 'Vazirmatn Variable', sans-serif;
+  --text: 'Persian digits', 'Alan Sans', 'Vazirmatn Variable', sans-serif;
 
   /* One arrangement at every width: a smaller window makes everything smaller, it never moves a block. The two units of that are
      --u for pictures and distances, which shrink in step with the window, and --f for type and what can be pressed, which stop where a phone can still read and hit them.
@@ -51,7 +50,15 @@
   --lift: 0 4px 12px rgb(from var(--ink) r g b / 0.12); /* only for what floats over the page */
 }
 
-/* Alexandria draws Persian ۴ ۵ ۶ in the Arabic way, so digits come from Vazirmatn */
+/* The shop's letters. Their height and lines are set to those of Vazirmatn, which draws the digits and stands in while this loads */
+@font-face {
+  font-family: 'Alan Sans';
+  src: url('@fontsource-variable/alan-sans/files/alan-sans-arabic-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+  size-adjust: 96%; ascent-override: 106%; descent-override: 56%; line-gap-override: 0%;
+}
+/* digits in Vazirmatn's drawing, everywhere */
 @font-face {
   font-family: 'Persian digits';
   src: url('@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2') format('woff2');

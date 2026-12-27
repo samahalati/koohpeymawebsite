@@ -103,7 +103,7 @@ nav a { min-height: 30px; display: flex; align-items: center; font-size: var(--s
 .goods :deep(s), .goods :deep(b small) { color: var(--on-ink-2); }
 .map { position: relative; height: max(140px, 150 * var(--f)); border-radius: var(--round-l); overflow: hidden; background: var(--tint); }
 .map img { width: 100%; height: 100%; object-fit: cover; }
-.map .button { --control: 36px; position: absolute; right: calc(12 * var(--u)); bottom: calc(12 * var(--u)); padding-inline: max(8px, 18 * var(--u)); font-size: var(--size-s); }
+.map .button { --control: 36px; position: absolute; right: max(4px, 12 * var(--u)); bottom: max(4px, 12 * var(--u)); max-width: calc(100% - 8px); padding: 0 max(5px, 18 * var(--u)); text-align: center; font-size: var(--size-s); line-height: 1.4; white-space: normal; }
 .marks { display: grid; gap: 10px; }
 .marks li > * { padding-inline: 6px; text-align: center; width: max(62px, 86 * var(--u)); height: max(66px, 70 * var(--f)); display: grid; place-content: center; justify-items: center; gap: 4px; border-radius: var(--round-l); background: var(--ink-2); font-size: var(--size-s); line-height: 1.4; color: var(--on-ink); }
 

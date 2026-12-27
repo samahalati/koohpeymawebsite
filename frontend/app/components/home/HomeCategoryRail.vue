@@ -19,7 +19,7 @@ const circles = computed(() => stories.value.map(story => ({ ...story, isSeen: s
 
 <template>
   <nav class="page rail" aria-label="استوری دسته‌ها">
-    <UiCarousel :items="circles" label="استوری دسته‌ها">
+    <UiCarousel :items="circles" size="story" :most="circles.length" label="استوری دسته‌ها">
       <template #default="{ item }">
         <button type="button" class="circle" :class="[item.slug, { seen: item.isSeen }]" :aria-label="`استوری ${item.name}${item.isSeen ? '، دیده‌شده' : ''}`" @click="viewer?.open(item.slug, $event.currentTarget as HTMLElement)">
           <span><img :src="assetUrl(item.cover)" alt=""></span>{{ item.name }}
@@ -32,7 +32,6 @@ const circles = computed(() => stories.value.map(story => ({ ...story, isSeen: s
 
 <style scoped>
 .rail { margin-top: 14px; }
-.rail > ul { --item: minmax(max(64px, 72 * var(--u)), 1fr); --item-gap: calc(8 * var(--f)); scrollbar-width: none; padding-bottom: 4px; }
 .circle { display: grid; justify-items: center; align-content: start; gap: 5px; font-size: var(--size-s); white-space: nowrap; }
 /* a story not watched yet has a ring, as on Instagram; it goes away after the last photo. The photo keeps its size */
 .circle span { position: relative; width: max(56px, 64 * var(--u)); height: max(56px, 64 * var(--u)); padding: 4px; border-radius: 50%; }

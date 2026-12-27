@@ -13,8 +13,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource-variable/alan-sans": "^6.0.0",
     "@fontsource-variable/vazirmatn": "^5.3.1",
-    "@fontsource/alexandria": "^5.3.1",
     "@pinia/nuxt": "^1.0.4",
     "nuxt": "^4.7.1",
     "pinia": "^4.1.1",

@@ -30,7 +30,7 @@ const { status, key } = useStage(canvas, async (element) => {
     <img class="hiker" :src="assetUrl('/scenes/hiker.webp')" alt="کوهنوردی با کولهٔ بزرگ و کاپشن" fetchpriority="high">
     <div class="fresh">
       <h2>تازه‌رسیده‌ها</h2>
-      <UiCarousel :items="products" label="تازه‌رسیده‌ها">
+      <UiCarousel :items="products" size="mini" :most="3" label="تازه‌رسیده‌ها">
         <template #default="{ item }"><ProductMini :product="item" /></template>
       </UiCarousel>
     </div>
@@ -48,7 +48,7 @@ const { status, key } = useStage(canvas, async (element) => {
 .high { inset: calc(78 * var(--u)) auto 0 0; width: var(--side); border-radius: var(--round); }
 .low { inset: var(--step) 0 0; border-radius: 0 var(--round) var(--round); }
 .intro { position: absolute; bottom: calc(100% - var(--step)); right: 0; width: 42%; height: var(--step); display: flex; flex-direction: column; justify-content: center; }
-h1 { font: 700 var(--size-hero)/1.55 var(--display); }
+h1 { font: 800 var(--size-hero)/1.55 var(--text); }
 .intro p { margin: 6px 0 calc(16 * var(--f)); max-width: 42ch; color: var(--muted); font-size: clamp(12px, 11.2px + 0.27vw, 15px); }
 .mountain { position: absolute; left: 0; top: 0; width: var(--side); height: var(--step); overflow: hidden; }
 .mountain canvas { position: absolute; left: 0; top: 0; width: max(100%, 290px); max-width: none; height: calc(500 * var(--u)); min-height: 130%; cursor: grab; opacity: 0; transition: opacity 0.4s; touch-action: pan-y; }
@@ -59,5 +59,4 @@ h1 { font: 700 var(--size-hero)/1.55 var(--display); }
 .hiker { position: absolute; left: min(1%, 1vw - 26px + 2.2vw); top: 0; height: calc(560 * var(--u)); min-height: 100%; width: auto; max-width: none; pointer-events: none; }
 .fresh { position: absolute; inset: calc(var(--step) + 12 * var(--f)) calc(16 * var(--f)) auto 36%; }
 .fresh h2 { margin-bottom: 8px; font: 600 var(--size-m)/1.6 var(--text); }
-.fresh > ul { --item-gap: calc(10 * var(--f)); --item: max(150px, (100% - 2 * var(--item-gap)) / 3); padding-bottom: 8px; }
 </style>

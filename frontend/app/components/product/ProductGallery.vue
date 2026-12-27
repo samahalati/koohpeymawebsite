@@ -33,7 +33,7 @@ watch(() => [model.value?.stage, color] as const, ([stage, wanted], [, before]) 
       <ProductPicture v-else class="still" :image="product.images[shown]" :alt="name" />
     </div>
     <div class="row">
-      <ul v-if="product.images.length > 1 || product.has_3d" class="thumbs">
+      <ul v-if="product.images.length > 1 || product.has_3d" class="thumbs" :style="{ '--count': product.images.length + Number(product.has_3d) }">
         <li v-if="product.has_3d"><button type="button" aria-label="نمای سه‌بعدی" :aria-pressed="shown === '3d'" @click="shown = '3d'"><UiIcon name="turn" :size="28" /></button></li>
         <li v-for="(image, i) in product.images" :key="image.url">
           <button type="button" :aria-label="`عکس ${formatNumber(i + 1)}`" :aria-pressed="shown === i" @click="shown = i"><ProductPicture :image="image" alt="" /></button>
@@ -54,8 +54,9 @@ watch(() => [model.value?.stage, color] as const, ([stage, wanted], [, before]) 
 .tools button { width: var(--control); height: var(--control); display: grid; place-items: center; border-radius: var(--round-control); background: #fff; }
 @media (hover: hover) { .tools button:hover { background: var(--tint); } }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-.thumbs { display: flex; flex-wrap: wrap; gap: max(6px, 10 * var(--u)); }
-.thumbs button { width: max(46px, 76 * var(--u)); height: max(46px, 76 * var(--u)); display: grid; place-items: center; padding: calc(8 * var(--f)); border-radius: var(--round-l); background: var(--surface); }
+/* the small photos share one line and get smaller with it, instead of the last one falling to a line of its own */
+.thumbs { --between: max(6px, 10 * var(--u)); flex: 0 1 calc(var(--count) * (max(40px, 76 * var(--u)) + var(--between)) - var(--between)); display: grid; grid-template-columns: repeat(auto-fit, minmax(39px, 1fr)); gap: var(--between); }
+.thumbs button { width: 100%; aspect-ratio: 1; display: grid; place-items: center; padding: calc(8 * var(--f)); border-radius: var(--round-l); background: var(--surface); }
 @media (hover: hover) { .thumbs button:hover { background: var(--tint); } }
 .thumbs [aria-pressed='true'], .thumbs [aria-pressed='true']:hover { background: var(--tint-deep); }
 </style>

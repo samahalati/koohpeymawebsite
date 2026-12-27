@@ -23,8 +23,6 @@ export default defineNuxtConfig({
   },
   css: [
     '@fontsource-variable/vazirmatn/wght.css',
-    '@fontsource/alexandria/arabic-300.css',
-    '@fontsource/alexandria/arabic-700.css',
     '~/assets/css/tokens.css',
     '~/assets/css/base.css',
     '~/assets/css/controls.css',
