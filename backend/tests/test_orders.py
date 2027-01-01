@@ -132,3 +132,12 @@ def test_the_choice_is_kept_in_the_order_and_sizes_share_the_stock(api, shoe, cu
     assert [(item.color, item.size, item.quantity) for item in items] == [("آبی", "۴۲", 2), ("آبی", "۴۳", 1)]
     shoe.refresh_from_db()
     assert shoe.stock == 0
+
+
+def test_an_open_shop_is_warned_about_the_sandbox(settings):
+    from apps.orders.checks import real_gateway
+
+    settings.DEBUG = False
+    assert [warning.id for warning in real_gateway()] == ["orders.W001"]
+    settings.PAYMENT_GATEWAY = "apps.orders.payments.bank.BankGateway"
+    assert real_gateway() == []

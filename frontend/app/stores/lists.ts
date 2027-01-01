@@ -1,7 +1,8 @@
 /** Two lists of products kept in the browser: hearts and comparisons. They differ in name and size only. */
 function defineSlugList(name: string, limit: number) {
   return defineStore(name, () => {
-    const slugs = ref<string[]>([])
+    /** The server and the first picture of the page do not know yet what the browser keeps. */
+    const slugs = ref<string[]>([]), isKnown = ref(false)
 
     const has = (slug: string) => slugs.value.includes(slug)
     function save(next: string[]) {
@@ -14,8 +15,11 @@ function defineSlugList(name: string, limit: number) {
       save(has(slug) ? slugs.value.filter(each => each !== slug) : [...slugs.value, slug])
       return true
     }
-    const restore = () => { slugs.value = storage.read<string[]>(name, []) }
-    return { slugs, limit, has, toggle, restore }
+    function restore() {
+      slugs.value = storage.read<string[]>(name, [])
+      isKnown.value = true
+    }
+    return { slugs, isKnown, limit, has, toggle, restore }
   })
 }
 

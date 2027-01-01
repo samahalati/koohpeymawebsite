@@ -15,7 +15,7 @@ const main = useTemplateRef<HTMLElement>('main')
 </template>
 
 <style scoped>
-main { outline: 0; min-height: 60vh; }
+main { outline: 0; min-height: 60svh; }
 .skip { position: fixed; z-index: 50; top: -80px; right: 16px; padding: 12px 22px; background: var(--ink); color: #fff; border-radius: var(--round-l); }
 .skip:focus { top: 12px; }
 </style>

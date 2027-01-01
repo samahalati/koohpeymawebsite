@@ -20,7 +20,7 @@ const isOpen = defineModel<boolean>('open', { required: true })
 header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; }
 header button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface); }
 @media (hover: hover) { header button:hover { background: var(--tint); } }
-nav { flex: 1; overflow-y: auto; padding: 0 16px 16px; }
+nav { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 16px; }
 footer { padding: 12px 16px 16px; background: var(--surface); }
 nav :deep(.nav-link), footer :deep(.nav-link) { width: 100%; margin-bottom: 2px; }
 @media (hover: hover) { footer :slotted(.nav-link:hover) { background: var(--tint); } }

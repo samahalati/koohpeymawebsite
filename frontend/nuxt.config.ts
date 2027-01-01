@@ -44,8 +44,8 @@ export default defineNuxtConfig({
     '/panel/**': { ssr: false },
     // the site's own pictures and scenes. Files in build/ have a new name when they change, these do not
     ...Object.fromEntries(demo ? [] : ['/brand/**', '/journey/**', '/scenes/**'].map(path => [path, { headers: { 'cache-control': 'public, max-age=86400, stale-while-revalidate=604800' } }])),
-    // no other site may show the shop in a frame, and a browser may not guess the type of a file
-    ...(demo ? {} : { '/**': { headers: { 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff' } } }),
+    // no other site may show the shop in a frame, move its base address or learn which page one came from, and a browser may not guess the type of a file
+    ...(demo ? {} : { '/**': { headers: { 'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin', 'content-security-policy': 'base-uri \'self\'; object-src \'none\'; frame-ancestors \'none\'' } } }),
   },
   experimental: { appManifest: !demo },
   compatibilityDate: '2026-12-01',

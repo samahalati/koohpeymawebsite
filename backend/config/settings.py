@@ -49,6 +49,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "apps.common.privacy.personal_answers",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -115,7 +116,7 @@ REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "apps.common.pagination.PagePagination",
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_THROTTLE_CLASSES": ["rest_framework.throttling.ScopedRateThrottle"],
-    "DEFAULT_THROTTLE_RATES": {"auth": "20/min", "forms": "20/min"},
+    "DEFAULT_THROTTLE_RATES": {"auth": "20/min", "account": "10/min", "forms": "20/min"},
     # The site's own server is one, and each writes the address it was called from at the end of X-Forwarded-For.
     # Count too few and everyone shares one limit; too many and a visitor can make up an address.
     "NUM_PROXIES": int(os.getenv("DJANGO_PROXIES", "1")),

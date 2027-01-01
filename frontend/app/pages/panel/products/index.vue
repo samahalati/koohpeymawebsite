@@ -54,7 +54,7 @@ article { position: relative; min-width: 0; padding: 10px 10px 14px; border-radi
 .turns { position: absolute; top: 10px; left: 10px; }
 .off { position: absolute; inset: auto 10px 10px auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--size-s); font-weight: 700; }
 h2, p, .price, footer { padding-inline: 6px; }
-h2 { margin-top: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+h2 { margin-top: 10px; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
 h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round-l); }
 p { font-size: var(--size-s); color: var(--muted); }
 .price { display: block; margin-block: 6px; font-size: var(--size-l); }

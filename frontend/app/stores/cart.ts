@@ -5,7 +5,7 @@ const isSame = (a: Line, b: Line) => a.slug === b.slug && a.color === b.color &&
 
 /** The browser keeps only what and how many. Names, prices and stock always come from the shop. */
 export const useCartStore = defineStore('cart', () => {
-  const lines = ref<Line[]>([]), quote = shallowRef<Quote>(), isOpen = ref(false), failed = ref(false)
+  const lines = ref<Line[]>([]), quote = shallowRef<Quote>(), isOpen = ref(false), failed = ref(false), isKnown = ref(false)
   const count = computed(() => lines.value.reduce((sum, line) => sum + line.quantity, 0))
   const { $shop } = useNuxtApp()
   let latest = 0
@@ -17,7 +17,9 @@ export const useCartStore = defineStore('cart', () => {
       if (request !== latest) return
       quote.value = fresh
       failed.value = false
-      // the shop may have cut a quantity to its stock, or dropped a product
+      // the shop may have cut a quantity to its stock, or dropped a product. Whoever buys must hear of it
+      const left = fresh.lines.reduce((sum, { quantity }) => sum + quantity, 0)
+      if (left < count.value) useToastStore().show('موجودی بعضی کالاها کمتر بود و سبدت اصلاح شد')
       lines.value = fresh.lines.map(({ product, quantity, color, size }) => ({ slug: product.slug, quantity, color, size }))
       storage.write('cart', lines.value)
     }
@@ -47,7 +49,8 @@ export const useCartStore = defineStore('cart', () => {
   function restore() {
     // a basket kept from before there were colours and sizes has neither
     lines.value = storage.read<Partial<Line>[]>('cart', []).map(({ slug = '', quantity = 1, color = '', size = '' }) => ({ slug, quantity, color, size }))
+    isKnown.value = true
     if (lines.value.length) void reprice()
   }
-  return { lines, quote, count, isOpen, failed, add, set, clear, restore, reprice }
+  return { lines, quote, count, isOpen, failed, isKnown, add, set, clear, restore, reprice }
 })

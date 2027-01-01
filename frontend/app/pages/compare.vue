@@ -46,8 +46,8 @@ const table = useTemplateRef<HTMLElement>('table')
       </div>
       <UiArrows :row="table" :count="products.length" />
     </div>
-    <UiNotice v-else-if="!compare.slugs.length" icon="compare" title="چیزی برای مقایسه نیست" text="روی نشان ترازو، زیر قلب هر کالا، بزن تا به این جدول بیاید."><UiButton to="/shop">انتخاب کالا</UiButton></UiNotice>
-    <p v-else role="status">{{ status === 'error' ? 'جدول بارگذاری نشد. صفحه را تازه کن.' : 'در حال آوردن کالاها…' }}</p>
+    <UiNotice v-else-if="compare.isKnown && !compare.slugs.length" icon="compare" title="چیزی برای مقایسه نیست" text="روی نشان ترازو، زیر قلب هر کالا، بزن تا به این جدول بیاید."><UiButton to="/shop">انتخاب کالا</UiButton></UiNotice>
+    <p v-else role="status" class="coming">{{ status === 'error' ? 'جدول بارگذاری نشد. صفحه را تازه کن.' : 'در حال آوردن کالاها…' }}</p>
   </div>
 </template>
 
@@ -58,7 +58,7 @@ const table = useTemplateRef<HTMLElement>('table')
 table { --row: 3; }
 @container (width >= 420px) { table { --row: 4; } }
 table { border-collapse: collapse; width: 100%; font-size: var(--size-m); }
-th, td { padding: calc(14 * var(--f)) max(4px, 18 * var(--u)); text-align: start; vertical-align: top; min-width: min(190px, (100cqw - var(--names)) / var(--row)); }
+th, td { padding: calc(14 * var(--f)) max(4px, 18 * var(--u)); text-align: start; vertical-align: top; overflow-wrap: anywhere; min-width: min(190px, (100cqw - var(--names)) / var(--row)); }
 thead th { scroll-snap-align: start; }
 tbody tr { border-top: 1px solid var(--line); }
 tbody th, thead td { position: sticky; right: 0; z-index: 1; min-width: var(--names); width: var(--names); background: var(--paper); font-weight: 600; }

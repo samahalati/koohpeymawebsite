@@ -23,7 +23,7 @@ function put() {
 }
 const { isSaved, isCompared, toggleSaved, toggleCompare, buy } = useProductActions(() => product.value!)
 function showReviews() {
-  document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth' })
+  document.getElementById('reviews')?.scrollIntoView()
 }
 useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت تریل`, meta: [{ name: 'description', content: () => product.value.summary }] })
 </script>

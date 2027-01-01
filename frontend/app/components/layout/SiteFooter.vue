@@ -91,15 +91,18 @@ const CREDITS = [
 .links, .side, .reach, .about { min-width: 0; }
 
 h2 { margin-bottom: 8px; font: 700 var(--size-s)/1.8 var(--text); }
+/* a long category takes a second line and leaves the next column its room */
 .links { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; }
 nav { display: grid; align-content: start; }
-nav a { min-height: 30px; display: flex; align-items: center; gap: 7px; font-size: var(--size-s); color: var(--on-ink-2); white-space: nowrap; }
+nav a { min-height: 30px; display: flex; align-items: center; gap: 7px; font-size: var(--size-s); line-height: 1.5; color: var(--on-ink-2); }
+nav h2 { white-space: nowrap; }
 @media (hover: hover) { nav a:hover, .credits a:hover, .goods a:hover span, .call a:hover { color: #fff; } }
 
 .side { display: grid; grid-template-columns: minmax(min(158px, 48%), 1.1fr) minmax(0, 1fr) auto; gap: max(10px, 24 * var(--u)); align-items: start; }
 .side:not(:has(.marks)) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .goods { display: grid; gap: 6px; }
 .goods a { display: flex; align-items: center; justify-content: space-between; gap: 0 max(6px, 14 * var(--u)); min-height: 44px; font-size: var(--size-s); line-height: 1.6; }
+.goods a > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .cost { flex: none; display: flex; flex-wrap: wrap-reverse; justify-content: end; align-items: center; gap: 0 8px; max-width: 58%; }
 .cost > small { padding: 0 8px; border-radius: var(--round-control); background: #fff; color: var(--ink); font-size: var(--size-s); font-weight: 700; line-height: 22px; }
 .goods :deep(b) { font-size: var(--size-m); white-space: nowrap; }

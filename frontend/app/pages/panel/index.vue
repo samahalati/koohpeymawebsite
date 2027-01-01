@@ -89,7 +89,7 @@ h1 { margin-bottom: 16px; font-size: var(--size-xl); }
 .low ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(52px, 76 * var(--u)), 1fr)); gap: calc(16 * var(--u)) calc(12 * var(--u)); }
 .low a { display: grid; justify-items: center; text-align: center; font-size: var(--size-s); }
 .low a :deep(img) { width: 100% !important; }
-.low b, .top b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.low b, .top b { max-width: 100%; flex: none; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
 @media (hover: hover) { .low a:hover b, .top a:hover b { color: var(--brand); } }
 .marks { display: flex; gap: 4px; width: 100%; margin-block: 8px 4px; }
 .marks i { flex: 1; height: 6px; background: var(--line); }
@@ -98,7 +98,7 @@ h1 { margin-bottom: 16px; font-size: var(--size-xl); }
 /* the best seller is the largest picture */
 ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(58px, 22%), 1fr)); grid-auto-rows: minmax(max(110px, 126 * var(--u)), auto); gap: max(5px, 10 * var(--u)); flex: 1; }
 .top, .waiting { display: flex; flex-direction: column; }
-.waiting .parcels { flex: 1; }
+.waiting .parcels { flex: 1; align-content: start; }
 ol li:first-child { grid-area: span 2 / span 2; }
 ol a { display: flex; flex-direction: column; height: 100%; padding: max(6px, 12 * var(--u)); border-radius: var(--round-s); background: #fff; font-size: var(--size-s); }
 ol img { flex: 1; min-height: 0; width: 100%; margin-bottom: 8px; object-fit: contain; }

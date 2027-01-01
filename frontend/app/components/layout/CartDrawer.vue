@@ -44,7 +44,7 @@ header { display: flex; justify-content: space-between; align-items: center; }
 h2 { font-size: var(--size-xl); }
 .shut { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
 @media (hover: hover) { .shut:hover:enabled { background: var(--tint); } }
-ul { flex: 1; overflow-y: auto; margin-block: 10px; }
+ul { flex: 1; overflow-y: auto; overscroll-behavior: contain; margin-block: 10px; }
 li { display: flex; gap: 16px; padding-block: 12px; }
 .picture { flex: 0 0 92px; height: 100px; padding: 8px; background: var(--surface); border-radius: var(--round-s); }
 .choice { color: var(--muted); }

@@ -29,10 +29,10 @@ watch(progress, (value) => { if (stage.value) stage.value.progress = value })
 
 function goTo(index: number) {
   const { top, height } = track.value!.getBoundingClientRect()
-  scrollTo({ top: scrollY + top + (height - view.value!.offsetHeight) * (index + 0.4) / STOPS.length, behavior: 'smooth' })
+  scrollTo({ top: scrollY + top + (height - view.value!.offsetHeight) * (index + 0.4) / STOPS.length })
 }
 function skip() {
-  document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' })
+  document.getElementById('shop')?.scrollIntoView()
 }
 </script>
 

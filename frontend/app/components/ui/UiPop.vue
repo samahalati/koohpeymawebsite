@@ -28,5 +28,5 @@ watch(isOpen, async (open) => {
 .on, .on:hover { border-color: var(--brand); color: var(--brand); font-weight: 600; }
 .turn { transition: rotate 0.2s; }
 [aria-expanded='true'] .turn { rotate: 180deg; }
-.panel { position: absolute; z-index: 15; top: calc(100% + 6px); right: 0; min-width: 190px; max-height: min(480px, 70vh); overflow-y: auto; padding: 6px; border: 1px solid var(--line); border-radius: var(--round-l); background: #fff; box-shadow: var(--lift); }
+.panel { position: absolute; z-index: 15; top: calc(100% + 6px); right: 0; min-width: 190px; max-height: min(480px, 70svh); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border: 1px solid var(--line); border-radius: var(--round-l); background: #fff; box-shadow: var(--lift); }
 </style>

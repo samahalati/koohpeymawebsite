@@ -41,13 +41,15 @@ async function order() {
         <h2>سفارش تو</h2>
         <ul><li v-for="{ product, quantity, total, color, size } in lines" :key="[product.slug, color, size].join()"><span>{{ product.kind }} {{ product.name }}<small>{{ [describeChoice({ color, size }), `${formatNumber(quantity)} عدد`].filter(Boolean).join('، ') }}</small></span><b>{{ formatNumber(total) }}</b></li></ul>
         <dl>
-          <dt>ارسال</dt><dd>{{ cart.quote.shipping_fee ? formatNumber(cart.quote.shipping_fee) : 'رایگان' }}</dd>
-          <dt><b>جمع</b></dt><dd><b>{{ formatNumber(cart.quote.total) }} تومان</b></dd>
+          <div><dt>ارسال</dt><dd>{{ cart.quote.shipping_fee ? formatNumber(cart.quote.shipping_fee) : 'رایگان' }}</dd></div>
+          <div><dt><b>جمع</b></dt><dd><b>{{ formatNumber(cart.quote.total) }} تومان</b></dd></div>
         </dl>
         <button type="button" class="edit link" @click="cart.isOpen = true">ویرایش سبد</button>
       </aside>
     </div>
-    <UiNotice v-else icon="packs" title="سبد خالی است" text="اول کالایی به سبد اضافه کن."><UiButton to="/shop">رفتن به فروشگاه</UiButton></UiNotice>
+    <UiNotice v-else-if="cart.isKnown && !cart.lines.length" icon="packs" title="سبد خالی است" text="اول کالایی به سبد اضافه کن."><UiButton to="/shop">رفتن به فروشگاه</UiButton></UiNotice>
+    <UiNotice v-else-if="cart.failed" icon="warning" title="قیمت‌ها به‌روز نشد" text="اتصال را بررسی کن. سبدت سر جایش است."><UiButton @click="cart.reprice()">دوباره</UiButton></UiNotice>
+    <p v-else role="status" class="coming">در حال آوردن سبد…</p>
   </div>
 </template>
 
@@ -60,6 +62,9 @@ aside { padding: max(14px, 26 * var(--u)); border-radius: var(--round-l); backgr
 h2 { font-size: var(--size-xl); }
 li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; padding-block: 8px; }
 small { display: block; font-size: var(--size-s); color: var(--muted); }
-dl { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+dl { display: grid; gap: 4px; }
+/* a long sum goes under its name */
+dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
+dd { margin-inline-start: auto; text-align: end; }
 .edit { justify-self: start; }
 </style>

@@ -54,9 +54,35 @@ def test_login_is_throttled(api):
 def test_the_limit_is_per_visitor_and_an_invented_address_does_not_lift_it(api):
     def tries(count, forwarded):
         return {
-            api.post("/api/auth/login", NEW, headers={"X-Forwarded-For": forwarded(n)}).status_code
+            api.post(
+                "/api/auth/login", {**NEW, "phone": f"091200000{n:02}"}, headers={"X-Forwarded-For": forwarded(n)}
+            ).status_code
             for n in range(count)
         }
 
     assert 429 in tries(25, lambda n: f"10.0.0.{n}, 5.5.5.5")
     assert 429 not in tries(5, lambda n: "6.6.6.6")
+
+
+def test_guesses_at_one_account_are_counted_together(api, user):
+    """However many addresses they come from, and however the number is written."""
+    numbers = [user.phone, "+98" + user.phone[1:], "۰9 12" + user.phone[4:]]
+    codes = [
+        api.post(
+            "/api/auth/login",
+            {"phone": numbers[n % 3], "password": "wrong"},
+            headers={"X-Forwarded-For": f"5.5.5.{n}"},
+        ).status_code
+        for n in range(11)
+    ]
+    assert codes == [400] * 10 + [429]
+    other = api.post(
+        "/api/auth/login", {"phone": "09121111111", "password": "x"}, headers={"X-Forwarded-For": "5.5.5.5"}
+    )
+    assert other.status_code == 400
+
+
+def test_personal_answers_are_not_kept_on_the_way(api, user):
+    assert "Cache-Control" not in api.get("/api/categories")
+    api.force_login(user)
+    assert api.get("/api/orders/mine")["Cache-Control"] == "private, no-store"

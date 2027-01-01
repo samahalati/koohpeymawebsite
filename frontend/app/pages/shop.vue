@@ -20,7 +20,7 @@ const pickFlag = (flag?: Flag) => change(flag ? { [flag]: !query.value[flag] } :
 const clear = () => change({ category: undefined, min_price: undefined, max_price: undefined, ...NO_FLAGS })
 async function goTo(page: number) {
   await change({ page })
-  scrollTo({ top: 0, behavior: 'smooth' })
+  scrollTo({ top: 0 })
 }
 </script>
 

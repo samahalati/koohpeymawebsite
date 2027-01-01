@@ -11,6 +11,7 @@ from rest_framework.views import APIView
 from apps.common.errors import DomainError
 
 from .serializers import LoginSerializer, RegisterSerializer, SessionSerializer, UserSerializer
+from .throttling import AccountThrottle
 
 
 def session_payload(request, user):
@@ -49,6 +50,7 @@ class CredentialsView(APIView):
 
 class LoginView(CredentialsView):
     serializer_class = LoginSerializer
+    throttle_classes = [*CredentialsView.throttle_classes, AccountThrottle]
 
     def get_user(self, serializer):
         user = authenticate(self.request, **serializer.validated_data)

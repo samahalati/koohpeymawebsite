@@ -122,12 +122,11 @@ dd { font-weight: 700; }
 .wishes ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: calc(14 * var(--f)); }
 .wishes li a { display: grid; font-size: var(--size-s); }
 .wishes :deep(img) { width: 100% !important; height: max(72px, 96 * var(--u)) !important; padding: calc(10 * var(--u)); margin-bottom: 8px; }
-.wishes b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wishes b, .gear b { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
 .gear { grid-column: 1 / -1; background: var(--surface); }
 .gear ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(92px, 136 * var(--u)), 1fr)); gap: calc(18 * var(--f)) calc(14 * var(--f)); }
 .gear li { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; font-size: var(--size-s); }
 .gear img { width: 100%; height: max(84px, 110 * var(--u)); margin-bottom: 8px; padding: calc(12 * var(--f)); border-radius: var(--round-s); background: #fff; object-fit: contain; }
-.gear b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gear span { color: var(--muted); }
 .review { justify-self: start; }
 .me { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 40px; margin-top: 28px; background: var(--surface); }
