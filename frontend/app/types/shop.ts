@@ -57,6 +57,8 @@ export interface Quote {
   subtotal: number
   shipping_fee: number
   total: number
+  /** From this sum of goods on, sending is free. */
+  free_from: number
 }
 
 export interface CheckoutInput {

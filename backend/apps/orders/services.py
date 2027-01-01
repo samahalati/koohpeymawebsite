@@ -45,6 +45,11 @@ class Quote:
     def total(self):
         return self.subtotal + self.shipping_fee
 
+    @property
+    def free_from(self):
+        """From this sum of goods on, sending is free."""
+        return settings.FREE_SHIPPING_FROM
+
 
 def build_quote(lines, products=None):
     """Price the basket from the database. Quantities are cut to what is in stock, over all colours and sizes."""

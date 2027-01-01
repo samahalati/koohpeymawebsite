@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 import pytest
+from django.conf import settings
 from django.utils import timezone
 
 from apps.orders import services
@@ -20,6 +21,7 @@ def test_quote_prices_from_the_database_and_caps_to_stock(api, make_product):
     quote = api.post("/api/orders/quote", {"lines": lines}, format="json").json()
     assert [(line["product"]["slug"], line["quantity"]) for line in quote["lines"]] == [("pack", 3)]
     assert (quote["subtotal"], quote["total"]) == (2_700_000, 2_880_000)
+    assert quote["free_from"] == settings.FREE_SHIPPING_FROM
 
 
 def test_shipping_is_free_above_the_limit(api, make_product):

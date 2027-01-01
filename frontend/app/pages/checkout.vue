@@ -8,10 +8,15 @@ watch(() => session.user, (user) => {
   form.value.phone ||= formatDigits(user.phone)
 }, { immediate: true })
 
+// a draft typed before the provinces were a list may hold a word the list does not have
+watch(() => form.value.province, (province) => {
+  if (province && !(PROVINCES as readonly string[]).includes(province)) form.value.province = ''
+}, { immediate: true })
+
 const FIELDS = [
   { name: 'full_name', label: 'نام و نام خانوادگی', autocomplete: 'name' },
   { name: 'phone', label: 'موبایل', autocomplete: 'tel', type: 'tel', inputmode: 'tel', placeholder: '۰۹۱۲۳۴۵۶۷۸۹' },
-  { name: 'province', label: 'استان', autocomplete: 'address-level1' },
+  { name: 'province', label: 'استان', autocomplete: 'address-level1', options: PROVINCES },
   { name: 'city', label: 'شهر', autocomplete: 'address-level2' },
   { name: 'address', label: 'نشانی', autocomplete: 'street-address', class: 'wide' },
   { name: 'postal_code', label: 'کد پستی', autocomplete: 'postal-code', inputmode: 'numeric', hint: '۱۰ رقم' },
@@ -35,7 +40,7 @@ async function order() {
       <form novalidate @submit.prevent="order">
         <UiField v-for="{ name, ...field } in FIELDS" :key="name" v-model="form[name]" v-bind="field" :error="fields[name]" />
         <p v-if="refusal" class="error" role="alert">{{ refusal }}</p>
-        <UiButton type="submit" :disabled="isBusy">{{ isBusy ? 'در حال ثبت…' : 'ثبت و رفتن به پرداخت' }}</UiButton>
+        <UiButton type="submit" :disabled="isBusy" :busy="isBusy" wait="در حال ثبت…">ثبت و رفتن به پرداخت</UiButton>
       </form>
       <aside aria-label="خلاصهٔ سفارش">
         <h2>سفارش تو</h2>
@@ -44,6 +49,7 @@ async function order() {
           <div><dt>ارسال</dt><dd>{{ cart.quote.shipping_fee ? formatNumber(cart.quote.shipping_fee) : 'رایگان' }}</dd></div>
           <div><dt><b>جمع</b></dt><dd><b>{{ formatNumber(cart.quote.total) }} تومان</b></dd></div>
         </dl>
+        <p v-if="cart.quote.shipping_fee" class="more">{{ formatNumber(cart.quote.free_from - cart.quote.subtotal) }} تومان دیگر تا ارسال رایگان</p>
         <button type="button" class="edit link" @click="cart.isOpen = true">ویرایش سبد</button>
       </aside>
     </div>
@@ -67,4 +73,5 @@ dl { display: grid; gap: 4px; }
 dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
 dd { margin-inline-start: auto; text-align: end; }
 .edit { justify-self: start; }
+.more { font-size: var(--size-s); color: var(--muted); }
 </style>

@@ -61,7 +61,7 @@ export class DemoGateway implements ShopGateway {
     })
     const subtotal = priced.reduce((sum, line) => sum + line.total, 0)
     const fee = !priced.length || subtotal >= shipping.free_from ? 0 : shipping.fee
-    return { lines: priced, subtotal, shipping_fee: fee, total: subtotal + fee }
+    return { lines: priced, subtotal, shipping_fee: fee, total: subtotal + fee, free_from: shipping.free_from }
   }
 
   async placeOrder(lines: Shop.Line[], customer: Shop.CheckoutInput) {

@@ -40,12 +40,15 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
         <h1>{{ product.kind }} {{ product.name }}</h1>
         <p class="summary">{{ product.summary }}</p>
         <a v-if="product.review_count" href="#reviews" class="rating" @click.prevent="showReviews"><UiRating :rating="product.rating" />{{ formatNumber(product.review_count) }} نظر</a>
-        <div class="cost">
-          <UiPrice :price="product.price" :final-price="product.final_price" />
-          <span v-if="product.discount_percent" class="discount">٪{{ formatCount(product.discount_percent) }} تخفیف</span>
+        <!-- what it costs, how much is off and until when stand together, before the choice -->
+        <div class="deal">
+          <div class="cost">
+            <UiPrice :price="product.price" :final-price="product.final_price" />
+            <span v-if="product.discount_percent" class="discount">٪{{ formatCount(product.discount_percent) }} تخفیف</span>
+          </div>
+          <UiTimeLeft v-if="product.offer_ends_at" :until="product.offer_ends_at" />
         </div>
         <ProductOptions v-if="product.options.length" v-model="choice" :product="product" :missing="missing" />
-        <div v-if="product.offer_ends_at" class="offer"><span>تا پایان پیشنهاد</span><UiCountdown :until="product.offer_ends_at" /></div>
         <div v-if="product.stock" class="buy">
           <UiQuantity :value="quantity" :max="Math.min(product.stock, 20)" :name="product.name" @change="quantity = $event" />
           <UiButton :busy="isBuying" wait="در حال افزودن…" @click="put">افزودن به سبد</UiButton>
@@ -89,11 +92,11 @@ h1 { font-size: var(--size-title); }
 h2 { font-size: var(--size-l); margin-bottom: 8px; }
 .summary, .details p { color: var(--muted); max-width: 64ch; }
 .rating { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--size-m); }
+.deal { display: grid; gap: 4px; justify-items: start; }
 .cost { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
 .cost :deep(b) { font-size: var(--size-xl); }
 .cost :deep(s) { font-size: var(--size-m); }
 .discount { padding: 1px 8px; border-radius: var(--round-s); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--size-s); }
-.offer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; font-weight: 700; }
 .buy { display: flex; flex-wrap: wrap; align-items: center; gap: calc(14 * var(--f)); }
 .few { color: var(--accent-ink); font-weight: 600; }
 .gone { padding: calc(14 * var(--f)) calc(20 * var(--f)); border-radius: var(--round-s); background: var(--surface); }

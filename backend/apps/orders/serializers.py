@@ -32,6 +32,7 @@ class QuoteSerializer(serializers.Serializer):
     subtotal = serializers.IntegerField()
     shipping_fee = serializers.IntegerField()
     total = serializers.IntegerField()
+    free_from = serializers.IntegerField()
 
 
 class CheckoutSerializer(PersianModelSerializer):
