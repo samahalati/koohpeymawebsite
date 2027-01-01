@@ -7,5 +7,5 @@ const { size = 56 } = defineProps<{ image?: string | null, size?: number }>()
 </template>
 
 <style scoped>
-img, span { flex: none; width: max(40px, var(--size) * var(--u)); height: max(40px, var(--size) * var(--u)); padding: 5px; border-radius: var(--round-s); background: #fff; object-fit: contain; }
+img, span { flex: none; width: max(40px, var(--size) * var(--u)); height: max(40px, var(--size) * var(--u)); padding: 4px; border-radius: var(--round-s); background: var(--white); object-fit: contain; }
 </style>

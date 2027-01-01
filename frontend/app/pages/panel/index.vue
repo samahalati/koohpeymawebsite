@@ -78,14 +78,14 @@ async function answer({ id }: Message) {
 
 <style scoped>
 h1 { margin-bottom: 16px; font-size: var(--size-xl); }
-.desk { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: max(8px, 14 * var(--u)); }
+.desk { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: max(8px, 12 * var(--u)); }
 .busy { opacity: 0.55; }
 .sales { grid-column: span 7; }
-.waiting { grid-column: span 5; --parcel: #fff; }
+.waiting { grid-column: span 5; --parcel: var(--white); }
 .waiting :deep(h2) { color: var(--accent-ink); }
 .parcels { --most: 1; --between: 10px; }
 .latest .tiles { --most: 3; --least: 220px; }
-.aside { grid-column: span 5; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: max(8px, 14 * var(--u)); align-content: stretch; }
+.aside { grid-column: span 5; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: max(8px, 12 * var(--u)); align-content: stretch; }
 .low ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(52px, 76 * var(--u)), 1fr)); gap: calc(16 * var(--u)) calc(12 * var(--u)); }
 .low a { display: grid; justify-items: center; text-align: center; font-size: var(--size-s); }
 .low a :deep(img) { width: 100% !important; }
@@ -96,22 +96,22 @@ h1 { margin-bottom: 16px; font-size: var(--size-xl); }
 .marks .left { background: var(--accent-deep); }
 .top { grid-column: span 7; }
 /* the best seller is the largest picture */
-ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(58px, 22%), 1fr)); grid-auto-rows: minmax(max(110px, 126 * var(--u)), auto); gap: max(5px, 10 * var(--u)); flex: 1; }
+ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(58px, 22%), 1fr)); grid-auto-rows: minmax(max(110px, 126 * var(--u)), auto); gap: max(4px, 8 * var(--u)); flex: 1; }
 .top, .waiting { display: flex; flex-direction: column; }
 .waiting .parcels { flex: 1; align-content: start; }
 ol li:first-child { grid-area: span 2 / span 2; }
-ol a { display: flex; flex-direction: column; height: 100%; padding: max(6px, 12 * var(--u)); border-radius: var(--round-s); background: #fff; font-size: var(--size-s); }
+ol a { display: flex; flex-direction: column; height: 100%; padding: max(4px, 12 * var(--u)); border-radius: var(--round-s); background: var(--white); font-size: var(--size-s); }
 ol img { flex: 1; min-height: 0; width: 100%; margin-bottom: 8px; object-fit: contain; }
 ol b { font-size: var(--size-s); }
 ol li:first-child b { font-size: var(--size-l); }
 ol span { color: var(--muted); }
-.messages article { padding: calc(14 * var(--f)) max(10px, 16 * var(--u)); border-radius: var(--round-s); background: #fff; }
-.messages article + article { margin-top: 10px; }
+.messages article { padding: calc(12 * var(--f)) max(8px, 16 * var(--u)); border-radius: var(--round-s); background: var(--white); }
+.messages article + article { margin-top: 8px; }
 .messages article p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; font-size: var(--size-m); }
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 8px; font-size: var(--size-s); }
 footer b { flex-basis: 100%; }
-footer a { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; font-weight: 600; }
+footer a { display: inline-flex; align-items: center; gap: 4px; min-height: 38px; font-weight: 600; }
 .latest { grid-column: 1 / -1; margin-top: 12px; }
 .latest header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-inline-end: 8px; }
-.latest h2 { display: flex; align-items: center; gap: 10px; }
+.latest h2 { display: flex; align-items: center; gap: 8px; }
 </style>

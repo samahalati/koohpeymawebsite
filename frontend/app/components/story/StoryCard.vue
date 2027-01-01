@@ -36,24 +36,24 @@ const product = computed(() => shown.value.product)
 </template>
 
 <style scoped>
-article { position: absolute; inset: 0; overflow: hidden; background: var(--ink-2); color: #fff; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+article { position: absolute; inset: 0; overflow: hidden; background: var(--ink-2); color: var(--white); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .product { background: var(--tint); }
 .product .photo { inset: 17% 8% auto; width: 84%; height: 46%; object-fit: contain; }
 .top, .bottom { position: absolute; inset-inline: 0; transition: opacity 0.2s; }
 .top { top: 0; padding: 12px; background: var(--ink); }
-.bottom { bottom: 0; display: grid; gap: 12px; padding: 20px 20px max(22px, env(safe-area-inset-bottom)); background: var(--ink); }
+.bottom { bottom: 0; display: grid; gap: 12px; padding: 20px 20px max(20px, env(safe-area-inset-bottom)); background: var(--ink); }
 .bars { display: flex; gap: 4px; margin-bottom: 12px; }
-.bars li { flex: 1; height: 3px; border-radius: var(--round-s); overflow: hidden; background: rgb(255 255 255 / 0.38); }
-.bars .past { background: #fff; }
-.bars i { display: block; height: 100%; background: #fff; transform-origin: right; animation: fill 5s linear both; }
+.bars li { flex: 1; height: 3px; border-radius: var(--round-s); overflow: hidden; background: rgb(from var(--white) r g b / 0.38); }
+.bars .past { background: var(--white); }
+.bars i { display: block; height: 100%; background: var(--white); transform-origin: right; animation: fill 5s linear both; }
 @keyframes fill { from { transform: scaleX(0); } }
-.owner { display: flex; align-items: center; gap: 10px; font-size: var(--size-m); }
+.owner { display: flex; align-items: center; gap: 8px; font-size: var(--size-m); }
 .owner img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--tint); }
 h2 { font-size: clamp(21px, 3vh, 27px); }
 .price { display: flex; align-items: center; gap: 8px; }
 .price b { font-size: var(--size-xl); }
-.discount { padding: 1px 9px; border-radius: var(--round-control); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--size-s); }
+.discount { padding: 1px 8px; border-radius: var(--round-control); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--size-s); }
 .actions { display: flex; align-items: center; justify-content: space-between; }
 .heart { width: var(--control); height: var(--control); display: grid; place-items: center; }
 .heart[aria-pressed="true"] :deep(svg) { fill: var(--accent); stroke: var(--accent); }

@@ -65,14 +65,14 @@ const table = useTemplateRef<HTMLElement>('table')
 table { --row: 3; }
 @container (width >= 420px) { table { --row: 4; } }
 table { border-collapse: collapse; width: 100%; font-size: var(--size-m); }
-th, td { padding: calc(14 * var(--f)) max(4px, 18 * var(--u)); text-align: start; vertical-align: top; overflow-wrap: anywhere; min-width: min(190px, (100cqw - var(--names)) / var(--row)); }
+th, td { padding: calc(12 * var(--f)) max(4px, 16 * var(--u)); text-align: start; vertical-align: top; overflow-wrap: anywhere; min-width: min(190px, (100cqw - var(--names)) / var(--row)); }
 thead th { scroll-snap-align: start; }
 tbody tr { border-top: 1px solid var(--line); }
 tbody th, thead td { position: sticky; right: 0; z-index: 1; min-width: var(--names); width: var(--names); background: var(--paper); font-weight: 600; }
 thead th { position: relative; font-weight: 700; }
 thead th a { display: inline-block; padding-block: 2px; }
-.scroll .button { height: auto; min-height: var(--control); padding-block: 6px; padding-inline: max(10px, 20 * var(--u)); line-height: 1.4; white-space: normal; }
-.picture { display: block; height: max(84px, 130 * var(--u)); margin-bottom: 10px; }
+.scroll .button { height: auto; min-height: var(--control); padding-block: 4px; padding-inline: max(8px, 20 * var(--u)); line-height: 1.4; white-space: normal; }
+.picture { display: block; height: max(84px, 130 * var(--u)); margin-bottom: 8px; }
 .picture :deep(img) { object-position: 100% 100%; }
 .drop { position: absolute; top: calc(8 * var(--u)); left: calc(8 * var(--u)); width: max(34px, 44 * var(--u)); height: max(34px, 44 * var(--u)); display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface); }
 @media (hover: hover) { .drop:hover { background: var(--tint); } }

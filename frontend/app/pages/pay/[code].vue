@@ -31,9 +31,9 @@ const { isBusy, message, submit } = useSubmit(async (outcome: PaymentOutcome) =>
 
 <style scoped>
 .narrow { max-width: 760px; }
-.gate { display: grid; gap: 14px; padding: clamp(24px, 4vw, 44px); border-radius: var(--round-l); background: var(--tint); }
+.gate { display: grid; gap: 12px; padding: clamp(24px, 4vw, 44px); border-radius: var(--round-l); background: var(--tint); }
 bdi { font-weight: 700; letter-spacing: 0.06em; }
-.note { margin-bottom: 18px; color: var(--muted); }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.note { margin-bottom: 16px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 .error { color: var(--danger); }
 </style>

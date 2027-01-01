@@ -32,11 +32,11 @@ async function start() {
 header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
 h2 { font-size: var(--size-title); }
 table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-th, td { padding: 8px 0 8px clamp(5px, 1vw, 14px); font-size: var(--size-m); text-align: start; vertical-align: baseline; }
+th, td { padding: 8px 0 8px clamp(4px, 1vw, 12px); font-size: var(--size-m); text-align: start; vertical-align: baseline; }
 thead td, tbody th { width: clamp(44px, 12vw, 160px); font-weight: 400; color: var(--muted); }
 tbody tr { border-top: 1px solid var(--line); }
 thead th { font-weight: 600; vertical-align: bottom; }
 @media (hover: hover) { thead a:hover { color: var(--brand); } }
-thead span { display: block; height: max(72px, 110 * var(--u)); margin-bottom: 6px; }
+thead span { display: block; height: max(72px, 110 * var(--u)); margin-bottom: 4px; }
 thead span :deep(img) { object-position: 100% 100%; }
 </style>

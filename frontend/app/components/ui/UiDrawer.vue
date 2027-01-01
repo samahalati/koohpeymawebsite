@@ -18,10 +18,13 @@ function onClick({ target }: MouseEvent) {
 </template>
 
 <style scoped>
-dialog { --from: -100%; width: min(430px, 100%); height: 100dvh; max-height: none; max-width: none; margin: 0 auto 0 0; padding: 0; border: 0; background: #fff; color: inherit; border-radius: 0 var(--round-l) var(--round-l) 0; }
+dialog { --from: -100%; width: min(430px, 100%); height: 100dvh; max-height: none; max-width: none; margin: 0 auto 0 0; padding: 0; border: 0; background: var(--white); color: inherit; border-radius: 0 var(--round-l) var(--round-l) 0; translate: var(--from); transition: translate 0.2s var(--ease-drawer), overlay 0.2s allow-discrete, display 0.2s allow-discrete; }
 .right { --from: 100%; width: min(320px, 86vw); margin: 0 0 0 auto; border-radius: var(--round-l) 0 0 var(--round-l); }
-dialog[open] { animation: arrive 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-dialog::backdrop { background: rgb(from var(--ink) r g b / 0.5); }
-@keyframes arrive { from { transform: translateX(var(--from)); } }
+/* it leaves the way it came, a little faster */
+dialog[open] { translate: none; transition-duration: 0.3s; }
+@starting-style { dialog[open] { translate: var(--from); } }
+dialog::backdrop { background-color: transparent; transition: background-color 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete; }
+dialog[open]::backdrop { background-color: rgb(from var(--ink) r g b / 0.5); transition-duration: 0.3s; }
+@starting-style { dialog[open]::backdrop { background-color: transparent; } }
 .sheet { height: 100%; display: flex; flex-direction: column; }
 </style>

@@ -60,17 +60,17 @@ async function order() {
 </template>
 
 <style scoped>
-.layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(14px, 4vw, 56px); align-items: start; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(12px, 4vw, 56px); align-items: start; }
 form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(150px, 40%)), 1fr)); gap: calc(20 * var(--f)); }
 .wide, .error, form button { grid-column: 1 / -1; }
-.error { padding: 12px 18px; border-radius: var(--round-s); background: var(--danger-tint); color: var(--danger); }
-aside { padding: max(14px, 26 * var(--u)); border-radius: var(--round-l); background: var(--tint); display: grid; gap: 14px; }
+.error { padding: 12px 16px; border-radius: var(--round-s); background: var(--danger-tint); color: var(--danger); }
+aside { padding: max(12px, 24 * var(--u)); border-radius: var(--round-l); background: var(--tint); display: grid; gap: 12px; }
 h2 { font-size: var(--size-xl); }
-li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; padding-block: 8px; }
+li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding-block: 8px; }
 small { display: block; font-size: var(--size-s); color: var(--muted); }
 dl { display: grid; gap: 4px; }
 /* a long sum goes under its name */
-dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
+dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
 dd { margin-inline-start: auto; text-align: end; }
 .edit { justify-self: start; }
 .more { font-size: var(--size-s); color: var(--muted); }

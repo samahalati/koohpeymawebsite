@@ -21,7 +21,7 @@ function clear() {
 </template>
 
 <style scoped>
-.search { display: flex; align-items: center; gap: 8px; min-width: 0; height: var(--control); padding-inline: 14px 4px; border: 1px solid var(--line); border-radius: var(--round-control); background: var(--surface); color: var(--muted); }
+.search { display: flex; align-items: center; gap: 8px; min-width: 0; height: var(--control); padding-inline: 12px 4px; border: 1px solid var(--line); border-radius: var(--round-control); background: var(--surface); color: var(--muted); }
 .search:focus-within { border-color: var(--brand); background: var(--paper); }
 input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; outline: 0; color: var(--ink); font-size: var(--size-m); text-overflow: ellipsis; }
 input::placeholder { color: var(--muted); opacity: 1; }

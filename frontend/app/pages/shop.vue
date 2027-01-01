@@ -50,8 +50,8 @@ async function goTo(page: number) {
 <style scoped>
 .results { --most: 6; }
 .busy { opacity: 0.5; }
-.pages { display: flex; justify-content: center; gap: 8px; margin-top: 34px; }
+.pages { display: flex; justify-content: center; gap: 8px; margin-top: 32px; }
 .pages button { width: var(--control); height: var(--control); border-radius: var(--round-control); background: var(--surface); }
 @media (hover: hover) { .pages button:hover { background: var(--tint); } }
-.pages [aria-current], .pages [aria-current]:hover { background: var(--brand); color: #fff; }
+.pages [aria-current], .pages [aria-current]:hover { background: var(--brand); color: var(--white); }
 </style>

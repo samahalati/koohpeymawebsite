@@ -19,7 +19,7 @@ const { icon = 'campfire' } = defineProps<{ title: string, text?: string, icon?:
 .icon { color: var(--brand); }
 .title { font-size: var(--size-title); }
 p { color: var(--muted); max-width: 52ch; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 .page.notice { padding-top: clamp(40px, 6vw, 88px); }
 .actions:empty { display: none; }
 </style>

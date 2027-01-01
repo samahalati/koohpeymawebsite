@@ -30,7 +30,7 @@ dialog::backdrop { background: rgb(from var(--ink) r g b / 0.55); }
 dialog > div { padding: 28px; }
 h2 { font-size: var(--size-l); }
 p { margin-top: 8px; color: var(--muted); }
-.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-button { min-height: var(--control); padding: 6px 22px; border-radius: var(--round-control); background: var(--surface); font-weight: 600; }
-.yes { background: var(--danger); color: #fff; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+button { min-height: var(--control); padding: 4px 20px; border-radius: var(--round-control); background: var(--surface); font-weight: 600; }
+.yes { background: var(--danger); color: var(--white); }
 </style>

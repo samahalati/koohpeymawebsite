@@ -37,15 +37,16 @@ function type(event: Event) {
 </template>
 
 <style scoped>
-.field { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.field { display: grid; gap: 4px; align-content: start; min-width: 0; }
 label { font-weight: 600; font-size: var(--size-m); }
 .box { position: relative; }
 /* a password is Latin: it is typed from the left, and the button stands at the right end of the field */
 input[dir='ltr'] { padding-right: 76px; }
-.see { position: absolute; top: 50%; right: 14px; translate: 0 -50%; margin: 0; }
-input, textarea, select { width: 100%; min-height: var(--control); padding: 8px max(10px, 18 * var(--u)); border: 1px solid var(--edge-field); border-radius: var(--round-s); background: #fff; font-size: var(--size-m); transition: border-color 0.2s; }
+.see { white-space: nowrap; position: absolute; top: 50%; right: 14px; translate: 0 -50%; margin: 0; }
+input, textarea, select { width: 100%; min-height: var(--control); padding: 8px max(8px, 16 * var(--u)); border: 1px solid var(--edge-field); border-radius: var(--round-s); background-color: var(--white); font-size: var(--size-m); transition: border-color 0.2s; }
 @media (hover: hover) { input:hover, textarea:hover, select:hover { border-color: var(--muted); } }
 textarea { resize: vertical; }
+select { padding-inline-end: 40px; }
 p { font-size: var(--size-s); line-height: 1.7; color: var(--muted); }
 .invalid input, .invalid textarea, .invalid select { border-color: var(--danger); }
 .invalid p { color: var(--danger); }

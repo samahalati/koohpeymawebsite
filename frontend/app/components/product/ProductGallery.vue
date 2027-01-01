@@ -62,9 +62,9 @@ watch(() => [model.value?.stage, color] as const, ([stage, wanted], [, before]) 
 .frame { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); position: relative; height: clamp(230px, 154px + 19.5vw, 420px); border-radius: var(--round-l); background: var(--surface); overflow: hidden; }
 .still { min-height: 0; }
 .viewer { min-height: 0; }
-.viewer :deep(.poster), .still { padding: clamp(10px, 2.6vw, 36px); }
+.viewer :deep(.poster), .still { padding: clamp(8px, 2.6vw, 36px); }
 .tools { position: absolute; inset: auto auto calc(14 * var(--u)) calc(14 * var(--u)); display: grid; gap: calc(8 * var(--u)); }
-.tools button { width: var(--control); height: var(--control); display: grid; place-items: center; border-radius: var(--round-control); background: #fff; }
+.tools button { width: var(--control); height: var(--control); display: grid; place-items: center; border-radius: var(--round-control); background: var(--white); }
 @media (hover: hover) { .tools button:hover { background: var(--tint); } }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 /* the small photos share one line and get smaller with it, instead of the last one falling to a line of its own */

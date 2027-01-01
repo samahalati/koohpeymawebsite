@@ -16,11 +16,11 @@ const { tone = 'surface' } = defineProps<{ title?: string, icon?: PanelIconName,
 </template>
 
 <style scoped>
-.card { min-width: 0; padding: calc(16 * var(--f)) max(10px, 18 * var(--u)) max(12px, 18 * var(--u)); border-radius: var(--round-l); }
+.card { min-width: 0; padding: calc(16 * var(--f)) max(8px, 16 * var(--u)) max(12px, 16 * var(--u)); border-radius: var(--round-l); }
 .surface { background: var(--surface); }
 .tint { background: var(--tint); }
 .plain { border: 1px solid var(--line); }
-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-bottom: 10px; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-bottom: 8px; }
 h2 { display: flex; align-items: center; gap: 8px; }
 p { font-size: var(--size-s); }
 p { color: var(--muted); }

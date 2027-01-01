@@ -14,7 +14,7 @@ defineEmits<{ clear: [] }>()
 </template>
 
 <style scoped>
-.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px max(5px, 8 * var(--u)); margin-bottom: 16px; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px max(4px, 8 * var(--u)); margin-bottom: 16px; }
 .link { margin-inline: 0; padding-inline: 8px; font-size: var(--size-s); }
 p { margin-inline-start: auto; padding-inline: 4px; font-size: var(--size-s); color: var(--muted); white-space: nowrap; }
 </style>

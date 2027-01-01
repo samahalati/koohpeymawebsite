@@ -24,10 +24,10 @@ const { query, data, isBusy, error, refresh, change } = usePanelList<Customer>('
 </template>
 
 <style scoped>
-article { position: relative; padding: 12px 14px; border-radius: var(--round-l); background: var(--surface); }
+article { position: relative; padding: 12px 12px; border-radius: var(--round-l); background: var(--surface); }
 @media (hover: hover) { article:hover { background: var(--tint); } }
 h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round-l); }
 p, footer { font-size: var(--size-s); color: var(--muted); }
 b { display: block; margin-top: 8px; font: 700 var(--size-l)/1.5 var(--text); }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 10px; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
 </style>

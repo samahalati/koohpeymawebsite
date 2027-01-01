@@ -85,8 +85,8 @@ const print = () => window.print()
 </template>
 
 <style scoped>
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(126px, 26.4%, 330px); gap: max(8px, 14 * var(--u)); align-items: start; }
-.main, aside { display: grid; gap: max(8px, 14 * var(--u)); min-width: 0; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(126px, 26.4%, 330px); gap: max(8px, 12 * var(--u)); align-items: start; }
+.main, aside { display: grid; gap: max(8px, 12 * var(--u)); min-width: 0; }
 .code { font-weight: 600; color: var(--muted); }
 .dead { opacity: 0.45; }
 .next { display: flex; flex-wrap: wrap; align-items: flex-start; gap: calc(12 * var(--f)); margin-top: 16px; }
@@ -94,23 +94,23 @@ const print = () => window.print()
 .next button { flex: none; }
 form.next { align-items: flex-end; }
 .note { margin-top: 16px; color: var(--muted); }
-.items { display: grid; gap: 10px; }
-.items li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px calc(16 * var(--f)); padding: 8px 10px; padding-inline-end: 18px; border-radius: var(--round-s); background: #fff; }
+.items { display: grid; gap: 8px; }
+.items li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px calc(16 * var(--f)); padding: 8px 8px; padding-inline-end: 16px; border-radius: var(--round-s); background: var(--white); }
 .items small { display: block; font-size: var(--size-s); font-weight: 700; color: var(--accent-ink); }
 .items :deep(img) { background: var(--surface); }
 .items li > span:first-of-type { flex: 1 1 74px; min-width: 0; }
 .items li > b { min-width: 7em; }
 .items li > b, dd { text-align: end; }
 .quantity { color: var(--muted); font-size: var(--size-s); }
-dl { display: grid; gap: 6px; margin-top: 16px; padding-inline: 10px 18px; }
+dl { display: grid; gap: 4px; margin-top: 16px; padding-inline: 8px 16px; }
 dl div { display: flex; justify-content: space-between; }
 dt { color: var(--muted); }
 .total { font-size: var(--size-l); font-weight: 700; }
 .total dt { color: inherit; }
 address { display: grid; gap: 4px; font-style: normal; }
 address a { width: max-content; color: var(--brand); }
-.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 14px; border-radius: var(--round-control); background: #fff; font-size: var(--size-s); font-weight: 600; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 4px 12px; border-radius: var(--round-control); background: var(--white); font-size: var(--size-s); font-weight: 600; }
 @media (hover: hover) { .tools button:hover { background: var(--tint); } }
 .times { font-size: var(--size-s); color: var(--muted); }
 .cancel { --link: var(--danger); justify-self: start; }

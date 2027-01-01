@@ -83,7 +83,7 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
 </template>
 
 <style scoped>
-.crumbs { display: flex; align-items: center; gap: 10px; padding-block: 8px; font-size: var(--size-s); color: var(--muted); }
+.crumbs { display: flex; align-items: center; gap: 8px; padding-block: 8px; font-size: var(--size-s); color: var(--muted); }
 .crumbs a { display: inline-flex; align-items: center; min-height: 36px; }
 @media (hover: hover) { .crumbs a:hover { color: var(--brand); } }
 .top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(12px, 3vw, 44px); align-items: start; }
@@ -93,20 +93,20 @@ h2 { font-size: var(--size-l); margin-bottom: 8px; }
 .summary, .details p { color: var(--muted); max-width: 64ch; }
 .rating { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--size-m); }
 .deal { display: grid; gap: 4px; justify-items: start; }
-.cost { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.cost { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 .cost :deep(b) { font-size: var(--size-xl); }
 .cost :deep(s) { font-size: var(--size-m); }
 .discount { padding: 1px 8px; border-radius: var(--round-s); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--size-s); }
-.buy { display: flex; flex-wrap: wrap; align-items: center; gap: calc(14 * var(--f)); }
+.buy { display: flex; flex-wrap: wrap; align-items: center; gap: calc(12 * var(--f)); }
 .few { color: var(--accent-ink); font-weight: 600; }
-.gone { padding: calc(14 * var(--f)) calc(20 * var(--f)); border-radius: var(--round-s); background: var(--surface); }
-.marks { display: flex; flex-wrap: wrap; gap: 4px 10px; }
-.marks > * { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding-inline: 0 14px; border-radius: var(--round-control); color: var(--muted); font-size: var(--size-m); font-weight: 500; }
+.gone { padding: calc(12 * var(--f)) calc(20 * var(--f)); border-radius: var(--round-s); background: var(--surface); }
+.marks { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.marks > * { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding-inline: 0 12px; border-radius: var(--round-control); color: var(--muted); font-size: var(--size-m); font-weight: 500; }
 @media (hover: hover) { .marks > *:hover { color: var(--ink); } }
 .marks a { color: var(--brand); }
-.shipping { display: flex; align-items: center; gap: 10px; font-size: var(--size-m); color: var(--muted); }
-.details { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 4vw, 64px); margin-top: max(24px, 36 * var(--u)); }
-dl div { display: grid; grid-template-columns: 1fr 2fr; gap: max(6px, 16 * var(--u)); padding-block: 7px; border-top: 1px solid var(--line); }
+.shipping { display: flex; align-items: center; gap: 8px; font-size: var(--size-m); color: var(--muted); }
+.details { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 4vw, 64px); margin-top: max(24px, 36 * var(--u)); }
+dl div { display: grid; grid-template-columns: 1fr 2fr; gap: max(4px, 16 * var(--u)); padding-block: 8px; border-top: 1px solid var(--line); }
 dt { color: var(--muted); }
 dd { font-weight: 600; }
 </style>

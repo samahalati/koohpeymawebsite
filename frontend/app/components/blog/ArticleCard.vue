@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import type { Article } from '~/types/shop'
 
-defineProps<{ article: Article }>()
+defineProps<{ article: Article, eager?: boolean }>()
 </script>
 
 <template>
   <NuxtLink :to="`/blog/${article.slug}`">
-    <img :src="assetUrl(article.cover)" alt="" loading="lazy">
+    <img :src="assetUrl(article.cover)" alt="" :loading="eager ? 'eager' : 'lazy'">
     <h3>{{ article.title }}</h3>
     <time :datetime="article.published_at">{{ formatDate(article.published_at) }}</time>
   </NuxtLink>

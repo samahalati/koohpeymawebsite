@@ -23,10 +23,10 @@ watch(isOpen, async (open) => {
 
 <style scoped>
 .pop { position: relative; }
-.opener { display: inline-flex; align-items: center; gap: 6px; height: var(--control); padding-inline: max(9px, 14 * var(--u)); border: 1px solid var(--line); border-radius: var(--round-control); white-space: nowrap; }
+.opener { display: inline-flex; align-items: center; gap: 4px; height: var(--control); padding-inline: max(8px, 12 * var(--u)); border: 1px solid var(--line); border-radius: var(--round-control); white-space: nowrap; }
 @media (hover: hover) { .opener:hover { background: var(--surface); } }
 .on, .on:hover { border-color: var(--brand); color: var(--brand); font-weight: 600; }
 .turn { transition: rotate 0.2s; }
 [aria-expanded='true'] .turn { rotate: 180deg; }
-.panel { position: absolute; z-index: 15; top: calc(100% + 6px); right: 0; min-width: 190px; max-height: min(480px, 70svh); overflow-y: auto; overscroll-behavior: contain; padding: 6px; border: 1px solid var(--line); border-radius: var(--round-l); background: #fff; box-shadow: var(--lift); }
+.panel { position: absolute; z-index: 15; top: calc(100% + 6px); right: 0; min-width: 190px; max-height: min(480px, 70svh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; border: 1px solid var(--line); border-radius: var(--round-l); background: var(--white); box-shadow: var(--lift); }
 </style>

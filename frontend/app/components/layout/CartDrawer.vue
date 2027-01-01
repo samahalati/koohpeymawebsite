@@ -71,21 +71,21 @@ function empty() {
 </template>
 
 <style scoped>
-.sheet { height: 100%; display: flex; flex-direction: column; padding: 22px clamp(18px, 5vw, 28px); }
+.sheet { height: 100%; display: flex; flex-direction: column; padding: 20px clamp(16px, 5vw, 28px); }
 header { display: flex; justify-content: space-between; align-items: center; }
 h2 { font-size: var(--size-xl); }
 .shut, .bin { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
 @media (hover: hover) { .shut:hover:enabled { background: var(--tint); } }
 .bin { background: var(--surface); color: var(--muted); }
 @media (hover: hover) { .bin:hover:enabled { background: var(--danger-tint); color: var(--danger); } }
-ul { flex: 1; overflow-y: auto; overscroll-behavior: contain; margin-block: 10px; }
+ul { flex: 1; overflow-y: auto; overscroll-behavior: contain; margin-block: 8px; }
 li { display: flex; gap: 16px; padding-block: 12px; }
 .picture { flex: 0 0 92px; height: 100px; padding: 8px; background: var(--surface); border-radius: var(--round-s); }
 .choice { color: var(--muted); }
 li > div { flex: 1; min-width: 0; display: grid; gap: 4px; font-size: var(--size-m); overflow-wrap: anywhere; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.empty { flex: 1; display: grid; place-content: center; justify-items: center; gap: 18px; }
-.note, .gone { margin-top: 10px; padding: 8px 16px; border-radius: var(--round-s); }
+.empty { flex: 1; display: grid; place-content: center; justify-items: center; gap: 16px; }
+.note, .gone { margin-top: 8px; padding: 8px 16px; border-radius: var(--round-s); }
 .note { background: var(--accent-tint); }
 .note button { margin-inline: 0; }
 .gone { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); font-size: var(--size-m); }

@@ -49,7 +49,7 @@ const { status, key } = useStage(canvas, async (element) => {
 .low { inset: var(--step) 0 0; border-radius: 0 var(--round) var(--round); }
 .intro { position: absolute; bottom: calc(100% - var(--step)); right: 0; width: 42%; height: var(--step); display: flex; flex-direction: column; justify-content: center; }
 h1 { font: 800 var(--size-hero)/1.55 var(--text); }
-.intro p { margin: 6px 0 calc(16 * var(--f)); max-width: 42ch; color: var(--muted); font-size: clamp(12px, 11.2px + 0.27vw, 15px); }
+.intro p { margin: 4px 0 calc(16 * var(--f)); max-width: 42ch; color: var(--muted); font-size: clamp(12px, 11.2px + 0.27vw, 15px); }
 .mountain { position: absolute; left: 0; top: 0; width: var(--side); height: var(--step); overflow: hidden; }
 .mountain canvas { position: absolute; left: 0; top: 0; width: max(100%, 290px); max-width: none; height: calc(500 * var(--u)); min-height: 130%; cursor: grab; opacity: 0; transition: opacity 0.4s; touch-action: pan-y; }
 .mountain canvas:active { cursor: grabbing; }

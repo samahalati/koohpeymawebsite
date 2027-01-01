@@ -16,12 +16,12 @@ defineProps<{ title: string, text?: string, back?: { to: string, label: string }
 
 <style scoped>
 header { margin-bottom: 12px; }
-.pinned { position: sticky; z-index: 6; top: 0; margin-bottom: 14px; padding-block: 10px 12px; background: var(--paper); }
+.pinned { position: sticky; z-index: 6; top: 0; margin-bottom: 12px; padding-block: 8px 12px; background: var(--paper); }
 .back { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; font-size: var(--size-s); color: var(--muted); }
 @media (hover: hover) { .back:hover { color: var(--brand); } }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px calc(20 * var(--f)); }
 h1 { font-size: var(--size-xl); }
 .pinned h1 { font-size: var(--size-xl); }
 p { color: var(--muted); }
-.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 </style>

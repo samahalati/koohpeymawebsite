@@ -24,9 +24,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <p class="left">{{ words }}</p>
+  <p class="time">{{ words }}</p>
 </template>
 
 <style scoped>
-.left { color: var(--accent-ink); font-weight: 600; font-size: var(--size-s); font-variant-numeric: tabular-nums; }
+.time { color: var(--accent-ink); font-weight: 600; font-size: var(--size-s); font-variant-numeric: tabular-nums; }
 </style>

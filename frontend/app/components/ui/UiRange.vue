@@ -48,7 +48,7 @@ function press(event: PointerEvent) {
 </template>
 
 <style scoped>
-.range { --knob: 24px; display: grid; gap: 4px; width: min(300px, 100vw - 44px); padding: 10px 12px; }
+.range { --knob: 24px; display: grid; gap: 4px; width: min(300px, 100vw - 44px); padding: 8px 12px; }
 p { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; color: var(--muted); }
 b { color: var(--ink); }
 /* both handles stand on one line; the inputs over it let everything through but their handles */
@@ -59,9 +59,9 @@ input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100
 .above { z-index: 1; }
 input:focus-visible { outline: 0; }
 input::-webkit-slider-runnable-track { height: 44px; background: none; }
-input::-webkit-slider-thumb { appearance: none; width: var(--knob); height: var(--knob); margin-top: 10px; border: 3px solid #fff; border-radius: 50%; background: var(--brand); outline: 1px solid var(--edge-field); pointer-events: auto; cursor: grab; touch-action: none; }
+input::-webkit-slider-thumb { appearance: none; width: var(--knob); height: var(--knob); margin-top: 8px; border: 3px solid var(--white); border-radius: 50%; background: var(--brand); outline: 1px solid var(--edge-field); pointer-events: auto; cursor: grab; touch-action: none; }
 input::-moz-range-track { background: none; }
-input::-moz-range-thumb { box-sizing: border-box; width: var(--knob); height: var(--knob); border: 3px solid #fff; border-radius: 50%; background: var(--brand); outline: 1px solid var(--edge-field); pointer-events: auto; cursor: grab; touch-action: none; }
+input::-moz-range-thumb { box-sizing: border-box; width: var(--knob); height: var(--knob); border: 3px solid var(--white); border-radius: 50%; background: var(--brand); outline: 1px solid var(--edge-field); pointer-events: auto; cursor: grab; touch-action: none; }
 input:focus-visible::-webkit-slider-thumb { outline: var(--frame); outline-offset: 1px; }
 input:focus-visible::-moz-range-thumb { outline: var(--frame); outline-offset: 1px; }
 .link { justify-self: start; font-size: var(--size-s); margin-inline: -12px; }

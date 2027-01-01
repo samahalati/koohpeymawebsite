@@ -31,8 +31,8 @@ const circles = computed(() => stories.value.map(story => ({ ...story, isSeen: s
 </template>
 
 <style scoped>
-.rail { margin-top: 14px; }
-.circle { display: grid; justify-items: center; align-content: start; gap: 5px; font-size: var(--size-s); white-space: nowrap; }
+.rail { margin-top: 12px; }
+.circle { display: grid; justify-items: center; align-content: start; gap: 4px; font-size: var(--size-s); white-space: nowrap; }
 /* a story not watched yet has a ring, as on Instagram; it goes away after the last photo. The photo keeps its size */
 .circle span { position: relative; width: max(56px, 64 * var(--u)); height: max(56px, 64 * var(--u)); padding: 4px; border-radius: 50%; }
 .circle span::before { content: ''; position: absolute; inset: 0; border: 2px solid var(--accent); border-radius: 50%; transition: opacity 0.5s 0.3s; }
@@ -44,5 +44,5 @@ const circles = computed(() => stories.value.map(story => ({ ...story, isSeen: s
 .circle:focus-visible { outline: 0; }
 .circle:focus-visible span { outline: var(--frame); outline-offset: 1px; }
 @media (hover: hover) { .circle:hover { color: var(--brand); } }
-.models img { object-fit: contain; padding: 6px; }
+.models img { object-fit: contain; padding: 4px; }
 </style>

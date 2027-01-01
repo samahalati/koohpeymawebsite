@@ -5,6 +5,8 @@
 :root {
   /* 60: the ground */
   --paper: #ffffff;
+  --white: #ffffff;       /* words and grounds on a colour or a photo */
+  --black: #000000;       /* only for shades over photos and for masks */
   --surface: #f3f5f0;     /* quiet panels, behind products */
   --line: #dfe4da;
   /* 30: the logo's greens */
@@ -47,6 +49,9 @@
   --round-control: 999px; /* what can be pressed, and search */
   --round-s: 5px;         /* badges, small photos */
   --gap-section: clamp(32px, 4.1vw, 56px);
+  /* how things arrive: fast at first, then settling */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --lift: 0 4px 12px rgb(from var(--ink) r g b / 0.12); /* only for what floats over the page */
 }
 

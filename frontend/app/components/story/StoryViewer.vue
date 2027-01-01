@@ -98,10 +98,10 @@ defineExpose({ open })
 </template>
 
 <style scoped>
-.viewer { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: color-mix(in oklch, var(--ink), #000 45%); color: #fff; }
-.viewer[open] { display: grid; place-items: center; transform-origin: var(--origin); animation: grow 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.viewer { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: color-mix(in oklch, var(--ink), var(--black) 45%); color: var(--white); }
+.viewer[open] { display: grid; place-items: center; transform-origin: var(--origin); animation: grow 0.32s var(--ease-drawer); }
 .viewer:focus { outline: none; }
-@keyframes grow { from { transform: scale(0.05); opacity: 0; } }
+@keyframes grow { from { transform: scale(0.2); opacity: 0; } }
 :global(html:has(.viewer[open])) { overflow: hidden; }
 
 /* a phone: the stories are the sides of a turning cube */
@@ -114,7 +114,7 @@ defineExpose({ open })
 .controls button { width: 44px; height: 44px; display: grid; place-items: center; }
 .held .controls, .held :deep(.top), .held :deep(.bottom) { opacity: 0; }
 .arrow { position: absolute; top: 50%; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.spinner { position: absolute; inset: 0; margin: auto; width: 44px; height: 44px; border: 3px solid rgb(255 255 255 / 0.3); border-top-color: #fff; border-radius: 50%; pointer-events: none; animation: spin 0.8s linear infinite; }
+.spinner { position: absolute; inset: 0; margin: auto; width: 44px; height: 44px; border: 3px solid rgb(from var(--white) r g b / 0.3); border-top-color: var(--white); border-radius: 50%; pointer-events: none; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { rotate: 1turn; } }
 
 /* a wide screen: the open story in the middle, the others small on both sides */
@@ -130,10 +130,10 @@ defineExpose({ open })
   @media (hover: hover) { .jump:hover { background: rgb(from var(--ink) r g b / 0.25); } }
   .side:not(.front) :deep(.top) { inset: 0; z-index: 1; display: grid; place-content: center; padding: 0; background: none; pointer-events: none; }
   .side:not(.front) :deep(.owner) { flex-direction: column; font-size: 38px; white-space: nowrap; }
-  .side:not(.front) :deep(.owner img) { width: 150px; height: 150px; border: 6px solid #fff; }
+  .side:not(.front) :deep(.owner img) { width: 150px; height: 150px; border: 6px solid var(--white); }
   .controls { z-index: 2; }
-  .arrow { z-index: 2; width: 44px; height: 44px; margin-top: -22px; display: grid; place-items: center; clip-path: none; border-radius: 50%; background: rgb(255 255 255 / 0.85); color: var(--ink); }
-  @media (hover: hover) { .arrow:hover { background: #fff; } }
+  .arrow { z-index: 2; width: 44px; height: 44px; margin-top: -20px; display: grid; place-items: center; clip-path: none; border-radius: 50%; background: rgb(from var(--white) r g b / 0.85); color: var(--ink); }
+  @media (hover: hover) { .arrow:hover { background: var(--white); } }
   .back { right: -62px; }
   .on { left: -62px; }
 }

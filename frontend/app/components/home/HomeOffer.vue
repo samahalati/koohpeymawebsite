@@ -19,7 +19,7 @@ const endsAt = computed(() => products[0]?.offer_ends_at)
 </template>
 
 <style scoped>
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 12px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 8px; margin-bottom: 12px; }
 h2 { font-size: var(--size-title); }
 .link { margin-inline-start: auto; }
 </style>

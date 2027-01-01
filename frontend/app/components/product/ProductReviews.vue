@@ -68,17 +68,17 @@ async function send() {
 
 <style scoped>
 .reviews { scroll-margin-top: 110px; }
-h2 { font-size: var(--size-l); margin-bottom: 10px; }
-.columns { display: grid; grid-template-columns: clamp(162px, 109px + 13.6vw, 295px) minmax(0, 1fr); gap: max(10px, 16 * var(--u)); align-items: start; }
+h2 { font-size: var(--size-l); margin-bottom: 8px; }
+.columns { display: grid; grid-template-columns: clamp(162px, 109px + 13.6vw, 295px) minmax(0, 1fr); gap: max(8px, 16 * var(--u)); align-items: start; }
 aside { display: grid; gap: 16px; }
 .score { padding-bottom: 8px; }
-.score > b { margin-inline-end: 10px; font: 700 max(26px, 34 * var(--u))/1.2 var(--text); }
+.score > b { margin-inline-end: 8px; font: 700 max(26px, 34 * var(--u))/1.2 var(--text); }
 .score > span { color: var(--muted); }
-dl { display: grid; gap: 6px; margin-top: 14px; }
+dl { display: grid; gap: 4px; margin-top: 12px; }
 dl div { display: grid; grid-template-columns: 1em 1fr; align-items: center; gap: 12px; font-size: var(--size-s); }
 dd { height: 10px; border-radius: var(--round-s); overflow: hidden; background: var(--tint); }
 i { display: block; height: 100%; background: var(--ink); }
-form, .invite { display: grid; gap: 12px; justify-items: start; padding: calc(16 * var(--f)) max(12px, 18 * var(--u)); border-radius: var(--round-l); background: var(--surface); }
+form, .invite { display: grid; gap: 12px; justify-items: start; padding: calc(16 * var(--f)) max(12px, 16 * var(--u)); border-radius: var(--round-l); background: var(--surface); }
 form > .field { width: 100%; }
 fieldset { display: flex; align-items: center; margin: 0; margin-inline-start: calc(-8 * var(--u)); padding: 0; border: 0; }
 legend { padding-inline-start: 8px; font-weight: 700; font-size: var(--size-l); }
@@ -88,11 +88,11 @@ label:has(:focus-visible) { outline: var(--frame); border-radius: var(--round-l)
 .error { color: var(--danger); font-size: var(--size-s); }
 /* each opinion is as tall as its words, so the cards fill columns like stones in a wall */
 ul { columns: 2 210px; column-gap: 16px; }
-li { display: grid; gap: 8px; margin-bottom: max(10px, 16 * var(--u)); padding: max(12px, 16 * var(--u)); border-radius: var(--round-l); background: var(--surface); break-inside: avoid; }
+li { display: grid; gap: 8px; margin-bottom: max(8px, 16 * var(--u)); padding: max(12px, 16 * var(--u)); border-radius: var(--round-l); background: var(--surface); break-inside: avoid; }
 li.low { background: var(--accent-tint); }
-.stars { display: flex; gap: 3px; color: var(--ink); }
+.stars { display: flex; gap: 4px; color: var(--ink); }
 blockquote { margin: 0; line-height: 1.85; overflow-wrap: anywhere; white-space: pre-line; }
 li footer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; font-size: var(--size-s); }
 time { color: var(--muted); }
-.none { display: flex; align-items: center; gap: 14px; padding-block: 22px; color: var(--muted); }
+.none { display: flex; align-items: center; gap: 12px; padding-block: 20px; color: var(--muted); }
 </style>

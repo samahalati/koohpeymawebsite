@@ -37,10 +37,10 @@ async function saved(category?: PanelCategory) {
 <style scoped>
 .list { --most: 5; }
 .list > .card { grid-column: 1 / -1; }
-article { display: grid; justify-items: center; padding: calc(22 * var(--f)) 10px calc(12 * var(--f)); border-radius: var(--round-l); background: var(--surface); text-align: center; }
+article { display: grid; justify-items: center; padding: calc(20 * var(--f)) 8px calc(12 * var(--f)); border-radius: var(--round-l); background: var(--surface); text-align: center; }
 img { width: max(64px, 104 * var(--u)); height: max(64px, 104 * var(--u)); margin-bottom: 12px; border-radius: 50%; object-fit: cover; }
-h2 { display: flex; align-items: center; justify-content: center; gap: 6px; }
+h2 { display: flex; align-items: center; justify-content: center; gap: 4px; }
 p { font-size: var(--size-s); color: var(--muted); }
-button:not(.button) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 10px; padding-inline: 18px; border-radius: var(--round-control); background: #fff; font-weight: 700; }
+button:not(.button) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; padding-inline: 16px; border-radius: var(--round-control); background: var(--white); font-weight: 700; }
 @media (hover: hover) { button:not(.button):hover { background: var(--tint); } }
 </style>

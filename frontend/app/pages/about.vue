@@ -13,9 +13,9 @@
 </template>
 
 <style scoped>
-.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(14px, 3vw, 44px); align-items: center; }
+.body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(12px, 3vw, 44px); align-items: center; }
 img { width: 100%; height: min(38vw, 340px); object-fit: cover; border-radius: var(--round-l); }
-p + p { margin-top: 10px; }
+p + p { margin-top: 8px; }
 a { color: var(--brand); font-weight: 700; }
 @media (hover: hover) { a:hover { color: var(--accent-ink); } }
 </style>

@@ -67,18 +67,18 @@ const prepare = async (chosen: File) => ({ file: chosen, caption: '' })
 </template>
 
 <style scoped>
-form, .texts { display: grid; gap: 18px; }
-form { gap: 26px; }
-.columns { display: grid; grid-template-columns: minmax(0, 220fr) minmax(0, 460fr) minmax(0, 330fr); gap: max(12px, 26 * var(--u)); }
+form, .texts { display: grid; gap: 16px; }
+form { gap: 24px; }
+.columns { display: grid; grid-template-columns: minmax(0, 220fr) minmax(0, 460fr) minmax(0, 330fr); gap: max(12px, 24 * var(--u)); }
 .texts { min-width: 0; align-content: start; }
 fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
-legend { padding: 0; margin-bottom: 10px; font-weight: 600; }
-.shapes { display: flex; flex-wrap: wrap; gap: 6px; }
-.shapes button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-l); background: #fff; }
+legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+.shapes { display: flex; flex-wrap: wrap; gap: 4px; }
+.shapes button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--round-l); background: var(--white); }
 @media (hover: hover) { .shapes button:hover { background: var(--tint-deep); } }
-.shapes [aria-pressed='true'], .shapes [aria-pressed='true']:hover { background: var(--brand); color: #fff; }
+.shapes [aria-pressed='true'], .shapes [aria-pressed='true']:hover { background: var(--brand); color: var(--white); }
 .error { color: var(--danger); }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .row button:not(.button) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 16px; font-weight: 600; }
 .remove { margin-inline-start: auto; color: var(--danger); }
 </style>

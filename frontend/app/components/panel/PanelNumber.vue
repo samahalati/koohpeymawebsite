@@ -21,10 +21,10 @@ function type(event: Event) {
 </template>
 
 <style scoped>
-.number { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.number { display: grid; gap: 4px; align-content: start; min-width: 0; }
 label { font-weight: 600; font-size: var(--size-m); }
 span { position: relative; }
-input { width: 100%; min-height: var(--control); padding: 8px max(10px, 18 * var(--u)); border: 1px solid var(--edge-field); border-radius: var(--round-s); background: #fff; font-size: var(--size-m); }
+input { width: 100%; min-height: var(--control); padding: 8px max(8px, 16 * var(--u)); border: 1px solid var(--edge-field); border-radius: var(--round-s); background: var(--white); font-size: var(--size-m); }
 @media (hover: hover) { input:hover { border-color: var(--muted); } }
 small { position: absolute; inset-block: 0; inset-inline-end: max(8px, 16 * var(--u)); display: grid; place-items: center; color: var(--muted); font-size: var(--size-s); pointer-events: none; }
 p { font-size: var(--size-s); line-height: 1.7; color: var(--muted); }

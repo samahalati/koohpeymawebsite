@@ -36,20 +36,20 @@ const isHere = (path: string, category?: string) => (route.path === path && rout
 </template>
 
 <style scoped>
-.bar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+.bar { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
 .row { position: relative; display: flex; align-items: center; gap: calc(8 * var(--f)); min-height: 64px; }
-.tool { position: relative; flex: none; min-width: var(--control); height: var(--control); display: flex; align-items: center; justify-content: center; gap: calc(9 * var(--f)); border-radius: var(--round-control); background: var(--surface); font-weight: 600; font-size: var(--size-m); transition: background-color 0.2s, filter 0.3s; }
+.tool { position: relative; flex: none; min-width: var(--control); height: var(--control); display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--f)); border-radius: var(--round-control); background: var(--surface); font-weight: 600; font-size: var(--size-m); transition: background-color 0.2s, filter 0.3s; }
 .tool:active { filter: brightness(0.86); transition-duration: 0s; }
 @media (hover: hover) { .tool:hover { background: var(--tint); } }
 .account { padding-inline: calc(16 * var(--f)) calc(20 * var(--f)); }
-.tool b { position: absolute; top: -4px; left: -4px; min-width: 19px; height: 19px; padding-inline: 5px; border-radius: var(--round-control); background: var(--accent); color: var(--on-accent); font-size: var(--size-s); line-height: 19px; text-align: center; }
+.tool b { position: absolute; top: -4px; left: -4px; min-width: 19px; height: 19px; padding-inline: 4px; border-radius: var(--round-control); background: var(--accent); color: var(--on-accent); font-size: var(--size-s); line-height: 19px; text-align: center; }
 .find { flex: 0 1 330px; min-width: 0; }
-.wide { display: flex; align-items: center; gap: calc(4 * var(--u)); margin-inline: auto calc(18 * var(--u)); }
-.wide > .nav-link, .categories > .nav-link { gap: 6px; padding-inline: max(5px, 16 * var(--u)); }
+.wide { display: flex; align-items: center; gap: calc(4 * var(--u)); margin-inline: auto calc(16 * var(--u)); }
+.wide > .nav-link, .categories > .nav-link { gap: 4px; padding-inline: max(4px, 16 * var(--u)); }
 .categories { position: relative; }
 .turn { transition: rotate 0.2s; }
 [aria-expanded='true'] .turn { rotate: 180deg; }
-.list { position: absolute; top: calc(100% + 12px); left: calc(-120 * var(--u)); width: calc(480 * var(--f)); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: var(--round-l); box-shadow: var(--lift); }
+.list { position: absolute; top: calc(100% + 12px); left: calc(-120 * var(--u)); width: calc(480 * var(--f)); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px; background: var(--white); border: 1px solid var(--line); border-radius: var(--round-l); box-shadow: var(--lift); }
 .list .nav-link { min-height: var(--control); }
 small { margin-inline-start: auto; font-size: var(--size-s); font-weight: 400; color: var(--muted); }
 

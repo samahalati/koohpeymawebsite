@@ -54,12 +54,12 @@ function submit() {
 
 <style scoped>
 form { position: relative; }
-.results { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; width: max(100%, 280px); padding: 6px; border: 1px solid var(--line); border-radius: var(--round-l); background: var(--paper); box-shadow: var(--lift); }
-li a { display: flex; align-items: center; gap: 10px; padding: 5px 8px; border-radius: var(--round-s); }
+.results { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; width: max(100%, 280px); padding: 4px; border: 1px solid var(--line); border-radius: var(--round-l); background: var(--paper); box-shadow: var(--lift); }
+li a { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: var(--round-s); }
 @media (hover: hover) { li a:hover, .all:hover { background: var(--surface); } }
 .picture { flex: none; width: 38px; height: 38px; }
 .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 b { font-size: var(--size-s); font-weight: 600; }
 .all { width: 100%; min-height: 38px; margin-top: 4px; border-radius: var(--round-s); color: var(--brand); font-weight: 600; }
-p { padding: 10px; color: var(--muted); }
+p { padding: 8px; color: var(--muted); }
 </style>

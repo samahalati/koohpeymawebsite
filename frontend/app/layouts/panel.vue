@@ -69,16 +69,16 @@ useHead({ title: () => `${here.value?.label ?? 'پنل'} | پنل سامیت ت�
   display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; background: var(--paper); font-size: var(--size-m); line-height: 1.7;
 }
 .panel :deep(h2) { font: 700 var(--size-m)/1.6 var(--text); }
-.edge { position: sticky; z-index: 20; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding-block: 14px; }
+.edge { position: sticky; z-index: 20; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding-block: 12px; }
 .exit { width: calc(56 * var(--f)); display: grid; justify-items: center; gap: 2px; padding-block: 8px; border-radius: var(--round-l); font-size: var(--size-s); font-weight: 500; }
 @media (hover: hover) { .exit:hover { background: var(--surface); } }
-.opener { position: relative; flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--brand); color: #fff; }
+.opener { position: relative; flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--brand); color: var(--white); }
 @media (hover: hover) { .opener:hover { background: var(--brand-deep); } }
 .opener .count { position: absolute; top: -6px; left: -6px; }
 small { margin-inline-start: auto; font-size: var(--size-s); font-weight: 400; color: var(--muted); }
-main { width: min(1280px, 100% - clamp(10px, 2.2vw, 32px)); margin-inline: 0 auto; padding-block: 18px 80px; outline: 0; }
+main { width: min(1280px, 100% - clamp(10px, 2.2vw, 32px)); margin-inline: 0 auto; padding-block: 16px 80px; outline: 0; }
 .demo { padding-top: 12px; font-size: var(--size-s); color: var(--muted); }
-.skip { position: fixed; z-index: 50; top: -80px; right: 16px; padding: 12px 22px; background: var(--ink); color: #fff; }
+.skip { position: fixed; z-index: 50; top: -80px; right: 16px; padding: 12px 20px; background: var(--ink); color: var(--white); }
 .skip:focus { top: 12px; }
 @media print { .edge, .demo, .skip { display: none; } .panel { display: block; } }
 </style>

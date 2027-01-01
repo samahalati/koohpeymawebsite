@@ -77,19 +77,19 @@ const dropModel = () => { turn.value = { ...turn.value, model: null, modelUrl: n
 </template>
 
 <style scoped>
-.turn { display: grid; justify-items: start; gap: 18px; }
-.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: max(12px, 26 * var(--u)); width: 100%; }
+.turn { display: grid; justify-items: start; gap: 16px; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: max(12px, 24 * var(--u)); width: 100%; }
 .view { display: grid; align-content: start; gap: 8px; min-width: 0; }
 .stage { height: max(180px, 300 * var(--u)); border-radius: var(--round-s); background: var(--tint); }
 .view p { font-size: var(--size-s); color: var(--muted); }
 .view .error { color: var(--danger); }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; }
-.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: #fff; font-size: var(--size-s); font-weight: 600; }
+.tools button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px; border-radius: var(--round-control); background: var(--white); font-size: var(--size-s); font-weight: 600; }
 @media (hover: hover) { .tools button:hover { background: var(--tint); } }
 .gone { color: var(--danger); }
 progress { width: 100%; height: 8px; accent-color: var(--brand); }
 .guide { display: grid; align-content: start; gap: 12px; counter-reset: step; font-size: var(--size-m); }
-.guide li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; counter-increment: step; }
+.guide li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; counter-increment: step; }
 .guide li::before { content: counter(step, persian); height: 30px; display: grid; place-items: center; border-radius: 50%; background: var(--tint); font-size: var(--size-s); font-weight: 700; }
 .both { padding: 8px 16px; border-radius: var(--round-s); background: var(--accent-tint); font-size: var(--size-s); }
 </style>

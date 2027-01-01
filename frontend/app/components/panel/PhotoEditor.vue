@@ -45,12 +45,12 @@ const describe = (i: number, caption?: string) => { photos.value = photos.value.
 </template>
 
 <style scoped>
-.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(96px, 168 * var(--u)), 1fr)); gap: max(8px, 14 * var(--u)); }
+.photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(96px, 168 * var(--u)), 1fr)); gap: max(8px, 12 * var(--u)); }
 figure { position: relative; aspect-ratio: 1; border-radius: var(--round-s); background: var(--surface); overflow: hidden; }
 .tall figure { aspect-ratio: 9 / 16; }
 img { width: 100%; height: 100%; object-fit: cover; }
 .whole { object-fit: contain; }
-figcaption { position: absolute; inset: auto 10px 10px auto; padding: 1px 12px; border-radius: var(--round-control); background: var(--ink); color: #fff; font-size: var(--size-s); }
+figcaption { position: absolute; inset: auto 10px 10px auto; padding: 1px 12px; border-radius: var(--round-control); background: var(--ink); color: var(--white); font-size: var(--size-s); }
 .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 44px)); justify-content: center; }
 .tools button { width: 100%; height: 44px; display: grid; place-items: center; border-radius: var(--round-control); }
 @media (hover: hover) { .tools button:hover:enabled { background: var(--surface); } }

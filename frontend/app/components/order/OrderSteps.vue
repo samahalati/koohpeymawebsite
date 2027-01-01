@@ -9,7 +9,7 @@ defineProps<{ labels: readonly string[], reached: number }>()
 
 <style scoped>
 ol { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
-li { padding-top: 6px; border-top: 4px solid var(--tint-deep); color: var(--muted); font-size: var(--size-s); }
+li { padding-top: 4px; border-top: 4px solid var(--tint-deep); color: var(--muted); font-size: var(--size-s); }
 .done { border-color: var(--brand); color: var(--ink); }
 [aria-current] { font-weight: 700; }
 </style>

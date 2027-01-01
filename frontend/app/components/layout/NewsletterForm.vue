@@ -24,9 +24,9 @@ async function subscribe() {
 <style scoped>
 label { font-size: var(--size-s); color: var(--on-ink-2); }
 .field { display: flex; gap: 8px; margin-top: 8px; }
-input { flex: 1; min-width: 0; height: 44px; border: 0; border-radius: var(--round-control); background: var(--ink-2); padding-inline: max(10px, 18 * var(--u)); color: #fff; text-align: start; }
-input::placeholder { color: rgb(255 255 255 / 0.6); }
-button { min-width: max(48px, 88 * var(--u)); min-height: 44px; border-radius: var(--round-control); background: #fff; color: var(--ink); font-weight: 600; }
+input { flex: 1; min-width: 0; height: 44px; border: 0; border-radius: var(--round-control); background: var(--ink-2); padding-inline: max(8px, 16 * var(--u)); color: var(--white); text-align: start; }
+input::placeholder { color: rgb(from var(--white) r g b / 0.6); }
+button { min-width: max(48px, 88 * var(--u)); min-height: 44px; border-radius: var(--round-control); background: var(--white); color: var(--ink); font-weight: 600; }
 @media (hover: hover) { button:hover:enabled { background: var(--tint); } }
 p { color: var(--accent-tint); font-size: var(--size-s); }
 </style>

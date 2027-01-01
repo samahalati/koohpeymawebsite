@@ -40,18 +40,18 @@ const typed = (event: Event) => (event.target as HTMLInputElement).value
 </template>
 
 <style scoped>
-.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(18 * var(--f)) max(12px, 26 * var(--u)); }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(16 * var(--f)) max(12px, 24 * var(--u)); }
 h3 { margin-bottom: 8px; font: 600 var(--size-m)/1.6 var(--text); }
 ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-li { display: flex; gap: 6px; }
-input { min-width: 0; height: 44px; border: 1px solid var(--edge-field); border-radius: var(--round-s); background: #fff; }
-.label { flex: 1 1 0; width: 0; padding: 6px 12px; }
+li { display: flex; gap: 4px; }
+input { min-width: 0; height: 44px; border: 1px solid var(--edge-field); border-radius: var(--round-s); background: var(--white); }
+.label { flex: 1 1 0; width: 0; padding: 4px 12px; }
 input[type='color'] { flex: none; width: 48px; padding: 4px; cursor: pointer; }
 li button { flex: none; min-width: 44px; height: 44px; padding-inline: 12px; border-radius: var(--round-control); background: var(--tint); font-size: var(--size-s); }
 li [aria-pressed='false'] { background: var(--danger-tint); color: var(--danger); }
 li .gone { display: grid; place-items: center; padding: 0; background: none; color: var(--muted); }
 @media (hover: hover) { .gone:hover { color: var(--danger); } }
-.add { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; font-weight: 600; font-size: var(--size-m); color: var(--brand); }
+.add { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; font-weight: 600; font-size: var(--size-m); color: var(--brand); }
 .note, .error { grid-column: 1 / -1; font-size: var(--size-s); color: var(--muted); }
 .error { color: var(--danger); }
 </style>

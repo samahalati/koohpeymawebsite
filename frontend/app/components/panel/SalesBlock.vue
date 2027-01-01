@@ -27,14 +27,14 @@ function change({ value, previous }: Compared) {
 </template>
 
 <style scoped>
-.top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
-h2 { display: flex; align-items: center; gap: 10px; }
+.top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
+h2 { display: flex; align-items: center; gap: 8px; }
 .sum { font: 700 clamp(18px, 14.6px + 0.87vw, 26px)/1.5 var(--text); }
 .sum span { font-size: var(--size-m); font-weight: 400; }
 p, dt { color: var(--muted); font-size: var(--size-s); }
 .sum { color: var(--ink); }
-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr)); gap: max(8px, 24 * var(--u)); margin-top: 10px; }
-dl div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; column-gap: calc(12 * var(--u)); padding-top: 10px; border-top: 1px solid var(--line); }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr)); gap: max(8px, 24 * var(--u)); margin-top: 8px; }
+dl div { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; column-gap: calc(12 * var(--u)); padding-top: 8px; border-top: 1px solid var(--line); }
 dl .sign { grid-row: span 2; margin-top: 2px; }
 dd { font: 700 var(--size-l)/1.5 var(--text); }
 small { display: block; font-size: var(--size-s); }

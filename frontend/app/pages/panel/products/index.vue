@@ -45,19 +45,19 @@ const stockOf = ({ stock }: ProductRow) => (stock ? `${formatNumber(stock)} در
 </template>
 
 <style scoped>
-article { position: relative; min-width: 0; padding: 10px 10px 14px; border-radius: var(--round-l); background: var(--surface); }
+article { position: relative; min-width: 0; padding: 8px 8px 12px; border-radius: var(--round-l); background: var(--surface); }
 @media (hover: hover) { article:hover { background: var(--tint); } }
-.stand { position: relative; height: max(104px, 172 * var(--u)); padding: calc(16 * var(--u)); border-radius: var(--round-s); background: #fff; }
+.stand { position: relative; height: max(104px, 172 * var(--u)); padding: calc(16 * var(--u)); border-radius: var(--round-s); background: var(--white); }
 .stand img { width: 100%; height: 100%; object-fit: contain; }
 .hidden .stand img { opacity: 0.35; }
-.discount { position: absolute; top: 10px; right: 10px; padding: 0 7px; border-radius: var(--round-s); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--size-s); line-height: 24px; }
+.discount { position: absolute; top: 10px; right: 10px; padding: 0 8px; border-radius: var(--round-s); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--size-s); line-height: 24px; }
 .turns { position: absolute; top: 10px; left: 10px; }
-.off { position: absolute; inset: auto 10px 10px auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--size-s); font-weight: 700; }
-h2, p, .price, footer { padding-inline: 6px; }
-h2 { margin-top: 10px; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
+.off { position: absolute; inset: auto 10px 10px auto; display: inline-flex; align-items: center; gap: 4px; font-size: var(--size-s); font-weight: 700; }
+h2, p, .price, footer { padding-inline: 4px; }
+h2 { margin-top: 8px; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: anywhere; }
 h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--round-l); }
 p { font-size: var(--size-s); color: var(--muted); }
-.price { display: block; margin-block: 6px; font-size: var(--size-l); }
+.price { display: block; margin-block: 4px; font-size: var(--size-l); }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; font-size: var(--size-s); color: var(--muted); }
 .few { font-weight: 700; color: var(--accent-ink); }
 </style>

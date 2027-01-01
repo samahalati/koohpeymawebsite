@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { ProductCard } from '~/types/shop'
 
-const { product } = defineProps<{ product: ProductCard }>()
+/** `eager` for a card on the first screen of its page. */
+const { product } = defineProps<{ product: ProductCard, eager?: boolean }>()
 const { buy, isBuying } = useProductActions(() => product)
 const colors = computed(() => optionsOf(product, 'color')), sizes = computed(() => optionsOf(product, 'size'))
 const choose = computed(() => choiceLabel(product))
@@ -10,7 +11,7 @@ const choose = computed(() => choiceLabel(product))
 <template>
   <article class="card">
     <div class="stand">
-      <ProductPicture :image="product.images[0]" :alt="`${product.kind} ${product.name}`" />
+      <ProductPicture :image="product.images[0]" :alt="`${product.kind} ${product.name}`" :eager="eager" />
       <span v-if="product.discount_percent" class="discount"><span class="visually-hidden">تخفیف</span>٪{{ formatCount(product.discount_percent) }}</span>
       <ProductMarks :product="product" class="marks" />
     </div>
@@ -27,11 +28,11 @@ const choose = computed(() => choiceLabel(product))
 </template>
 
 <style scoped>
-.card { container-type: inline-size; position: relative; display: flex; flex-direction: column; min-width: 0; padding: var(--card-pad, 0px); border-radius: var(--round-l); background: #fff; }
+.card { container-type: inline-size; position: relative; display: flex; flex-direction: column; min-width: 0; padding: var(--card-pad, 0px); border-radius: var(--round-l); background: var(--white); }
 /* the picture and its distances follow the width of the card, so a small card is the large one made smaller */
-.stand { position: relative; height: min(200px, 96cqi); margin-bottom: 10px; padding: min(22px, 11cqi) min(18px, 9cqi) min(16px, 8cqi); border-radius: var(--round-l); background: var(--surface); transition: background 0.15s; }
+.stand { position: relative; height: min(200px, 96cqi); margin-bottom: 8px; padding: min(20px, 11cqi) min(16px, 9cqi) min(16px, 8cqi); border-radius: var(--round-l); background: var(--surface); transition: background 0.15s; }
 @media (hover: hover) { .card:hover .stand { background: var(--tint); } }
-.discount { position: absolute; top: min(12px, 5cqi); right: min(12px, 5cqi); padding: 0 6px; border-radius: var(--round-s); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--size-s); line-height: 21px; }
+.discount { position: absolute; top: min(12px, 5cqi); right: min(12px, 5cqi); padding: 0 4px; border-radius: var(--round-s); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--size-s); line-height: 21px; }
 .marks { position: absolute; top: min(6px, 1cqi); left: min(6px, 1cqi); }
 h3 { font: 600 var(--size-m)/1.6 var(--text); }
 h3 span { display: block; font-weight: 400; font-size: var(--size-s); color: var(--muted); }
@@ -51,5 +52,5 @@ footer { display: flex; align-items: flex-end; justify-content: space-between; g
 /* a larger place to press, but not past the card's left edge: the last card would make its row scroll too far */
 .add::before { content: ''; position: absolute; inset: -4px -4px -4px 0; }
 .add[aria-busy] { background: var(--tint-deep); }
-@media (hover: hover) { .add:hover:enabled { background: var(--brand); color: #fff; } }
+@media (hover: hover) { .add:hover:enabled { background: var(--brand); color: var(--white); } }
 </style>

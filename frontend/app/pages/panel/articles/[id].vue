@@ -55,9 +55,9 @@ async function remove() {
 </template>
 
 <style scoped>
-form { display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 28%, 350px); gap: max(8px, 14 * var(--u)); align-items: start; }
-aside { display: grid; gap: 14px; }
-.texts { display: grid; gap: 18px; }
+form { display: grid; grid-template-columns: minmax(0, 1fr) clamp(130px, 28%, 350px); gap: max(8px, 12 * var(--u)); align-items: start; }
+aside { display: grid; gap: 12px; }
+.texts { display: grid; gap: 16px; }
 .body :deep(textarea) { min-height: 420px; line-height: 2; }
 .error { color: var(--danger); }
 .remove { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--danger); font-weight: 600; }

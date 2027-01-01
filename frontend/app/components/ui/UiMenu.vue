@@ -17,7 +17,7 @@ const isOpen = defineModel<boolean>('open', { required: true })
 
 <style scoped>
 /* the cross lies where the button was, so one spot opens and closes the menu */
-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 10px; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 8px; }
 header button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface); }
 @media (hover: hover) { header button:hover { background: var(--tint); } }
 nav { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 16px; }

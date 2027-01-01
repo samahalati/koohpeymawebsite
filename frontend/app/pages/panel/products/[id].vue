@@ -134,17 +134,17 @@ const prepare = async (file: File) => {
 </template>
 
 <style scoped>
-form { display: grid; grid-template-columns: minmax(0, 1fr) clamp(126px, 26.4%, 330px); gap: max(8px, 14 * var(--u)); align-items: start; }
-.main, aside { display: grid; gap: max(8px, 14 * var(--u)); min-width: 0; grid-template-columns: minmax(0, 1fr); }
-.main > .card, aside > .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+form { display: grid; grid-template-columns: minmax(0, 1fr) clamp(126px, 26.4%, 330px); gap: max(8px, 12 * var(--u)); align-items: start; }
+.main, aside { display: grid; gap: max(8px, 12 * var(--u)); min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.main > .card, aside > .card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .card :deep(header) { margin-bottom: 0; }
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(18 * var(--u)) max(8px, 18 * var(--u)); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(16 * var(--u)) max(8px, 16 * var(--u)); }
 .state { font-size: var(--size-s); color: var(--muted); }
 .state.error { color: var(--danger); }
-.select { display: grid; gap: 6px; align-content: start; font-weight: 600; font-size: var(--size-m); }
+.select { display: grid; gap: 4px; align-content: start; font-weight: 600; font-size: var(--size-m); }
 .select select { min-height: var(--control); border: 1px solid var(--edge-field); border-radius: var(--round-s); font-weight: 400; font-size: var(--size-m); }
 /* the card keeps the shapes it has in the shop */
-.preview { display: grid; gap: 10px; padding: max(8px, 18 * var(--u)); border: 1px solid var(--line); border-radius: var(--round-l); }
+.preview { display: grid; gap: 8px; padding: max(8px, 16 * var(--u)); border: 1px solid var(--line); border-radius: var(--round-l); }
 .preview h2 { font: 600 var(--size-s) var(--text); color: var(--muted); }
 .remove { --link: var(--danger); justify-self: start; }
 </style>

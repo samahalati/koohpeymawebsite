@@ -40,7 +40,7 @@ onBeforeUnmount(() => {
 
 <style scoped>
 /* --middle is the height of the pictures' middle; the button stands half outside the row where the window has room */
-button { --reach: clamp(12px, 1.3vw, 18px); position: absolute; z-index: 2; top: var(--middle, 50%); translate: 0 -50%; width: max(32px, 38 * var(--f)); height: max(32px, 38 * var(--f)); display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--round-control); background: #fff; color: var(--ink); }
+button { --reach: clamp(12px, 1.3vw, 18px); position: absolute; z-index: 2; top: var(--middle, 50%); translate: 0 -50%; width: max(32px, 38 * var(--f)); height: max(32px, 38 * var(--f)); display: grid; place-items: center; border: 1px solid var(--line); border-radius: var(--round-control); background: var(--white); color: var(--ink); }
 button::after { content: ''; position: absolute; inset: -5px -2px; }
 .before { right: calc(-1 * var(--reach)); }
 .after { left: calc(-1 * var(--reach)); }

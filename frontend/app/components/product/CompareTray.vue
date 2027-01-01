@@ -26,16 +26,16 @@ const clear = () => [...compare.slugs].forEach(compare.toggle)
 /* the strip is fixed, so the page keeps its height free below: the last lines can be scrolled above it, and a focused control never hides behind it */
 :global(html:has(.tray)) { --tray: calc(24 * var(--f) + max(var(--control), 38px, 60 * var(--u))); scroll-padding-bottom: var(--tray); }
 :global(body:has(.tray)) { padding-bottom: var(--tray); }
-.tray { position: fixed; z-index: 30; inset: auto 0 0; display: flex; align-items: center; gap: max(8px, 18 * var(--u)); padding: calc(12 * var(--f)) max(14px, (100% - 1300px) / 2, 4vw); background: var(--ink); color: #fff; }
+.tray { position: fixed; z-index: 30; inset: auto 0 0; display: flex; align-items: center; gap: max(8px, 16 * var(--u)); padding: calc(12 * var(--f)) max(12px, (100% - 1300px) / 2, 4vw); background: var(--ink); color: var(--white); }
 /* as tall as the photos from the start, so the strip does not grow when they arrive */
 ul { display: flex; gap: 8px; min-height: max(38px, 60 * var(--u)); margin-inline-end: 4px; }
-li { position: relative; width: max(38px, 60 * var(--u)); height: max(38px, 60 * var(--u)); padding: 5px; border-radius: var(--round-s); background: #fff; }
+li { position: relative; width: max(38px, 60 * var(--u)); height: max(38px, 60 * var(--u)); padding: 4px; border-radius: var(--round-s); background: var(--white); }
 li button { position: absolute; top: -8px; left: -8px; width: max(20px, 26 * var(--u)); height: max(20px, 26 * var(--u)); display: grid; place-items: center; border-radius: var(--round-control); background: var(--accent); color: var(--on-accent); }
 li button::after { content: ''; position: absolute; inset: -5px; }
 p { min-width: 0; margin-inline-end: auto; font-size: var(--size-s); line-height: 1.6; }
 .link { --link: currentColor; margin-inline: 0; font-size: var(--size-s); }
 /* the photos beside the button say how many there are */
-@media (max-width: 420px) { ul { gap: 6px; min-height: 30px; margin: 0 0 0 auto; } li { width: 30px; height: 30px; padding: 3px; } .button { padding-inline: 10px; } .link { padding-inline: 4px; } p:has(+ .button) { display: none; } }
-.tray-enter-active, .tray-leave-active { transition: transform 0.25s; }
+@media (max-width: 420px) { ul { gap: 4px; min-height: 30px; margin: 0 0 0 auto; } li { width: 30px; height: 30px; padding: 4px; } .button { padding-inline: 8px; } .link { padding-inline: 4px; } p:has(+ .button) { display: none; } }
+.tray-enter-active, .tray-leave-active { transition: transform 0.25s var(--ease-drawer); }
 .tray-enter-from, .tray-leave-to { transform: translateY(100%); }
 </style>

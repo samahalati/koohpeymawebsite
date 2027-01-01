@@ -20,12 +20,12 @@ const more = computed(() => order.items.length - 1)
 </template>
 
 <style scoped>
-.parcel { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px calc(14 * var(--f)); min-width: 0; padding: 8px max(8px, 12 * var(--u)); border-radius: var(--round-s); background: var(--parcel, var(--surface)); }
+.parcel { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px calc(12 * var(--f)); min-width: 0; padding: 8px max(8px, 12 * var(--u)); border-radius: var(--round-s); background: var(--parcel, var(--surface)); }
 @media (hover: hover) { .parcel:hover h3 { color: var(--brand); } }
 /* beside the picture, or under it where the tile is narrow */
 div { flex: 1 1 120px; min-width: 0; }
 .goods { position: relative; flex: none; }
-.goods b { position: absolute; bottom: -4px; left: -4px; padding-inline: 5px; border-radius: var(--round-s); background: var(--ink); color: #fff; font-size: var(--size-s); line-height: 20px; }
+.goods b { position: absolute; bottom: -4px; left: -4px; padding-inline: 4px; border-radius: var(--round-s); background: var(--ink); color: var(--white); font-size: var(--size-s); line-height: 20px; }
 .state { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; margin-block: 2px; font-size: var(--size-s); color: var(--muted); }
 /* a name takes a second line before it is cut */
 h3, .what { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }

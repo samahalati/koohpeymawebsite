@@ -19,10 +19,10 @@ const sizes = computed(() => optionsOf(product, 'size'))
 </template>
 
 <style scoped>
-.banner { display: flex; flex-wrap: wrap; align-items: center; height: 100%; gap: 8px 16px; padding: max(14px, 20 * var(--u)) max(14px, 28 * var(--u)); border-radius: var(--round-l); background: var(--surface); }
+.banner { display: flex; flex-wrap: wrap; align-items: center; height: 100%; gap: 8px 16px; padding: max(12px, 20 * var(--u)) max(12px, 28 * var(--u)); border-radius: var(--round-l); background: var(--surface); }
 .text { flex: 1 1 130px; }
 h2 { font-size: var(--size-title); }
 p { margin: 2px 0 12px; color: var(--muted); }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 .shoe { flex: 1.3 1 130px; display: grid; height: max(110px, 200 * var(--u)); }
 </style>

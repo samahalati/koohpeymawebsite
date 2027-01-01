@@ -30,7 +30,7 @@ async function remove({ id, author, slug }: PanelReview) {
 </template>
 
 <style scoped>
-article { display: flex; flex-direction: column; min-width: 0; padding: 18px 20px 10px; border-radius: var(--round-l); background: var(--surface); }
+article { display: flex; flex-direction: column; min-width: 0; padding: 16px 20px 8px; border-radius: var(--round-l); background: var(--surface); }
 .low { background: var(--accent-tint); }
 header, footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 header b { font: 700 var(--size-l)/1.5 var(--text); }

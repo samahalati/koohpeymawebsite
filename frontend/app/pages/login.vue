@@ -28,10 +28,10 @@ const { isBusy, refusal, fields, submit } = useSubmit(async () => {
 
 <style scoped>
 .narrow { max-width: 480px; }
-.switch { display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: var(--round-control); background: var(--tint); margin-bottom: 24px; }
+.switch { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: var(--round-control); background: var(--tint); margin-bottom: 24px; }
 .switch button { min-height: var(--control); border-radius: var(--round-control); }
-.switch [aria-pressed='true'] { background: #fff; font-weight: 700; }
-form { display: grid; gap: 18px; }
+.switch [aria-pressed='true'] { background: var(--white); font-weight: 700; }
+form { display: grid; gap: 16px; }
 .error { color: var(--danger); }
-.demo { padding: 12px 18px; border-radius: var(--round-s); background: var(--accent-tint); font-size: var(--size-s); }
+.demo { padding: 12px 16px; border-radius: var(--round-s); background: var(--accent-tint); font-size: var(--size-s); }
 </style>

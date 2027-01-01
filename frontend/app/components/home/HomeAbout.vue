@@ -11,7 +11,7 @@
 </template>
 
 <style scoped>
-.about { display: flex; flex-wrap: wrap; align-content: start; gap: 10px 20px; }
+.about { display: flex; flex-wrap: wrap; align-content: start; gap: 8px 20px; }
 img { flex: 1 1 130px; width: 0; height: max(110px, 240 * var(--u)); object-fit: cover; object-position: 50% 72%; border-radius: var(--round-l); }
 div { flex: 1.1 1 130px; align-self: center; }
 h2 { font-size: var(--size-title); }

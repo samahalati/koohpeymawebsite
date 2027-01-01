@@ -67,7 +67,7 @@ const CREDITS = [
         <p v-if="social.length" class="social">شبکه‌های اجتماعی<a v-for="[label, name] in social" :key="name" :href="shop[name]" :aria-label="label" target="_blank" rel="noopener"><UiIcon :name="name" /></a></p>
       </div>
       <section class="about">
-        <h2>درباره فروشگاه<span>سامیت تریل</span></h2>
+        <h2>دربارهٔ سامیت تریل</h2>
         <p>کوله، کفش، چادر، کیسه‌خواب، طناب و وسایل کمپ می‌فروشیم. سؤالی داشتی، از صفحهٔ تماس بپرس.</p>
       </section>
       <ul class="credits"><li v-for="[label, href] in CREDITS" :key="href"><a :href="href" target="_blank" rel="noopener">{{ label }}</a></li></ul>
@@ -77,13 +77,13 @@ const CREDITS = [
 
 <style scoped>
 /* one dark card with round corners on the white page, as in the owner's picture */
-.footer { --dip: clamp(270px, 235px + 9.2vw, 360px); --fall: clamp(0px, 2.4vw - 9px, 18px); --round: clamp(18px, 2vw, 26px); position: relative; margin: calc(var(--gap-section) + 30px) clamp(6px, 0.8vw, 12px) 12px; padding: clamp(80px, 74px + 1.4vw, 94px) 0 12px; border-radius: var(--round); background: var(--ink); color: #fff; }
+.footer { --dip: clamp(270px, 235px + 9.2vw, 360px); --fall: clamp(0px, 2.4vw - 9px, 18px); --round: clamp(18px, 2vw, 26px); position: relative; margin: calc(var(--gap-section) + 28px) clamp(4px, 0.8vw, 12px) 12px; padding: clamp(80px, 72px + 1.4vw, 92px) 0 12px; border-radius: var(--round); background: var(--ink); color: var(--white); }
 .slope { position: absolute; top: -1px; right: var(--round); left: calc(50% + var(--dip) / 2 - 1px); height: var(--fall); background: var(--paper); clip-path: polygon(0 0, 100% 0, 0 100%); }
 .slope.left { right: calc(50% + var(--dip) / 2 - 1px); left: var(--round); clip-path: polygon(0 0, 100% 0, 100% 100%); }
 .dip { position: absolute; top: calc(var(--fall) - 19px); left: calc(50% - var(--dip) / 2); width: var(--dip); height: 74px; fill: var(--paper); }
 .name { --logo: 54px; position: absolute; top: calc(var(--fall) - 44px); left: 50%; translate: -50% 0; display: grid; justify-items: center; color: var(--ink); font-size: var(--size-s); line-height: 1.6; white-space: nowrap; }
 /* two rows of a narrow and a wide block. Where the six columns of the first row do not fit beside each other, the links stand above the rest */
-.inside { --gap: clamp(16px, 4vw, 64px); display: flex; flex-wrap: wrap; gap: calc(26 * var(--f)) var(--gap); width: min(1120px, 100% - 2 * clamp(12px, 4vw, 56px)); }
+.inside { --gap: clamp(16px, 4vw, 64px); display: flex; flex-wrap: wrap; gap: calc(24 * var(--f)) var(--gap); width: min(1120px, 100% - 2 * clamp(12px, 4vw, 56px)); }
 .links { flex: 1 1 max(300px, (100% - var(--gap)) * 0.36); }
 .side { flex: 1 1 max(330px, (100% - var(--gap)) * 0.63); }
 .reach { flex: 0 0 max(162px, (100% - var(--gap)) * 0.3636); }
@@ -94,36 +94,36 @@ h2 { margin-bottom: 8px; font: 700 var(--size-s)/1.8 var(--text); }
 /* a long category takes a second line and leaves the next column its room */
 .links { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 12px; }
 nav { display: grid; align-content: start; }
-nav a { min-height: 30px; display: flex; align-items: center; gap: 7px; font-size: var(--size-s); line-height: 1.5; color: var(--on-ink-2); }
+nav a { min-height: 30px; display: flex; align-items: center; gap: 8px; font-size: var(--size-s); line-height: 1.5; color: var(--on-ink-2); }
 nav h2 { white-space: nowrap; }
-@media (hover: hover) { nav a:hover, .credits a:hover, .goods a:hover span, .call a:hover { color: #fff; } }
+@media (hover: hover) { nav a:hover, .credits a:hover, .goods a:hover span, .call a:hover { color: var(--white); } }
 
-.side { display: grid; grid-template-columns: minmax(min(158px, 48%), 1.1fr) minmax(0, 1fr) auto; gap: max(10px, 24 * var(--u)); align-items: start; }
+.side { display: grid; grid-template-columns: minmax(min(158px, 48%), 1.1fr) minmax(0, 1fr) auto; gap: max(8px, 24 * var(--u)); align-items: start; }
 .side:not(:has(.marks)) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-.goods { display: grid; gap: 6px; }
-.goods a { display: flex; align-items: center; justify-content: space-between; gap: 0 max(6px, 14 * var(--u)); min-height: 44px; font-size: var(--size-s); line-height: 1.6; }
+.goods { display: grid; gap: 4px; }
+.goods a { display: flex; align-items: center; justify-content: space-between; gap: 0 max(4px, 12 * var(--u)); min-height: 44px; font-size: var(--size-s); line-height: 1.6; }
 .goods a > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .cost { flex: none; display: flex; flex-wrap: wrap-reverse; justify-content: end; align-items: center; gap: 0 8px; max-width: 58%; }
-.cost > small { padding: 0 8px; border-radius: var(--round-control); background: #fff; color: var(--ink); font-size: var(--size-s); font-weight: 700; line-height: 22px; }
+.cost > small { padding: 0 8px; border-radius: var(--round-control); background: var(--white); color: var(--ink); font-size: var(--size-s); font-weight: 700; line-height: 22px; }
 .goods :deep(b) { font-size: var(--size-m); white-space: nowrap; }
 .goods :deep(s), .goods :deep(b small) { color: var(--on-ink-2); }
 .map { position: relative; height: max(140px, 150 * var(--f)); border-radius: var(--round-l); overflow: hidden; background: var(--tint); }
 .map img { width: 100%; height: 100%; object-fit: cover; }
-.map .button { --control: 36px; position: absolute; right: max(4px, 12 * var(--u)); bottom: max(4px, 12 * var(--u)); max-width: calc(100% - 8px); padding: 0 max(5px, 18 * var(--u)); text-align: center; font-size: var(--size-s); line-height: 1.4; white-space: normal; }
-.marks { display: grid; gap: 10px; }
-.marks li > * { padding-inline: 6px; text-align: center; width: max(62px, 86 * var(--u)); height: max(66px, 70 * var(--f)); display: grid; place-content: center; justify-items: center; gap: 4px; border-radius: var(--round-l); background: var(--ink-2); font-size: var(--size-s); line-height: 1.4; color: var(--on-ink); }
+.map .button { --control: 36px; position: absolute; right: max(4px, 12 * var(--u)); bottom: max(4px, 12 * var(--u)); max-width: calc(100% - 8px); padding: 0 max(4px, 16 * var(--u)); text-align: center; font-size: var(--size-s); line-height: 1.4; white-space: normal; }
+.marks { display: grid; gap: 8px; }
+.marks li > * { padding-inline: 4px; text-align: center; width: max(62px, 86 * var(--u)); height: max(66px, 70 * var(--f)); display: grid; place-content: center; justify-items: center; gap: 4px; border-radius: var(--round-l); background: var(--ink-2); font-size: var(--size-s); line-height: 1.4; color: var(--on-ink); }
 
-.reach { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 18px; }
-.call { display: flex; align-items: center; gap: max(6px, 14 * var(--u)); }
+.reach { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; }
+.call { display: flex; align-items: center; gap: max(4px, 12 * var(--u)); }
 .call p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
 .call a { min-height: 34px; display: inline-flex; align-items: center; color: var(--on-ink-2); }
-.call .phone { font-weight: 700; font-size: var(--size-l); color: #fff; }
+.call .phone { font-weight: 700; font-size: var(--size-l); color: var(--white); }
 .call small { flex-basis: 100%; font-size: var(--size-s); color: var(--on-ink-2); }
 .social { display: flex; align-items: center; gap: 4px; font-size: var(--size-s); color: var(--on-ink-2); }
-.social a { width: 44px; height: 44px; display: grid; place-items: center; color: #fff; }
-.about { padding: calc(14 * var(--f)) max(14px, 20 * var(--u)) calc(16 * var(--f)); border-radius: var(--round-l); background: var(--ink-2); }
-.about h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; font-size: var(--size-m); }
+.social a { width: 44px; height: 44px; display: grid; place-items: center; color: var(--white); }
+.about { padding: calc(12 * var(--f)) max(12px, 20 * var(--u)) calc(16 * var(--f)); border-radius: var(--round-l); background: var(--ink-2); }
+.about h2 { font-size: var(--size-m); }
 .about p { font-size: var(--size-s); line-height: 1.95; color: var(--on-ink); }
 .credits { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 12px; color: var(--on-ink-2); }
-.credits a { display: inline-block; padding-block: 6px; }
+.credits a { display: inline-block; padding-block: 4px; }
 </style>
