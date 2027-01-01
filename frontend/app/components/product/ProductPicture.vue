@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import type { ProductImage } from '~/types/shop'
 
-defineProps<{ image: ProductImage | undefined, alt: string }>()
+/** `eager`: the one large photo a page opens with. Every other waits until it is near the screen. */
+defineProps<{ image: ProductImage | undefined, alt: string, eager?: boolean }>()
 </script>
 
 <template>
-  <img v-if="image" :src="assetUrl(image.url)" :alt="alt" :class="{ framed: !image.is_cutout }" loading="lazy" decoding="async">
+  <img v-if="image" :src="assetUrl(image.url)" :alt="alt" :class="{ framed: !image.is_cutout }" :loading="eager ? 'eager' : 'lazy'" :fetchpriority="eager ? 'high' : undefined" decoding="async">
 </template>
 
 <style scoped>

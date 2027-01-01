@@ -12,15 +12,22 @@ export function useProductActions(product: () => Pick<ProductCard, 'slug' | 'nam
     // the tray at the foot of the page shows what is in it
     if (!compare.toggle(product().slug)) toast.show(`برای مقایسه تا ${formatNumber(compare.limit)} کالا جا هست`)
   }
+  /** True while the shop is being asked. A second press then adds nothing. */
+  const isBuying = ref(false)
   /** Colours and sizes are chosen on the product's own page, so a card without a choice leads there. */
   async function buy(quantity = 1, choice?: Choice) {
     if (!choice && product().options.length) return void navigateTo(`/product/${product().slug}`)
-    await cart.add(product().slug, quantity, choice)
-    cart.isOpen = true
+    if (isBuying.value) return
+    isBuying.value = true
+    try {
+      await cart.add(product().slug, quantity, choice)
+      cart.isOpen = true
+    }
+    finally { isBuying.value = false }
   }
   return {
     isSaved: computed(() => saved.has(product().slug)),
     isCompared: computed(() => compare.has(product().slug)),
-    toggleSaved, toggleCompare, buy,
+    isBuying, toggleSaved, toggleCompare, buy,
   }
 }

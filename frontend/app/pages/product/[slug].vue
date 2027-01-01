@@ -18,10 +18,10 @@ const choice = ref<Choice>({ color: colors.value.find(({ in_stock }) => in_stock
 const place = computed(() => Math.max(0, colors.value.findIndex(({ label }) => label === choice.value.color)))
 watch(choice, () => { missing.value = '' })
 function put() {
-  if (!isOffered(product.value, choice.value)) return void (missing.value = 'اول سایزت را انتخاب کن.')
+  if (!isOffered(product.value, choice.value)) return void (missing.value = 'سایز را انتخاب کن')
   void buy(quantity.value, choice.value)
 }
-const { isSaved, isCompared, toggleSaved, toggleCompare, buy } = useProductActions(() => product.value!)
+const { isSaved, isCompared, isBuying, toggleSaved, toggleCompare, buy } = useProductActions(() => product.value!)
 function showReviews() {
   document.getElementById('reviews')?.scrollIntoView()
 }
@@ -48,7 +48,7 @@ useHead({ title: () => `${product.value.kind} ${product.value.name} | سامیت
         <div v-if="product.offer_ends_at" class="offer"><span>تا پایان پیشنهاد</span><UiCountdown :until="product.offer_ends_at" /></div>
         <div v-if="product.stock" class="buy">
           <UiQuantity :value="quantity" :max="Math.min(product.stock, 20)" :name="product.name" @change="quantity = $event" />
-          <UiButton @click="put">افزودن به سبد</UiButton>
+          <UiButton :busy="isBuying" wait="در حال افزودن…" @click="put">افزودن به سبد</UiButton>
         </div>
         <p v-else class="gone">فعلاً موجود نیست. نشانش کن تا بعداً راحت پیدایش کنی.</p>
         <p v-if="product.stock && product.stock <= 5" class="few">فقط {{ formatNumber(product.stock) }} عدد مانده</p>

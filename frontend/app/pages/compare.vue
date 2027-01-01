@@ -12,10 +12,17 @@ const rows = computed(() => {
   const filled = (row: (typeof cells)[number]) => row.values.filter(Boolean).length
   return cells.sort((a, b) => filled(b) - filled(a))
 })
+/** The one being added, if any. */
+const buying = ref('')
 async function buy(product: Product) {
   if (product.options.length) return void navigateTo(`/product/${product.slug}`)
-  await cart.add(product.slug)
-  cart.isOpen = true
+  if (buying.value) return
+  buying.value = product.slug
+  try {
+    await cart.add(product.slug)
+    cart.isOpen = true
+  }
+  finally { buying.value = '' }
 }
 const table = useTemplateRef<HTMLElement>('table')
 </script>
@@ -40,7 +47,7 @@ const table = useTemplateRef<HTMLElement>('table')
             <tr><th scope="row">قیمت</th><td v-for="product in products" :key="product.slug"><UiPrice :price="product.price" :final-price="product.final_price" /></td></tr>
             <tr><th scope="row">امتیاز</th><td v-for="product in products" :key="product.slug"><UiRating :rating="product.rating" /></td></tr>
             <tr v-for="row in rows" :key="row.label"><th scope="row">{{ row.label }}</th><td v-for="(value, i) in row.values" :key="i">{{ value || 'نوشته نشده' }}</td></tr>
-            <tr><th scope="row"><span class="visually-hidden">خرید</span></th><td v-for="product in products" :key="product.slug"><UiButton :disabled="!product.stock" @click="buy(product)">{{ choiceLabel(product) || 'خرید' }}</UiButton></td></tr>
+            <tr><th scope="row"><span class="visually-hidden">خرید</span></th><td v-for="product in products" :key="product.slug"><UiButton :disabled="!product.stock" :busy="buying === product.slug" wait="کمی صبر کن…" @click="buy(product)">{{ choiceLabel(product) || 'خرید' }}</UiButton></td></tr>
           </tbody>
         </table>
       </div>

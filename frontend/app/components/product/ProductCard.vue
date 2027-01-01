@@ -2,7 +2,7 @@
 import type { ProductCard } from '~/types/shop'
 
 const { product } = defineProps<{ product: ProductCard }>()
-const { buy } = useProductActions(() => product)
+const { buy, isBuying } = useProductActions(() => product)
 const colors = computed(() => optionsOf(product, 'color')), sizes = computed(() => optionsOf(product, 'size'))
 const choose = computed(() => choiceLabel(product))
 </script>
@@ -21,7 +21,7 @@ const choose = computed(() => choiceLabel(product))
     </p>
     <footer>
       <UiPrice :price="product.price" :final-price="product.final_price" />
-      <button type="button" class="add" :disabled="!product.stock" :aria-label="choose ? `${choose} برای ${product.name}` : `افزودن ${product.name} به سبد`" :title="choose || 'افزودن به سبد'" @click="buy()"><UiIcon name="cart" :size="19" /></button>
+      <button type="button" class="add" :disabled="!product.stock" :aria-busy="isBuying || undefined" :aria-label="choose ? `${choose} برای ${product.name}` : `افزودن ${product.name} به سبد`" :title="choose || 'افزودن به سبد'" @click="buy()"><UiIcon name="cart" :size="19" /></button>
     </footer>
   </article>
 </template>
@@ -50,5 +50,6 @@ footer { display: flex; align-items: flex-end; justify-content: space-between; g
 .add { position: relative; flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--round-control); background: var(--surface); color: var(--brand); }
 /* a larger place to press, but not past the card's left edge: the last card would make its row scroll too far */
 .add::before { content: ''; position: absolute; inset: -4px -4px -4px 0; }
+.add[aria-busy] { background: var(--tint-deep); }
 @media (hover: hover) { .add:hover:enabled { background: var(--brand); color: #fff; } }
 </style>

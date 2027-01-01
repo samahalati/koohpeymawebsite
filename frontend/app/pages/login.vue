@@ -21,7 +21,7 @@ const { isBusy, refusal, fields, submit } = useSubmit(async () => {
       <UiField v-model="form.password" label="رمز" type="password" :autocomplete="isNew ? 'new-password' : 'current-password'" :hint="isNew ? 'دست‌کم ۸ نویسه' : undefined" :error="fields.password" />
       <p v-if="demo" class="demo">این نسخهٔ نمایشی است: حساب فقط روی همین مرورگر می‌ماند و رمز بررسی یا ذخیره نمی‌شود. رمز واقعی ننویس.</p>
       <p v-if="refusal" class="error" role="alert">{{ refusal }}</p>
-      <UiButton type="submit" :disabled="isBusy">{{ isNew ? 'ساختن حساب' : 'ورود' }}</UiButton>
+      <UiButton type="submit" :disabled="isBusy" :busy="isBusy" wait="کمی صبر کن…">{{ isNew ? 'ساختن حساب' : 'ورود' }}</UiButton>
     </form>
   </div>
 </template>

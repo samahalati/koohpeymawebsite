@@ -15,11 +15,12 @@ const color = computed({ get: () => choice.value.color, set: value => (choice.va
       <UiSwatches v-model="color" :colors="colors" />
     </section>
     <section v-if="sizes.length">
-      <h2>سایز <span>{{ choice.size }}</span></h2>
-      <div class="sizes" role="group" aria-label="سایز" :aria-describedby="missing ? 'missing-size' : undefined">
+      <!-- the warning takes the place of the heading: a line of its own would push the buy button from under the finger -->
+      <h2 :class="{ warn: missing }">{{ missing || 'سایز' }} <span>{{ choice.size }}</span></h2>
+      <p class="visually-hidden" role="alert">{{ missing }}</p>
+      <div class="sizes" role="group" aria-label="سایز">
         <button v-for="{ label, in_stock } in sizes" :key="label" type="button" :disabled="!in_stock" :aria-pressed="label === choice.size" :aria-label="in_stock ? `سایز ${label}` : `سایز ${label}، ناموجود`" @click="choice = { ...choice, size: label }">{{ label }}</button>
       </div>
-      <p v-if="missing" id="missing-size" role="alert">{{ missing }}</p>
     </section>
   </div>
 </template>
@@ -33,5 +34,5 @@ h2 span { margin-inline-start: 6px; font-weight: 400; color: var(--muted); }
 @media (hover: hover) { .sizes button:hover:enabled:not([aria-pressed='true']) { background: var(--tint); } }
 .sizes [aria-pressed='true'] { background: var(--brand); color: #fff; }
 .sizes button:disabled { opacity: 1; background: var(--surface); color: var(--muted); font-weight: 400; text-decoration: line-through; }
-p { margin-top: 8px; color: var(--danger); font-weight: 600; font-size: var(--size-m); }
+.warn { color: var(--danger); }
 </style>

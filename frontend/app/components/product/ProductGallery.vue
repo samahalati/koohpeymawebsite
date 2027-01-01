@@ -35,7 +35,7 @@ watch(() => [model.value?.stage, color] as const, ([stage, wanted], [, before]) 
     <div class="frame" @pointerdown="press" @pointerup="release">
       <template v-if="shown === '3d'">
         <ModelStage v-if="product.model_url" ref="model" class="viewer" :model="product.model_url" :label="`نمای سه‌بعدی ${name}`">
-          <template #poster><ProductPicture :image="product.images[0]" alt="" /></template>
+          <template #poster><ProductPicture :image="product.images[0]" alt="" eager /></template>
         </ModelStage>
         <SpinStage v-else ref="spin" class="viewer" :frames="product.spin" :label="`نمای ۳۶۰ درجهٔ ${name}`" />
         <div v-if="viewer" class="tools">
@@ -43,7 +43,7 @@ watch(() => [model.value?.stage, color] as const, ([stage, wanted], [, before]) 
           <button type="button" aria-label="دورتر" @click="viewer.zoom(0.8)"><UiIcon name="zoomOut" :size="22" /></button>
         </div>
       </template>
-      <ProductPicture v-else class="still" :image="product.images[shown]" :alt="name" />
+      <ProductPicture v-else class="still" :image="product.images[shown]" :alt="name" eager />
     </div>
     <div class="row">
       <ul v-if="product.images.length > 1 || product.has_3d" class="thumbs" :style="{ '--count': product.images.length + Number(product.has_3d) }">
