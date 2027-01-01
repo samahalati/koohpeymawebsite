@@ -16,7 +16,7 @@ function toggle() {
     <button type="button" class="nav-link" :aria-expanded="isOpen" :aria-controls="id" @click="toggle">
       {{ title }}<span v-if="waiting && !isOpen" class="count">{{ formatNumber(waiting) }}<span class="visually-hidden"> مورد باز</span></span><UiIcon name="down" :size="14" class="chevron" />
     </button>
-    <div v-show="isOpen" :id="id"><slot /></div>
+    <div :id="id" class="fold" :class="{ shut: !isOpen }"><div><slot /></div></div>
   </section>
 </template>
 
@@ -26,4 +26,8 @@ function toggle() {
 .chevron { margin-inline-start: auto; transition: rotate 0.2s; }
 .count + .chevron { margin-inline-start: 0; }
 [aria-expanded='true'] .chevron { rotate: 180deg; }
+/* it folds smoothly, and what is folded away can be neither seen nor reached */
+.fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.25s var(--ease-drawer), visibility 0.25s; }
+.fold > div { min-height: 0; overflow: hidden; padding-inline: 4px; margin-inline: -4px; }
+.shut { grid-template-rows: 0fr; visibility: hidden; }
 </style>

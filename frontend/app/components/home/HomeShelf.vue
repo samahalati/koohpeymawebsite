@@ -7,7 +7,7 @@ defineProps<{ title: string, products: ProductCard[], more: string }>()
 <template>
   <section class="page section">
     <SectionHeading :title="title" :more="more" />
-    <UiCarousel :items="products" :label="title">
+    <UiCarousel v-arrive :items="products" :label="title">
       <template #default="{ item }"><ProductCard :product="item" /></template>
     </UiCarousel>
   </section>

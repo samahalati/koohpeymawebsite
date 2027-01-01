@@ -11,7 +11,10 @@ const choose = computed(() => choiceLabel(product))
 <template>
   <article class="card">
     <div class="stand">
-      <ProductPicture :image="product.images[0]" :alt="`${product.kind} ${product.name}`" :eager="eager" />
+      <span class="photos" :class="{ two: product.images[1] }">
+        <ProductPicture :image="product.images[0]" :alt="`${product.kind} ${product.name}`" :eager="eager" />
+        <ProductPicture v-if="product.images[1]" :image="product.images[1]" alt="" />
+      </span>
       <span v-if="product.discount_percent" class="discount"><span class="visually-hidden">تخفیف</span>٪{{ formatCount(product.discount_percent) }}</span>
       <ProductMarks :product="product" class="marks" />
     </div>
@@ -32,6 +35,15 @@ const choose = computed(() => choiceLabel(product))
 /* the picture and its distances follow the width of the card, so a small card is the large one made smaller */
 .stand { position: relative; height: min(200px, 96cqi); margin-bottom: 8px; padding: min(20px, 11cqi) min(16px, 9cqi) min(16px, 8cqi); border-radius: var(--round-l); background: var(--surface); transition: background 0.15s; }
 @media (hover: hover) { .card:hover .stand { background: var(--tint); } }
+/* under the pointer the product comes nearer, and shows its other side when it has one */
+.photos { display: grid; width: 100%; height: 100%; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.photos > * { grid-area: 1 / 1; min-height: 0; transition: opacity 0.35s, scale 0.5s var(--ease-pop); }
+.photos > :nth-child(2) { opacity: 0; }
+@media (hover: hover) {
+  .card:hover .photos > * { scale: 1.08; }
+  .card:hover .two > :first-child { opacity: 0; }
+  .card:hover .two > :nth-child(2) { opacity: 1; }
+}
 .discount { position: absolute; top: min(12px, 5cqi); right: min(12px, 5cqi); padding: 0 4px; border-radius: var(--round-s); background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: var(--size-s); line-height: 21px; }
 .marks { position: absolute; top: min(6px, 1cqi); left: min(6px, 1cqi); }
 h3 { font: 600 var(--size-m)/1.6 var(--text); }

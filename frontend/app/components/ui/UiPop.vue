@@ -10,14 +10,17 @@ watch(isOpen, async (open) => {
   shift.value = 0
   if (!open) return
   await nextTick()
-  shift.value = Math.max(0, 8 - (panel.value?.getBoundingClientRect().left ?? 8))
+  // measured without the panel's own movement: it is still growing
+  shift.value = panel.value ? Math.max(0, 8 - (host.value!.getBoundingClientRect().right - panel.value.offsetWidth)) : 0
 })
 </script>
 
 <template>
   <div ref="host" class="pop">
     <button type="button" class="opener" :class="{ on: isOn }" :aria-expanded="isOpen" :aria-label="name ?? label" @click="isOpen = !isOpen">{{ says }}<UiIcon name="down" :size="12" class="turn" /></button>
-    <div v-if="isOpen" ref="panel" class="panel" role="group" :aria-label="label" :style="{ translate: `${shift}px` }"><slot /></div>
+    <Transition name="pop">
+      <div v-if="isOpen" ref="panel" class="panel cascade" role="group" :aria-label="label" :style="{ translate: `${shift}px` }"><slot /></div>
+    </Transition>
   </div>
 </template>
 
@@ -28,5 +31,5 @@ watch(isOpen, async (open) => {
 .on, .on:hover { border-color: var(--brand); color: var(--brand); font-weight: 600; }
 .turn { transition: rotate 0.2s; }
 [aria-expanded='true'] .turn { rotate: 180deg; }
-.panel { position: absolute; z-index: 15; top: calc(100% + 6px); right: 0; min-width: 190px; max-height: min(480px, 70svh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; border: 1px solid var(--line); border-radius: var(--round-l); background: var(--white); box-shadow: var(--lift); }
+.panel { transform-origin: top right; position: absolute; z-index: 15; top: calc(100% + 6px); right: 0; min-width: 190px; max-height: min(480px, 70svh); overflow-y: auto; overscroll-behavior: contain; padding: 4px; border: 1px solid var(--line); border-radius: var(--round-l); background: var(--white); box-shadow: var(--lift); }
 </style>

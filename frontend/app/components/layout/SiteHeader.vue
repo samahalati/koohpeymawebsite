@@ -17,16 +17,18 @@ const isHere = (path: string, category?: string) => (route.path === path && rout
     <!-- the first in the row stands on the right: what the visitor does, then where they can go, and the name of the shop on the left -->
     <div class="page row">
       <NuxtLink :to="session.home" class="tool account" :aria-label="account"><UiIcon name="user" :size="20" /><span>{{ account }}</span></NuxtLink>
-      <button type="button" class="tool" :aria-label="`سبد خرید، ${formatNumber(cart.count)} کالا`" @click="cart.isOpen = true"><UiIcon name="cart" :size="20" /><b v-if="cart.count">{{ formatNumber(cart.count) }}</b></button>
+      <button type="button" class="tool" :aria-label="`سبد خرید، ${formatNumber(cart.count)} کالا`" @click="cart.isOpen = true"><UiIcon name="cart" :size="20" /><b v-if="cart.count" :key="cart.count">{{ formatNumber(cart.count) }}</b></button>
       <SearchBox class="find" />
       <nav class="wide" aria-label="منوی اصلی">
         <div ref="host" class="categories">
           <button type="button" class="nav-link" :aria-expanded="isListOpen" @click="isListOpen = !isListOpen">دسته‌ها<UiIcon name="down" :size="14" class="turn" /></button>
-          <ul v-show="isListOpen" class="list">
-            <li v-for="category in categories" :key="category.slug">
-              <NuxtLink :to="{ path: '/shop', query: { category: category.slug } }" class="nav-link" :aria-current="isHere('/shop', category.slug)"><UiIcon :name="gearIcon(category)" :size="20" />{{ category.name }}<small>{{ formatNumber(category.product_count) }}</small></NuxtLink>
-            </li>
-          </ul>
+          <Transition name="pop">
+            <ul v-show="isListOpen" class="list cascade">
+              <li v-for="category in categories" :key="category.slug">
+                <NuxtLink :to="{ path: '/shop', query: { category: category.slug } }" class="nav-link" :aria-current="isHere('/shop', category.slug)"><UiIcon :name="gearIcon(category)" :size="20" />{{ category.name }}<small>{{ formatNumber(category.product_count) }}</small></NuxtLink>
+              </li>
+            </ul>
+          </Transition>
         </div>
         <NuxtLink v-for="page in PAGES" :key="page.to" :to="page.to" class="nav-link" :aria-current="isHere(page.to)">{{ page.label }}</NuxtLink>
       </nav>
@@ -42,14 +44,14 @@ const isHere = (path: string, category?: string) => (route.path === path && rout
 .tool:active { filter: brightness(0.86); transition-duration: 0s; }
 @media (hover: hover) { .tool:hover { background: var(--tint); } }
 .account { padding-inline: calc(16 * var(--f)) calc(20 * var(--f)); }
-.tool b { position: absolute; top: -4px; left: -4px; min-width: 19px; height: 19px; padding-inline: 4px; border-radius: var(--round-control); background: var(--accent); color: var(--on-accent); font-size: var(--size-s); line-height: 19px; text-align: center; }
+.tool b { position: absolute; top: -4px; left: -4px; min-width: 19px; height: 19px; padding-inline: 4px; border-radius: var(--round-control); background: var(--accent); color: var(--on-accent); font-size: var(--size-s); line-height: 19px; text-align: center; animation: jump 0.4s var(--ease-pop); }
 .find { flex: 0 1 330px; min-width: 0; }
 .wide { display: flex; align-items: center; gap: calc(4 * var(--u)); margin-inline: auto calc(16 * var(--u)); }
 .wide > .nav-link, .categories > .nav-link { gap: 4px; padding-inline: max(4px, 16 * var(--u)); }
 .categories { position: relative; }
 .turn { transition: rotate 0.2s; }
 [aria-expanded='true'] .turn { rotate: 180deg; }
-.list { position: absolute; top: calc(100% + 12px); left: calc(-120 * var(--u)); width: calc(480 * var(--f)); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px; background: var(--white); border: 1px solid var(--line); border-radius: var(--round-l); box-shadow: var(--lift); }
+.list { transform-origin: top right; position: absolute; top: calc(100% + 12px); left: calc(-120 * var(--u)); width: calc(480 * var(--f)); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px; background: var(--white); border: 1px solid var(--line); border-radius: var(--round-l); box-shadow: var(--lift); }
 .list .nav-link { min-height: var(--control); }
 small { margin-inline-start: auto; font-size: var(--size-s); font-weight: 400; color: var(--muted); }
 

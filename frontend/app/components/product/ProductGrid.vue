@@ -5,7 +5,7 @@ defineProps<{ products: ProductCard[] }>()
 </script>
 
 <template>
-  <ul class="tiles grid"><li v-for="(product, i) in products" :key="product.slug"><ProductCard :product="product" :eager="i < 4" /></li></ul>
+  <ul v-arrive class="tiles grid"><li v-for="(product, i) in products" :key="product.slug"><ProductCard :product="product" :eager="i < 4" /></li></ul>
 </template>
 
 <style scoped>

@@ -26,6 +26,7 @@ export default defineNuxtConfig({
     '~/assets/css/tokens.css',
     '~/assets/css/base.css',
     '~/assets/css/controls.css',
+    '~/assets/css/motion.css',
   ],
   router: { options: { hashMode: demo } },
   runtimeConfig: {

@@ -1,0 +1,28 @@
+/* What opens comes out of the place that was pressed and brings its rows one after another; it leaves faster than it came.
+   Less motion turns all of this off (base.css). */
+
+/* a panel under its button: it grows out of that corner, with a small overshoot */
+.pop-enter-active { transition: opacity 0.16s var(--ease-out), scale 0.34s var(--ease-pop), transform 0.34s var(--ease-pop); }
+.pop-leave-active { transition: opacity 0.12s, scale 0.12s, transform 0.12s; pointer-events: none; }
+.pop-enter-from, .pop-leave-to { opacity: 0; scale: 0.9; transform: translateY(-12px); }
+
+/* rows, one after another; in this right-to-left page they come from the right */
+.cascade > * { animation: row-in 0.36s var(--ease-out) backwards; animation-delay: calc(60ms + var(--step, 0) * 35ms); }
+@keyframes row-in { from { opacity: 0; transform: translateX(24px); } }
+
+/* a section's cards rise once, the first time it comes into view (plugins/arrive.ts) */
+.waiting li { opacity: 0; }
+.arrived li { animation: rise 0.5s var(--ease-out) backwards; animation-delay: calc(var(--step, 0) * 60ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } }
+
+:is(.cascade > *, .arrived li):nth-child(2) { --step: 1; }
+:is(.cascade > *, .arrived li):nth-child(3) { --step: 2; }
+:is(.cascade > *, .arrived li):nth-child(4) { --step: 3; }
+:is(.cascade > *, .arrived li):nth-child(5) { --step: 4; }
+:is(.cascade > *, .arrived li):nth-child(6) { --step: 5; }
+:is(.cascade > *, .arrived li):nth-child(7) { --step: 6; }
+:is(.cascade > *, .arrived li):nth-child(8) { --step: 7; }
+:is(.cascade > *, .arrived li):nth-child(n+9) { --step: 8; }
+
+/* the count on the basket jumps when it changes */
+@keyframes jump { from { scale: 0.3; } }

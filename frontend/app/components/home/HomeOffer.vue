@@ -12,7 +12,7 @@ const endsAt = computed(() => products[0]?.offer_ends_at)
       <UiCountdown :until="endsAt" />
       <NuxtLink class="link" to="/shop?weekly_offer=true">همه</NuxtLink>
     </header>
-    <UiCarousel :items="products" :most="5" label="تخفیف‌های این هفته">
+    <UiCarousel v-arrive :items="products" :most="5" label="تخفیف‌های این هفته">
       <template #default="{ item }"><ProductCard :product="item" /></template>
     </UiCarousel>
   </section>

@@ -10,7 +10,7 @@ const isOpen = defineModel<boolean>('open', { required: true })
       <button type="button" aria-label="بستن منو" @click="close"><UiIcon name="close" :size="24" /></button>
       <BrandLogo />
     </header>
-    <nav :aria-label="label"><slot /></nav>
+    <nav class="cascade" :aria-label="label"><slot /></nav>
     <footer><slot name="foot" /></footer>
   </UiDrawer>
 </template>

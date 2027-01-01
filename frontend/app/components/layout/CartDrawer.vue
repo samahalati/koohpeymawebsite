@@ -37,7 +37,7 @@ function empty() {
       <div role="status">
         <p v-if="cart.removed.length" class="gone"><span>{{ gone }}</span><button ref="back" type="button" class="link" @click="cart.undo()">برگرداندن</button></p>
       </div>
-      <ul v-if="lines.length">
+      <TransitionGroup v-if="lines.length" tag="ul" name="line" class="cascade">
         <li v-for="line in lines" :key="[line.product.slug, line.color, line.size].join()">
           <span class="picture"><ProductPicture :image="line.product.images[0]" alt="" /></span>
           <div>
@@ -50,7 +50,7 @@ function empty() {
             </span>
           </div>
         </li>
-      </ul>
+      </TransitionGroup>
       <div v-else-if="!cart.lines.length" class="empty">
         <p>هنوز چیزی در سبد نیست.</p>
         <UiButton @click="cart.isOpen = false">برگشت به محصولات</UiButton>
@@ -78,7 +78,11 @@ h2 { font-size: var(--size-xl); }
 @media (hover: hover) { .shut:hover:enabled { background: var(--tint); } }
 .bin { background: var(--surface); color: var(--muted); }
 @media (hover: hover) { .bin:hover:enabled { background: var(--danger-tint); color: var(--danger); } }
-ul { flex: 1; overflow-y: auto; overscroll-behavior: contain; margin-block: 8px; }
+ul { position: relative; flex: 1; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; margin-block: 8px; }
+/* a line taken out leaves to the side, and the ones below move up */
+.line-leave-active { position: absolute; inset-inline: 0; transition: opacity 0.2s, transform 0.2s var(--ease-drawer); pointer-events: none; }
+.line-leave-to { opacity: 0; transform: translateX(-64px); }
+.line-move { transition: transform 0.28s var(--ease-drawer); }
 li { display: flex; gap: 16px; padding-block: 12px; }
 .picture { flex: 0 0 92px; height: 100px; padding: 8px; background: var(--surface); border-radius: var(--round-s); }
 .choice { color: var(--muted); }
