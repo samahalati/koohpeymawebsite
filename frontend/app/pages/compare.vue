@@ -63,6 +63,7 @@ thead th { scroll-snap-align: start; }
 tbody tr { border-top: 1px solid var(--line); }
 tbody th, thead td { position: sticky; right: 0; z-index: 1; min-width: var(--names); width: var(--names); background: var(--paper); font-weight: 600; }
 thead th { position: relative; font-weight: 700; }
+thead th a { display: inline-block; padding-block: 2px; }
 .scroll .button { height: auto; min-height: var(--control); padding-block: 6px; padding-inline: max(10px, 20 * var(--u)); line-height: 1.4; white-space: normal; }
 .picture { display: block; height: max(84px, 130 * var(--u)); margin-bottom: 10px; }
 .picture :deep(img) { object-position: 100% 100%; }

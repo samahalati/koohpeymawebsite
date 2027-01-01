@@ -4,7 +4,7 @@
     <div class="body">
       <img :src="assetUrl('/scenes/coast_camp.webp')" alt="چادر نارنجی کنار ساحل، زیر آسمان باز">
       <div>
-        <p>وزن، جنس و اندازهٔ هر کالا در صفحهٔ خودش نوشته شده است. <NuxtLink to="/shop?has_3d=true">بعضی کالاها</NuxtLink> را می‌توانی بچرخانی و از هر طرف ببینی.</p>
+        <p>مشخصات هر کالا در صفحهٔ خودش نوشته شده است. <NuxtLink to="/shop?has_3d=true">بعضی کالاها</NuxtLink> را می‌توانی بچرخانی و از هر طرف ببینی.</p>
         <p>اگر بین چند کالا مانده‌ای، تا چهارتا را <NuxtLink to="/compare">در یک جدول</NuxtLink> کنار هم بگذار.</p>
         <p>سؤالی داری؟ <NuxtLink to="/contact">برایمان بنویس</NuxtLink>.</p>
       </div>

@@ -23,6 +23,9 @@ const clear = () => [...compare.slugs].forEach(compare.toggle)
 </template>
 
 <style scoped>
+/* the strip is fixed, so the page keeps its height free below: the last lines can be scrolled above it, and a focused control never hides behind it */
+:global(html:has(.tray)) { --tray: calc(24 * var(--f) + max(var(--control), 38px, 60 * var(--u))); scroll-padding-bottom: var(--tray); }
+:global(body:has(.tray)) { padding-bottom: var(--tray); }
 .tray { position: fixed; z-index: 30; inset: auto 0 0; display: flex; align-items: center; gap: max(8px, 18 * var(--u)); padding: calc(12 * var(--f)) max(14px, (100% - 1300px) / 2, 4vw); background: var(--ink); color: #fff; }
 /* as tall as the photos from the start, so the strip does not grow when they arrive */
 ul { display: flex; gap: 8px; min-height: max(38px, 60 * var(--u)); margin-inline-end: 4px; }

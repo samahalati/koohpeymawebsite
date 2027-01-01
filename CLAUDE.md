@@ -40,7 +40,7 @@ A Persian, right-to-left shop for hiking gear: Django 5.2 + DRF in `backend`, Nu
 - A product may have colours and sizes (`ProductOption`). The basket, the order and the panel carry the choice; the server and the demo both refuse a line without one (`_is_offered`, `utils/options.ts`). A 3D file with colours lists them in the same order as the options.
 - `CACHE_URL` (Redis) is shared by all processes: the limits on signing in and the catalogue's answers. A public, same-for-everyone view may be marked `@remembered` (`apps/common/caching.py`); never one that depends on who asks. Saving a catalogue model forgets the answers by signal; after an `update()` or `bulk_create()` on its own call `forget_catalogue()`.
 - Product photos and turn-around photos are prepared in the browser before upload (`frontend/app/panel/photos.ts`).
-- `ProductGallery.vue` must keep the whole product, its buttons and the small photos on one screen of a usual laptop; its height follows the width only. `three/fit.ts` places the camera so that a turning model never leaves the frame.
+- `ProductGallery.vue` must keep the whole product, its buttons and the small photos on one screen of a usual laptop; its height follows the width only. `three/fit.ts` places the camera so that a turning model never leaves the frame. Whoever cannot drag turns it with a tap on the product (or the arrow keys); turn buttons covered the picture on a narrow phone, so there are none.
 
 ## Before every push
 

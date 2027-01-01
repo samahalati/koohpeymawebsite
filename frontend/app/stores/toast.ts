@@ -5,7 +5,8 @@ export const useToastStore = defineStore('toast', () => {
   function show(text: string) {
     message.value = text
     clearTimeout(timer)
-    timer = setTimeout(() => { message.value = '' }, 3200)
+    // a longer message, such as why something failed, stays long enough to be read
+    timer = setTimeout(() => { message.value = '' }, Math.max(3200, 80 * text.length))
   }
   return { message, show }
 })

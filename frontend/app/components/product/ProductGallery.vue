@@ -10,6 +10,19 @@ const viewer = computed(() => model.value?.stage ?? spin.value?.stage)
 const shown = ref<number | '3d'>(product.has_3d ? '3d' : 0)
 const name = computed(() => `${product.kind} ${product.name}`)
 
+/** A tap turns it one step towards the tapped side, for whoever cannot drag. A step is a twelfth of the way round. */
+const STEP = Math.PI / 6
+let pressed: { x: number, y: number } | undefined
+const press = ({ clientX: x, clientY: y }: PointerEvent) => { pressed = { x, y } }
+function release({ target, clientX, clientY }: PointerEvent) {
+  const from = pressed
+  pressed = undefined
+  // a finger or a mouse that moved was dragging
+  if (!from || !(target instanceof HTMLCanvasElement) || Math.hypot(clientX - from.x, clientY - from.y) > 6) return
+  const box = target.getBoundingClientRect()
+  viewer.value?.turn(clientX > box.left + box.width / 2 ? -STEP : STEP)
+}
+
 watch(() => [model.value?.stage, color] as const, ([stage, wanted], [, before]) => {
   void stage?.useVariant(wanted)
   // the photos show one colour only, so another one is looked at on the model
@@ -19,7 +32,7 @@ watch(() => [model.value?.stage, color] as const, ([stage, wanted], [, before]) 
 
 <template>
   <div class="gallery">
-    <div class="frame">
+    <div class="frame" @pointerdown="press" @pointerup="release">
       <template v-if="shown === '3d'">
         <ModelStage v-if="product.model_url" ref="model" class="viewer" :model="product.model_url" :label="`نمای سه‌بعدی ${name}`">
           <template #poster><ProductPicture :image="product.images[0]" alt="" /></template>
